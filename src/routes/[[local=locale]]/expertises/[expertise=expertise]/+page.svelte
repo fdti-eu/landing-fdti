@@ -7,6 +7,9 @@
 	import { expertiseLabels, expertisePath } from '#lib/expertises.ts';
 	import { sectorExpertises, sectorIds, sectorLabels, sectorPath } from '#lib/sectors.ts';
 	import { buildLocalizedPath, buildLocalizedUrl } from '#lib/functions/seo.ts';
+	import CaseVisual from '#lib/components/CaseVisual.svelte';
+	import { caseImage } from '#lib/case-studies.ts';
+	import { pageImage } from '#lib/page-visuals.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -15,6 +18,7 @@
 	const labels = $derived(expertiseLabels[data.locale]);
 	const navigation = $derived(navigationCopy[data.locale]);
 	const canonical = $derived(buildLocalizedUrl(expertisePath(data.id), data.locale));
+	const visual = $derived(pageImage(data.id));
 	const sectors = $derived(sectorIds.filter((id) => sectorExpertises(id).includes(data.id)));
 	const proofs = $derived(
 		page.proofs.flatMap((proof) => {
@@ -28,13 +32,18 @@
 
 <div class="editorial-page expertise-page">
 	<header class="editorial-hero">
-		<div class="editorial-shell">
-			<a class="expertise-back" href={buildLocalizedPath('/expertises', data.locale)}>
-				← {content.back}
-			</a>
-			<p class="editorial-kicker">{labels[data.id]}</p>
-			<h1>{page.title}</h1>
-			<p>{page.lead}</p>
+		<div class="editorial-shell hero-split">
+			<div>
+				<a class="expertise-back" href={buildLocalizedPath('/expertises', data.locale)}>
+					← {content.back}
+				</a>
+				<p class="editorial-kicker">{labels[data.id]}</p>
+				<h1>{page.title}</h1>
+				<p class="hero-lead">{page.lead}</p>
+			</div>
+			{#if visual}
+				<CaseVisual class="hero-visual" image={visual} fetchpriority="high" />
+			{/if}
 		</div>
 	</header>
 
@@ -103,7 +112,13 @@
 			<h2 id="expertise-proofs">{content.proofsTitle}</h2>
 			<ul class="proofs" aria-labelledby="expertise-proofs">
 				{#each proofs as proof (proof.projectId)}
-					<li>
+					{@const proofImage = caseImage(proof.projectId)}
+					<li class:with-image={proofImage}>
+						{#if proofImage}<CaseVisual
+								class="proof-visual"
+								image={proofImage}
+								loading="lazy"
+							/>{/if}
 						<p>{proof.text}</p>
 						<a href={buildLocalizedPath(`/realisations/${proof.project.slug}`, data.locale)}>
 							{proof.project.title} <span aria-hidden="true">↗</span>
@@ -144,6 +159,36 @@
 </div>
 
 <style>
+	.hero-split {
+		display: grid;
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		gap: 4rem;
+		align-items: center;
+	}
+	.hero-split h1 {
+		font-size: clamp(36px, 4.2vw, 60px);
+	}
+	.hero-lead {
+		font-size: 19px;
+		line-height: 1.65;
+		max-width: 800px;
+		margin-top: 28px;
+		color: var(--color-text-on-dark);
+	}
+	.hero-split :global(.hero-visual) {
+		aspect-ratio: 4 / 3;
+		width: 100%;
+	}
+	.proofs li.with-image {
+		display: grid;
+		grid-template-columns: 132px minmax(0, 1fr);
+		column-gap: 1.25rem;
+	}
+	.proofs li.with-image > :global(.proof-visual) {
+		grid-row: span 2;
+		width: 132px;
+		height: 96px;
+	}
 	.expertise-back {
 		display: inline-block;
 		margin-bottom: 2rem;
@@ -248,6 +293,10 @@
 		outline-color: var(--color-yellow);
 	}
 	@media (max-width: 1000px) {
+		.hero-split {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
 		.delivery {
 			grid-template-columns: 1fr;
 			gap: 3.5rem;

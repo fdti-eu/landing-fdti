@@ -95,7 +95,7 @@ export const expertiseHub: Record<Lang, ExpertiseHubContent> = {
 		pageLink: 'Voir l’expertise',
 		sectorsTitle: 'Ces expertises, appliquées à nos filières.',
 		sectorsText:
-			'Automobile, batteries, emballages et justice : les acteurs, les flux et les contraintes propres à chaque filière.',
+			'Économie circulaire, automobile, batteries, emballages et justice : les acteurs, les flux et les contraintes propres à chaque filière.',
 		sectorsLink: 'Explorer nos filières',
 		ctaText:
 			'Partons d’un processus réel, de vos utilisateurs et des outils déjà en place pour définir le premier périmètre utile.',
@@ -171,7 +171,7 @@ export const expertiseHub: Record<Lang, ExpertiseHubContent> = {
 		pageLink: 'See this expertise',
 		sectorsTitle: 'This expertise, applied to our sectors.',
 		sectorsText:
-			'Automotive, batteries, packaging and justice: the stakeholders, flows and constraints of each sector.',
+			'Circular economy, automotive, batteries, packaging and justice: the stakeholders, flows and constraints of each sector.',
 		sectorsLink: 'Explore our sectors',
 		ctaText:
 			'Start with a real process, your users and existing tools to define a useful first scope.',
@@ -247,7 +247,7 @@ export const expertiseHub: Record<Lang, ExpertiseHubContent> = {
 		pageLink: 'Ver la especialidad',
 		sectorsTitle: 'Estas especialidades, aplicadas a nuestros sectores.',
 		sectorsText:
-			'Automoción, baterías, envases y justicia: los actores, los flujos y los requisitos propios de cada sector.',
+			'Economía circular, automoción, baterías, envases y justicia: los actores, los flujos y los requisitos propios de cada sector.',
 		sectorsLink: 'Explorar nuestros sectores',
 		ctaText:
 			'Partamos de un proceso real, sus usuarios y sus herramientas para definir un primer alcance útil.',
@@ -323,7 +323,7 @@ export const expertiseHub: Record<Lang, ExpertiseHubContent> = {
 		pageLink: 'Zur Kompetenz',
 		sectorsTitle: 'Diese Kompetenzen in unseren Branchen.',
 		sectorsText:
-			'Automobil, Batterien, Verpackungen und Justiz: die Akteure, Abläufe und Anforderungen jeder Branche.',
+			'Kreislaufwirtschaft, Automobil, Batterien, Verpackungen und Justiz: die Akteure, Abläufe und Anforderungen jeder Branche.',
 		sectorsLink: 'Unsere Branchen entdecken',
 		ctaText:
 			'Ausgangspunkt sind ein realer Prozess, Ihre Nutzer und vorhandene Werkzeuge, um einen sinnvollen ersten Umfang festzulegen.',
@@ -399,7 +399,7 @@ export const expertiseHub: Record<Lang, ExpertiseHubContent> = {
 		pageLink: 'Vedere la competenza',
 		sectorsTitle: 'Queste competenze, applicate ai nostri settori.',
 		sectorsText:
-			'Automotive, batterie, imballaggi e giustizia: gli attori, i flussi e i requisiti propri di ogni settore.',
+			'Economia circolare, automotive, batterie, imballaggi e giustizia: gli attori, i flussi e i requisiti propri di ogni settore.',
 		sectorsLink: 'Esplorare i nostri settori',
 		ctaText:
 			'Partiamo da un processo reale, dai vostri utenti e dagli strumenti esistenti per definire un primo perimetro utile.',

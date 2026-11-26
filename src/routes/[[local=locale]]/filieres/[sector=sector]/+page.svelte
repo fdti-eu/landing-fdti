@@ -9,6 +9,9 @@
 	import { sectorExpertises, sectorLabels, sectorPath } from '#lib/sectors.ts';
 	import { afterNavigate } from '$app/navigation';
 	import { onDestroy } from 'svelte';
+	import CaseVisual from '#lib/components/CaseVisual.svelte';
+	import { caseImage } from '#lib/case-studies.ts';
+	import { pageImage } from '#lib/page-visuals.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -19,6 +22,7 @@
 	const canonical = $derived(buildLocalizedUrl(sectorPath(data.id), data.locale));
 	const expertises = $derived(sectorExpertises(data.id));
 	const navigation = $derived(navigationCopy[data.locale]);
+	const visual = $derived(pageImage(data.id));
 
 	let activeSection = $state('');
 	let scrollFrame = 0;
@@ -72,15 +76,20 @@
 />
 
 <header class="ce-hero ce-detail-hero">
-	<div class="ce-shell">
-		<a class="ce-back" href={root}><span aria-hidden="true">←</span> {labels.back}</a>
-		<p class="ce-eyebrow">{label}</p>
-		<h1>{page.title}</h1>
-		<p class="ce-lead">{page.description}</p>
-		<p class="ce-audience">{page.audience}</p>
-		<ul class="ce-terms">
-			{#each page.terms as term, termIndex (termIndex)}<li>{term}</li>{/each}
-		</ul>
+	<div class="ce-shell hero-split">
+		<div>
+			<a class="ce-back" href={root}><span aria-hidden="true">←</span> {labels.back}</a>
+			<p class="ce-eyebrow">{label}</p>
+			<h1>{page.title}</h1>
+			<p class="ce-lead">{page.description}</p>
+			<p class="ce-audience">{page.audience}</p>
+			<ul class="ce-terms">
+				{#each page.terms as term, termIndex (termIndex)}<li>{term}</li>{/each}
+			</ul>
+		</div>
+		{#if visual}
+			<CaseVisual class="hero-visual" image={visual} fetchpriority="high" />
+		{/if}
 	</div>
 </header>
 
@@ -155,10 +164,16 @@
 			<h2 id="sector-cases">{labels.casesTitle}</h2>
 			<div class="ce-related-grid">
 				{#each data.projects as project (project.id)}
+					{@const projectImage = caseImage(project.id)}
 					<a
 						class="ce-clickable-card"
 						href={buildLocalizedPath(`/realisations/${project.slug}`, data.locale)}
 					>
+						{#if projectImage}<CaseVisual
+								class="card-visual"
+								image={projectImage}
+								loading="lazy"
+							/>{/if}
 						<span class="ce-eyebrow">{project.category}</span>
 						<h3>{project.title}</h3>
 						<p>{project.challenge}</p>
@@ -203,6 +218,20 @@
 <CircularContact content={labels} eventPlacement={`sector_${data.id}_contact`} />
 
 <style>
+	.hero-split {
+		display: grid;
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		gap: 4rem;
+		align-items: center;
+	}
+	.hero-split :global(.hero-visual) {
+		aspect-ratio: 4 / 3;
+		width: 100%;
+	}
+	.ce-related-grid :global(.card-visual) {
+		margin: -30px -30px 24px;
+		height: 200px;
+	}
 	.ce-audience {
 		max-width: 75ch;
 		margin-top: 1rem;
@@ -231,6 +260,12 @@
 		color: var(--ce-muted);
 		font-size: 0.95rem;
 		line-height: 1.55;
+	}
+	@media (max-width: 1000px) {
+		.hero-split {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
 	}
 	@media (max-width: 760px) {
 		.ce-sector-expertises ul {

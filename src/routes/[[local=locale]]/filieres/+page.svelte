@@ -3,6 +3,8 @@
 	import { buildLocalizedPath, buildLocalizedUrl } from '#lib/functions/seo.ts';
 	import { isSectorId, sectorLabels, sectorPath } from '#lib/sectors.ts';
 	import PageSeo from '#lib/components/PageSeo.svelte';
+	import CaseVisual from '#lib/components/CaseVisual.svelte';
+	import { pageImage } from '#lib/page-visuals.ts';
 
 	let { data }: { data: PageData } = $props();
 	const hub = $derived(data.hub);
@@ -29,6 +31,9 @@
 		<div class="sector-grid">
 			{#each pages as page (page.id)}
 				<a class="sector-card" href={href(page.id)}>
+					{#if isSectorId(page.id) && pageImage(page.id)}
+						<CaseVisual class="card-visual" image={pageImage(page.id)!} loading="lazy" />
+					{/if}
 					<h2>{label(page.id)}</h2>
 					<p>{page.summary}</p>
 					<span class="sector-arrow" aria-hidden="true">→</span>
@@ -59,6 +64,10 @@
 		padding: 1.75rem;
 		background: var(--color-white);
 		border-top: 3px solid var(--color-surface-deep);
+	}
+	.sector-card :global(.card-visual) {
+		margin: -1.75rem -1.75rem 0.5rem;
+		height: 200px;
 	}
 	.sector-card:hover {
 		border-top-color: var(--color-accent-text-hover);
