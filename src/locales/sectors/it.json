@@ -3,10 +3,10 @@
 		"title": "Settori",
 		"intro": "Software adatto agli attori, ai flussi e ai requisiti di ogni settore.",
 		"circularLabel": "Economia circolare",
-		"metaTitle": "Filières : automobile, batteries, emballages, justice | FDTI",
-		"metaDescription": "Des logiciels métier adaptés aux acteurs, aux flux et aux contraintes de chaque filière : automobile et véhicules hors d’usage, batteries, emballages et justice.",
-		"otherTitle": "Votre secteur n’apparaît pas ici ?",
-		"otherText": "Ces filières sont celles où nous avons le plus travaillé. Nos expertises s’appliquent au-delà : nous avons aussi développé des outils pour la distribution, l’éclairage public et une organisation non gouvernementale.",
+		"metaTitle": "Filières : économie circulaire, automobile, batteries, emballages, justice | FDTI",
+		"metaDescription": "Des logiciels métier adaptés aux acteurs, aux flux et aux contraintes de chaque filière : économie circulaire, automobile, batteries, emballages et justice.",
+		"otherTitle": "Et dans votre secteur ?",
+		"otherText": "Nos expertises ne dépendent pas d’un secteur. Partout où des équipes traitent des dossiers, des documents et des données entre plusieurs acteurs, les mêmes questions se posent : quoi automatiser, quoi relier, quoi contrôler. Les filières présentées ici sont celles que nous connaissons le mieux ; ce ne sont pas les seules où nous intervenons.",
 		"otherExpertises": "Voir nos expertises",
 		"otherWork": "Voir toutes nos réalisations"
 	},
@@ -25,7 +25,8 @@
 		"contact": "Parliamo di un caso concreto",
 		"faqTitle": "Prima di avviare un progetto",
 		"ctaText": "Mostrateci un flusso reale, i soggetti coinvolti e gli strumenti in uso.",
-		"ctaButton": "Contattare FDTI"
+		"ctaButton": "Contattare FDTI",
+		"subsectorsTitle": "I settori dell’economia circolare"
 	},
 	"faqs": [
 		{
@@ -50,6 +51,96 @@
 		}
 	],
 	"pages": [
+		{
+			"id": "economie-circulaire",
+			"group": "",
+			"metaTitle": "Software per l'economia circolare | FDTI",
+			"metaDescription": "FDTI sviluppa applicazioni aziendali che collegano il ritiro dei veicoli, la raccolta delle batterie, la gestione documentale e gli scambi con i partner.",
+			"title": "Dal veicolo identificato al rifiuto preso in carico.",
+			"summary": "Seguire veicoli, batterie e imballaggi dalla raccolta al riutilizzo e al riciclo.",
+			"description": "Sviluppiamo le applicazioni che consentono a industrie e riciclatori di gestire i ritiri: identificare un veicolo, qualificare una batteria, preparare un prelievo, negoziare un prezzo, generare e monitorare i documenti.",
+			"audience": "Pour les metteurs sur le marché, les éco-organismes, les collecteurs, les centres de traitement, les recycleurs et les opérateurs de réemploi.",
+			"terms": ["EER e ADR", "BSD e Trackdéchets per i flussi francesi", "API e notifiche"],
+			"context": "Esempi tratti da progetti su veicoli e batterie. Gli obblighi documentali e le possibilità di integrazione devono essere verificati per ogni paese, attività e sistema interessato.",
+			"sections": [
+				{
+					"id": "classification",
+					"title": "EER e ADR: due informazioni, due finalità.",
+					"navLabel": "EER e ADR",
+					"situation": "Il codice dell'elenco dei rifiuti e le informazioni relative al trasporto devono essere inseriti nel punto corretto. Riunirli sotto un'etichetta di «conformità» non basta a spiegare cosa fa lo strumento.",
+					"actions": [
+						"Il codice EER è associato alla dichiarazione e può essere proposto in base al tipo di batteria di riferimento.",
+						"Lo stato della batteria viene indicato separatamente, insieme ai documenti diagnostici richiesti.",
+						"L'interfaccia mostra le informazioni ADR previste per tale stato. I team definiscono le regole di inserimento, i giustificativi e le convalide necessarie."
+					],
+					"rule": "L'applicazione organizza i dati e applica regole definite. Non trasforma automaticamente un codice EER in un'autorizzazione al trasporto o al trattamento.",
+					"result": "Informazioni distinte e consultabili, utili ai soggetti competenti per esaminare la pratica.",
+					"data": [
+						"Codice del rifiuto EER",
+						"Stato e diagnosi",
+						"Informazioni di trasporto ADR",
+						"Documenti e convalide"
+					]
+				},
+				{
+					"id": "bsd",
+					"title": "Integrare il BSD nel monitoraggio della dichiarazione.",
+					"navLabel": "BSD e Trackdéchets, flussi francesi",
+					"situation": "L’applicazione crea e aggiorna i documenti francesi di tracciabilità dei rifiuti (BSD) tramite Trackdéchets, segue le firme del produttore e dell’operatore della raccolta e trasmette le informazioni di ricezione e trattamento.",
+					"actions": [
+						"L'applicazione crea o aggiorna un BSD tramite la piattaforma francese Trackdéchets e ne conserva l'identificativo con la dichiarazione.",
+						"Ne consulta lo stato e distingue, in particolare, la firma mancante del produttore da quella dell'operatore della raccolta.",
+						"Il flusso può subordinare l'azione di ricezione a queste firme, quindi trasmettere le informazioni di ricezione e trattamento."
+					],
+					"rule": "Una fase bloccata deve indicare perché e chi deve sbloccarla. Il controllo descritto appartiene al flusso sviluppato per i rifiuti francesi, non è una regola giuridica universale né un obbligo italiano.",
+					"result": "Il BSD e la dichiarazione restano collegati; l'utente vede lo stato documentale e le azioni richieste.",
+					"data": [
+						"Identificativo del BSD francese",
+						"Stato e firme",
+						"Data e responsabile della ricezione",
+						"Informazioni sul trattamento"
+					]
+				},
+				{
+					"id": "signature",
+					"title": "Associare la firma alla pratica corretta.",
+					"navLabel": "Firma elettronica",
+					"situation": "Un documento inviato per la firma non deve diventare un elemento separato dal veicolo o dall'operazione che lo ha generato.",
+					"actions": [
+						"Nei percorsi relativi ai veicoli, i documenti di cessione e distruzione vengono generati all'interno del processo.",
+						"Il servizio di firma elettronica DocuSign è integrato nel flusso.",
+						"La pratica operativa consente di ritrovare i documenti e monitorare l'avanzamento della firma."
+					],
+					"rule": "Firmatari, documenti e momento della firma vengono definiti in base alla procedura. Il progetto contempla anche i casi in cui una fase resta incompleta.",
+					"result": "Continuità tra la richiesta, i documenti predisposti e il monitoraggio delle firme.",
+					"data": [
+						"Pratica del veicolo",
+						"Documento generato",
+						"Firmatari previsti",
+						"Stato della firma"
+					]
+				},
+				{
+					"id": "connexions",
+					"title": "Scambiare oggetti aziendali, non solo file.",
+					"navLabel": "API e sistemi dei partner",
+					"situation": "API e notifiche scambiano dati delle batterie, offerte di prezzo e cambi di stato con i sistemi dei fornitori. Importazioni ed esportazioni completano gli scambi in base agli strumenti esistenti.",
+					"actions": [
+						"Un'API per i fornitori consente, tra l'altro, di esportare o importare dati sulle batterie e gestire proposte di prezzo.",
+						"Le notifiche in uscita segnalano eventi precisi: batteria assegnata, pronta per il prelievo, ricevuta o trattata; offerta creata o accettata.",
+						"Gli accessi sono autenticati e limitati all'ambito del partner. Le interfacce e i formati di scambio vengono definiti per le operazioni interessate."
+					],
+					"rule": "Un collegamento al vostro ERP o software logistico deve essere verificato: dati disponibili, direzione dello scambio, diritti e gestione degli errori. Non presupponiamo l'esistenza di un connettore universale.",
+					"result": "Un partner può aggiornare il monitoraggio dal proprio sistema e ricevere gli eventi utili alle sue operazioni.",
+					"data": [
+						"Dati della batteria",
+						"Proposte e accordi di prezzo",
+						"Eventi di stato",
+						"Identità e ambito del partner"
+					]
+				}
+			]
+		},
 		{
 			"id": "automobile",
 			"group": "circular",
@@ -227,63 +318,6 @@
 						"BSD francese associato, se applicabile",
 						"Stato del trattamento"
 					]
-				},
-				{
-					"id": "classification",
-					"title": "EER e ADR: due informazioni, due finalità.",
-					"navLabel": "EER e ADR",
-					"situation": "Il codice dell'elenco dei rifiuti e le informazioni relative al trasporto devono essere inseriti nel punto corretto. Riunirli sotto un'etichetta di «conformità» non basta a spiegare cosa fa lo strumento.",
-					"actions": [
-						"Il codice EER è associato alla dichiarazione e può essere proposto in base al tipo di batteria di riferimento.",
-						"Lo stato della batteria viene indicato separatamente, insieme ai documenti diagnostici richiesti.",
-						"L'interfaccia mostra le informazioni ADR previste per tale stato. I team definiscono le regole di inserimento, i giustificativi e le convalide necessarie."
-					],
-					"rule": "L'applicazione organizza i dati e applica regole definite. Non trasforma automaticamente un codice EER in un'autorizzazione al trasporto o al trattamento.",
-					"result": "Informazioni distinte e consultabili, utili ai soggetti competenti per esaminare la pratica.",
-					"data": [
-						"Codice del rifiuto EER",
-						"Stato e diagnosi",
-						"Informazioni di trasporto ADR",
-						"Documenti e convalide"
-					]
-				},
-				{
-					"id": "bsd",
-					"title": "Integrare il BSD nel monitoraggio della dichiarazione.",
-					"navLabel": "BSD e Trackdéchets, flussi francesi",
-					"situation": "L’applicazione crea e aggiorna i documenti francesi di tracciabilità dei rifiuti (BSD) tramite Trackdéchets, segue le firme del produttore e dell’operatore della raccolta e trasmette le informazioni di ricezione e trattamento.",
-					"actions": [
-						"L'applicazione crea o aggiorna un BSD tramite la piattaforma francese Trackdéchets e ne conserva l'identificativo con la dichiarazione.",
-						"Ne consulta lo stato e distingue, in particolare, la firma mancante del produttore da quella dell'operatore della raccolta.",
-						"Il flusso può subordinare l'azione di ricezione a queste firme, quindi trasmettere le informazioni di ricezione e trattamento."
-					],
-					"rule": "Una fase bloccata deve indicare perché e chi deve sbloccarla. Il controllo descritto appartiene al flusso sviluppato per i rifiuti francesi, non è una regola giuridica universale né un obbligo italiano.",
-					"result": "Il BSD e la dichiarazione restano collegati; l'utente vede lo stato documentale e le azioni richieste.",
-					"data": [
-						"Identificativo del BSD francese",
-						"Stato e firme",
-						"Data e responsabile della ricezione",
-						"Informazioni sul trattamento"
-					]
-				},
-				{
-					"id": "connexions",
-					"title": "Scambiare oggetti aziendali, non solo file.",
-					"navLabel": "API e sistemi dei partner",
-					"situation": "API e notifiche scambiano dati delle batterie, offerte di prezzo e cambi di stato con i sistemi dei fornitori. Importazioni ed esportazioni completano gli scambi in base agli strumenti esistenti.",
-					"actions": [
-						"Un'API per i fornitori consente, tra l'altro, di esportare o importare dati sulle batterie e gestire proposte di prezzo.",
-						"Le notifiche in uscita segnalano eventi precisi: batteria assegnata, pronta per il prelievo, ricevuta o trattata; offerta creata o accettata.",
-						"Gli accessi sono autenticati e limitati all'ambito del partner. Le interfacce e i formati di scambio vengono definiti per le operazioni interessate."
-					],
-					"rule": "Un collegamento al vostro ERP o software logistico deve essere verificato: dati disponibili, direzione dello scambio, diritti e gestione degli errori. Non presupponiamo l'esistenza di un connettore universale.",
-					"result": "Un partner può aggiornare il monitoraggio dal proprio sistema e ricevere gli eventi utili alle sue operazioni.",
-					"data": [
-						"Dati della batteria",
-						"Proposte e accordi di prezzo",
-						"Eventi di stato",
-						"Identità e ambito del partner"
-					]
 				}
 			]
 		},
@@ -291,12 +325,12 @@
 			"id": "emballages",
 			"group": "circular",
 			"metaTitle": "Logiciels sur mesure pour les emballages et la REP | FDTI",
-			"metaDescription": "Référentiel emballages, collecte fournisseurs, restitutions REP et piste d’audit : FDTI adapte son savoir-faire de l’économie circulaire aux données emballages.",
+			"metaDescription": "Référentiel emballages, documentation PPWR, collecte fournisseurs et restitutions REP : FDTI adapte son savoir-faire de l’économie circulaire aux données emballages.",
 			"title": "Relier chaque produit à ses emballages, et chaque quantité à sa source.",
-			"summary": "Référentiel emballages, collecte des données fournisseurs, restitutions REP et piste d’audit, intégrés à vos outils existants.",
-			"description": "Les volumes vendus sont dans l’ERP, la nomenclature dans le PLM, les poids dans un fichier achats et la composition dans une fiche technique. Nous développons les outils qui relient ces données, font compléter celles qui manquent et préparent les restitutions attendues.",
+			"summary": "Référentiel emballages, documentation PPWR, collecte des données fournisseurs et restitutions REP, intégrés à vos outils existants.",
+			"description": "Les volumes vendus sont dans l’ERP, la nomenclature dans l’outil de gestion du cycle de vie produit (PLM), les poids dans un fichier achats et la composition dans une fiche technique. Nous développons les outils qui relient ces données, font compléter celles qui manquent et préparent les restitutions attendues.",
 			"audience": "Pour les metteurs sur le marché, les fabricants d’emballages, les éco-organismes et les opérateurs de réemploi, de collecte ou de recyclage.",
-			"terms": ["Référentiel emballages", "Collecte fournisseurs", "Restitutions REP"],
+			"terms": ["Référentiel emballages", "PPWR", "Restitutions REP"],
 			"context": "Notre expérience en économie circulaire porte sur les véhicules et les batteries. Nous proposons d’adapter ce savoir-faire aux emballages : les parcours ci-dessous décrivent ce que nous développerions, pas une réalisation livrée.",
 			"sections": [
 				{
@@ -305,7 +339,7 @@
 					"navLabel": "Référentiel emballages",
 					"situation": "Le fournisseur connaît une référence de pot ou de film, votre ERP un SKU, votre catalogue un GTIN. Une même référence d’emballage sert à plusieurs produits ; un produit change de conditionnement.",
 					"actions": [
-						"Importer les données depuis les API disponibles, les exports ERP, PIM ou PLM et les fichiers fournisseurs, en conservant l’origine, la date et le périmètre de chaque import.",
+						"Importer les données depuis les API disponibles, les exports de vos logiciels de gestion, de catalogue produit ou de cycle de vie produit et les fichiers fournisseurs, en conservant l’origine, la date et le périmètre de chaque import.",
 						"Relier produit commercial, configuration d’emballage et composants : contenant, fermeture, étiquette, regroupement, transport.",
 						"Présenter les correspondances proposées entre références internes et fournisseurs avec les éléments qui les justifient, et faire arbitrer les cas ambigus."
 					],
@@ -338,6 +372,25 @@
 					]
 				},
 				{
+					"id": "ppwr",
+					"title": "Rassembler la documentation exigée par le PPWR.",
+					"navLabel": "PPWR et documentation de conformité",
+					"situation": "Le règlement européen sur les emballages (PPWR, règlement (UE) 2025/40) s’applique depuis le 12 août 2026. Pour chaque emballage mis sur le marché, une documentation technique et une déclaration UE de conformité doivent pouvoir être présentées ; d’autres exigences, comme la recyclabilité ou le contenu recyclé, entrent en application progressivement.",
+					"actions": [
+						"Relier chaque emballage à ses composants, à ses matériaux et aux analyses de substances qui le concernent.",
+						"Rassembler les preuves exigence par exigence et signaler celles qui manquent ou arrivent à échéance.",
+						"Préparer le dossier de chaque emballage et conserver ses versions pendant la durée exigée."
+					],
+					"rule": "Le logiciel organise les preuves ; il ne certifie pas la conformité. Les exigences applicables et leur calendrier sont qualifiés avec vos responsables réglementaires.",
+					"result": "Pour chaque emballage, l’équipe retrouve son dossier technique, les preuves rassemblées et ce qui reste à compléter.",
+					"data": [
+						"Composants et matériaux",
+						"Analyses de substances (PFAS, métaux lourds)",
+						"Preuves par exigence",
+						"Version du dossier et durée de conservation"
+					]
+				},
+				{
 					"id": "restitutions",
 					"title": "Préparer les restitutions REP et pouvoir expliquer chaque quantité.",
 					"navLabel": "Restitutions et piste d’audit",
@@ -347,7 +400,7 @@
 						"Produire le fichier attendu, ou utiliser une API lorsqu’elle existe, après validation du périmètre et des règles.",
 						"Conserver les corrections, les validations et la version des règles utilisées pour chaque restitution."
 					],
-					"rule": "La REP et le règlement européen sur les emballages (PPWR) ne se confondent pas : les exigences applicables sont qualifiées avec vos responsables. Le logiciel ne certifie pas la conformité.",
+					"rule": "Les règles de chaque destinataire, pays et période sont versionnées : une restitution passée reste explicable après un changement de règle.",
 					"result": "Depuis une ligne de restitution, l’équipe retrouve les volumes sources, la version de l’emballage, les conversions et les justificatifs utilisés.",
 					"data": [
 						"Entité, pays et période",

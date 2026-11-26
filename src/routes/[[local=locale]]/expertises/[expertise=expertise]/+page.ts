@@ -37,19 +37,6 @@ export const load: PageLoad = async ({ params }) => {
 			id,
 			title,
 			slug
-		})),
-		guides: content.pages[id].guides
-			? {
-					title: data.DocumentAnalysis.dossiersLabel,
-					intro: data.DocumentAnalysis.dossiersIntro,
-					link: data.DocumentAnalysis.detailLink,
-					items: data.DocumentAnalysis.guides.map(({ slug, label, title, summary }) => ({
-						slug,
-						label,
-						title,
-						summary
-					}))
-				}
-			: undefined
+		}))
 	};
 };

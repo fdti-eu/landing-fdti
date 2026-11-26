@@ -17,8 +17,6 @@ export type ExpertisePage = {
 	deliverables: string[];
 	proofs: ExpertiseProof[];
 	proofNote?: string;
-	/** Lists the document analysis guides below the deliverables. */
-	guides?: boolean;
 	examples?: { title: string; intro: string; items: TitledText[] };
 	method?: { title: string; steps: TitledText[]; note: string };
 };
@@ -269,11 +267,11 @@ export const expertisePages: Partial<Record<Lang, ExpertisePagesContent>> = {
 				]
 			},
 			'ia-documentaire': {
-				metaTitle: 'IA documentaire : extraction, contrôle et analyse de documents | FDTI',
+				metaTitle: 'Contrôle documentaire, référentiel et traçabilité des documents par IA | FDTI',
 				metaDescription:
-					'Extraction, classification, contrôles de cohérence et synthèses sourcées : FDTI développe des traitements documentaires par IA intégrés à vos applications, avec validation par vos équipes.',
-				title: 'Extraire, contrôler et analyser vos documents métier.',
-				lead: 'Préparer la lecture d’un dossier judiciaire, contrôler les pièces d’un dépôt de comptes, classer les justificatifs d’un lot de véhicules : nous développons les traitements et les interfaces qui relient vos documents à la prochaine action métier.',
+					'Contrôle des documents, référentiel documentaire, extraction et traçabilité documentaire : FDTI développe des traitements par IA intégrés à vos applications, avec validation par vos équipes.',
+				title: 'Contrôler vos documents, les relier à vos dossiers et en garder la trace.',
+				lead: 'Contrats, factures, certificats, fiches techniques, pièces justificatives : dans chaque secteur, des décisions reposent sur des documents. Nous développons les traitements qui les lisent, les contrôlent et les rattachent à un référentiel documentaire, pour que chaque information garde la trace de sa source.',
 				situations: [
 					{
 						title: 'Des documents lus un par un',
@@ -311,9 +309,10 @@ export const expertisePages: Partial<Record<Lang, ExpertisePagesContent>> = {
 					}
 				],
 				deliverables: [
+					'Référentiel documentaire : chaque pièce classée, versionnée et rattachée à son dossier.',
+					'Contrôle documentaire : pièces attendues, cohérence entre documents et données métier.',
+					'Traçabilité documentaire : qui a déposé, validé ou corrigé, et à partir de quelle source.',
 					'Extraction de texte et de données, y compris depuis des documents scannés.',
-					'Classification des pièces et rattachement au bon dossier.',
-					'Contrôles de cohérence entre documents et données métier.',
 					'Synthèses et recherches dont chaque élément renvoie à sa source.',
 					'Écrans de revue pour valider, corriger ou reprendre les cas incertains.'
 				],
@@ -330,8 +329,7 @@ export const expertisePages: Partial<Record<Lang, ExpertisePagesContent>> = {
 						projectId: '10',
 						text: 'Pour une filière de véhicules hors d’usage, chaque scan d’un lot est lu par OCR et proposé au bon dossier véhicule avant validation.'
 					}
-				],
-				guides: true
+				]
 			},
 			'automatisation-processus': {
 				metaTitle: 'Automatisation de processus et de workflows métier | FDTI',

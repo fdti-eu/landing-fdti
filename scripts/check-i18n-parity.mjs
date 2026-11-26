@@ -8,11 +8,6 @@ const enPath = 'src/locales/en.json';
 const esPath = 'src/locales/es.json';
 const dePath = 'src/locales/de.json';
 const itPath = 'src/locales/it.json';
-const documentFrPath = 'src/locales/document-analysis/fr.json';
-const documentEnPath = 'src/locales/document-analysis/en.json';
-const documentEsPath = 'src/locales/document-analysis/es.json';
-const documentDePath = 'src/locales/document-analysis/de.json';
-const documentItPath = 'src/locales/document-analysis/it.json';
 const sectorsFrPath = 'src/locales/sectors/fr.json';
 const sectorsEnPath = 'src/locales/sectors/en.json';
 const sectorsEsPath = 'src/locales/sectors/es.json';
@@ -24,11 +19,6 @@ const localePaths = [
 	esPath,
 	dePath,
 	itPath,
-	documentFrPath,
-	documentEnPath,
-	documentEsPath,
-	documentDePath,
-	documentItPath,
 	sectorsFrPath,
 	sectorsEnPath,
 	sectorsEsPath,
@@ -220,11 +210,11 @@ function gitDiffNames(args) {
 function checkChangedLocaleFiles() {
 	const changedFiles = new Set(getChangedFiles());
 	const changed = (...paths) => paths.some((path) => changedFiles.has(path));
-	const frChanged = changed(frPath, documentFrPath, sectorsFrPath);
-	const enChanged = changed(enPath, documentEnPath, sectorsEnPath);
-	const esChanged = changed(esPath, documentEsPath, sectorsEsPath);
-	const deChanged = changed(dePath, documentDePath, sectorsDePath);
-	const itChanged = changed(itPath, documentItPath, sectorsItPath);
+	const frChanged = changed(frPath, sectorsFrPath);
+	const enChanged = changed(enPath, sectorsEnPath);
+	const esChanged = changed(esPath, sectorsEsPath);
+	const deChanged = changed(dePath, sectorsDePath);
+	const itChanged = changed(itPath, sectorsItPath);
 
 	if (frChanged && !enChanged) {
 		errors.push(
@@ -256,11 +246,6 @@ const enData = readJson(enPath);
 const esData = readJson(esPath);
 const deData = readJson(dePath);
 const itData = readJson(itPath);
-const documentFrData = readJson(documentFrPath);
-const documentEnData = readJson(documentEnPath);
-const documentEsData = readJson(documentEsPath);
-const documentDeData = readJson(documentDePath);
-const documentItData = readJson(documentItPath);
 const sectorsFrData = readJson(sectorsFrPath);
 const sectorsEnData = readJson(sectorsEnPath);
 const sectorsEsData = readJson(sectorsEsPath);
@@ -279,12 +264,12 @@ const identifiers = clientNames.map(
 			'iu'
 		)
 );
-for (const [locale, data, documents, sectors] of [
-	['fr', frData, documentFrData, sectorsFrData],
-	['en', enData, documentEnData, sectorsEnData],
-	['es', esData, documentEsData, sectorsEsData],
-	['de', deData, documentDeData, sectorsDeData],
-	['it', itData, documentItData, sectorsItData]
+for (const [locale, data, sectors] of [
+	['fr', frData, sectorsFrData],
+	['en', enData, sectorsEnData],
+	['es', esData, sectorsEsData],
+	['de', deData, sectorsDeData],
+	['it', itData, sectorsItData]
 ]) {
 	for (const item of data?.GetUseCasesContent?.use_case_list ?? []) {
 		const at = `${locale} case ${item.id}`;
@@ -315,9 +300,6 @@ for (const [locale, data, documents, sectors] of [
 			);
 		}
 	}
-	if (identifiers.some((pattern) => pattern.test(JSON.stringify(documents?.proofs ?? [])))) {
-		errors.push(`${locale}: client identifier in document-analysis project cards`);
-	}
 	if (identifiers.some((pattern) => pattern.test(JSON.stringify(sectors?.pages ?? [])))) {
 		errors.push(`${locale}: client identifier in sector pages`);
 	}
@@ -328,17 +310,6 @@ if (frData) {
 	if (esData) compareStructure(frData, esData, esPath);
 	if (deData) compareStructure(frData, deData, dePath);
 	if (itData) compareStructure(frData, itData, itPath);
-}
-
-if (documentFrData) {
-	if (documentEnData)
-		compareStructure(documentFrData, documentEnData, documentEnPath, '$.DocumentAnalysis');
-	if (documentEsData)
-		compareStructure(documentFrData, documentEsData, documentEsPath, '$.DocumentAnalysis');
-	if (documentDeData)
-		compareStructure(documentFrData, documentDeData, documentDePath, '$.DocumentAnalysis');
-	if (documentItData)
-		compareStructure(documentFrData, documentItData, documentItPath, '$.DocumentAnalysis');
 }
 
 if (sectorsFrData) {
@@ -357,9 +328,6 @@ if (enData) {
 }
 if (sectorsEnData) {
 	checkEnglishText(sectorsEnData, sectorsEnPath);
-}
-if (documentEnData) {
-	checkEnglishText(documentEnData);
 }
 
 if (esData) checkSpanishText(esData);

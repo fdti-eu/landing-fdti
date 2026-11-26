@@ -3,11 +3,6 @@ import frLocale from '#locales/fr.json';
 import esLocale from '#locales/es.json';
 import deLocale from '#locales/de.json';
 import itLocale from '#locales/it.json';
-import enDocumentAnalysis from '#locales/document-analysis/en.json';
-import frDocumentAnalysis from '#locales/document-analysis/fr.json';
-import esDocumentAnalysis from '#locales/document-analysis/es.json';
-import deDocumentAnalysis from '#locales/document-analysis/de.json';
-import itDocumentAnalysis from '#locales/document-analysis/it.json';
 import enSectors from '#locales/sectors/en.json';
 import frSectors from '#locales/sectors/fr.json';
 import esSectors from '#locales/sectors/es.json';
@@ -16,7 +11,7 @@ import itSectors from '#locales/sectors/it.json';
 import type { Lang, LocaleData } from '#lib/data.ts';
 import { buildLocalizedUrl } from '#lib/functions/seo.ts';
 import { navigationCopy } from '#lib/navigation.ts';
-import { expertiseHub, expertiseIds, expertiseLabels, expertisePath } from '#lib/expertises.ts';
+import { expertiseHub, expertiseIds, expertiseLabels } from '#lib/expertises.ts';
 import { expertiseHref, expertisePages } from '#lib/expertise-pages.ts';
 import { isSectorId, sectorLabels, sectorPath } from '#lib/sectors.ts';
 
@@ -172,12 +167,6 @@ function buildLanguageSection(locale: Lang, data: LocaleData): string {
 		}
 		if (page.method) output += `\n${page.method.note}\n`;
 		output += `\n### ${pages.deliverablesTitle}\n${page.deliverables.map((item) => `- ${item}`).join('\n')}\n`;
-		if (page.guides) {
-			for (const guide of data.DocumentAnalysis.guides) {
-				output += formatSection(guide.title, guide.summary);
-				output += `\n${buildLocalizedUrl(`${expertisePath(id)}/${guide.slug}`, locale)}\n`;
-			}
-		}
 	}
 	if (pages) {
 		output += `\n## ${pages.practicesTitle}\n`;
@@ -194,11 +183,11 @@ function buildLanguageSection(locale: Lang, data: LocaleData): string {
 }
 
 export function buildLlmsText() {
-	const frData = { ...frLocale, DocumentAnalysis: frDocumentAnalysis, Sectors: frSectors };
-	const enData = { ...enLocale, DocumentAnalysis: enDocumentAnalysis, Sectors: enSectors };
-	const esData = { ...esLocale, DocumentAnalysis: esDocumentAnalysis, Sectors: esSectors };
-	const deData = { ...deLocale, DocumentAnalysis: deDocumentAnalysis, Sectors: deSectors };
-	const itData = { ...itLocale, DocumentAnalysis: itDocumentAnalysis, Sectors: itSectors };
+	const frData = { ...frLocale, Sectors: frSectors };
+	const enData = { ...enLocale, Sectors: enSectors };
+	const esData = { ...esLocale, Sectors: esSectors };
+	const deData = { ...deLocale, Sectors: deSectors };
+	const itData = { ...itLocale, Sectors: itSectors };
 
 	return [
 		'# FDTI llms.txt',

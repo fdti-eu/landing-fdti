@@ -1,7 +1,13 @@
 import type { Lang } from '#lib/data.ts';
 import { expertiseIds, type ExpertiseId } from '#lib/expertises.ts';
 
-export const sectorIds = ['automobile', 'batteries', 'emballages', 'justice'] as const;
+export const sectorIds = [
+	'economie-circulaire',
+	'automobile',
+	'batteries',
+	'emballages',
+	'justice'
+] as const;
 export type SectorId = (typeof sectorIds)[number];
 
 export const isSectorId = (value: string): value is SectorId =>
@@ -9,35 +15,47 @@ export const isSectorId = (value: string): value is SectorId =>
 
 export const sectorPath = (id: SectorId) => `/filieres/${id}`;
 
-/** Sectors grouped under the circular economy heading. */
-export const circularSectorIds: SectorId[] = ['automobile', 'batteries', 'emballages'];
+/** Parent sector of the sectors it contains. */
+export const sectorParents: Partial<Record<SectorId, SectorId>> = {
+	automobile: 'economie-circulaire',
+	batteries: 'economie-circulaire',
+	emballages: 'economie-circulaire'
+};
+
+export const sectorChildren = (id: SectorId) =>
+	sectorIds.filter((child) => sectorParents[child] === id);
 
 export const sectorLabels: Record<Lang, Record<SectorId, string>> = {
 	fr: {
+		'economie-circulaire': 'Économie circulaire',
 		automobile: 'Automobile',
 		batteries: 'Batteries',
 		emballages: 'Emballages',
 		justice: 'Justice'
 	},
 	en: {
+		'economie-circulaire': 'Circular economy',
 		automobile: 'Automotive',
 		batteries: 'Batteries',
 		emballages: 'Packaging',
 		justice: 'Justice'
 	},
 	es: {
+		'economie-circulaire': 'Economía circular',
 		automobile: 'Automoción',
 		batteries: 'Baterías',
 		emballages: 'Envases',
 		justice: 'Justicia'
 	},
 	de: {
+		'economie-circulaire': 'Kreislaufwirtschaft',
 		automobile: 'Automobil',
 		batteries: 'Batterien',
 		emballages: 'Verpackungen',
 		justice: 'Justiz'
 	},
 	it: {
+		'economie-circulaire': 'Economia circolare',
 		automobile: 'Automotive',
 		batteries: 'Batterie',
 		emballages: 'Imballaggi',
@@ -92,16 +110,18 @@ const proposedSectorExpertises: Partial<Record<SectorId, ExpertiseId[]>> = {
 	emballages: ['applications-web', 'api-integrations', 'data-pilotage', 'automatisation-processus']
 };
 
+/** Case studies of a sector, including those of the sectors it contains. */
 export const sectorCaseIds = (id: SectorId) =>
 	Object.entries(caseTaxonomy)
-		.filter(([, tags]) => tags.sector === id)
+		.filter(([, tags]) => tags.sector && (tags.sector === id || sectorParents[tags.sector] === id))
 		.map(([caseId]) => caseId);
 
 /** Expertise of a sector, in the canonical expertise order. */
 export const sectorExpertises = (id: SectorId): ExpertiseId[] => {
-	const used = new Set(
-		proposedSectorExpertises[id] ??
-			sectorCaseIds(id).flatMap((caseId) => caseTaxonomy[caseId]!.expertises)
-	);
+	const used = new Set([
+		...(proposedSectorExpertises[id] ?? []),
+		...sectorCaseIds(id).flatMap((caseId) => caseTaxonomy[caseId]!.expertises),
+		...sectorChildren(id).flatMap((child) => proposedSectorExpertises[child] ?? [])
+	]);
 	return expertiseIds.filter((expertise) => used.has(expertise));
 };

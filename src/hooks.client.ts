@@ -16,7 +16,7 @@ export const init: ClientInit = async () => {
 	// Detail loaders also import other languages to resolve translated canonical paths.
 	const path = stripLocaleFromPath(location.pathname);
 
-	const needsAlternates = /^\/(?:expertises\/ia-documentaire|realisations)\/[^/]+\/?$/.test(path);
+	const needsAlternates = /^\/(?:realisations)\/[^/]+\/?$/.test(path);
 
 	const locales = needsAlternates ? SUPPORTED_LOCALES : [resolveLocaleFromPath(location.pathname)];
 

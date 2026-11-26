@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 	import { buildLocalizedPath, buildLocalizedUrl } from '#lib/functions/seo.ts';
-	import { isSectorId, sectorLabels, sectorPath } from '#lib/sectors.ts';
+	import { isSectorId, sectorChildren, sectorLabels, sectorPath } from '#lib/sectors.ts';
 	import PageSeo from '#lib/components/PageSeo.svelte';
 
 	let { data }: { data: PageData } = $props();
@@ -28,7 +28,11 @@
 	<section class="editorial-section editorial-shell">
 		<div class="sector-grid">
 			{#each pages as page (page.id)}
-				<a class="sector-card" href={href(page.id)}>
+				<a
+					class="sector-card"
+					class:wide={isSectorId(page.id) && sectorChildren(page.id).length > 0}
+					href={href(page.id)}
+				>
 					{#if page.group === 'circular'}
 						<span class="editorial-kicker">{hub.circularLabel}</span>
 					{:else}
@@ -56,6 +60,10 @@
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1.5rem;
+	}
+	.sector-card.wide {
+		grid-column: 1 / -1;
+		background: var(--color-surface-green);
 	}
 	.sector-card {
 		display: flex;

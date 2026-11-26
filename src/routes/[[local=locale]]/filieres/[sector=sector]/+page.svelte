@@ -73,10 +73,14 @@
 
 <header class="ce-hero ce-detail-hero">
 	<div class="ce-shell">
-		<a class="ce-back" href={root}><span aria-hidden="true">←</span> {labels.back}</a>
-		<p class="ce-eyebrow">
-			{label}{#if page.group === 'circular'}&nbsp;·&nbsp;{navigation.circular}{/if}
-		</p>
+		<a
+			class="ce-back"
+			href={data.parent ? buildLocalizedPath(sectorPath(data.parent), data.locale) : root}
+		>
+			<span aria-hidden="true">←</span>
+			{data.parent ? sectorLabels[data.locale][data.parent] : labels.back}
+		</a>
+		<p class="ce-eyebrow">{label}</p>
 		<h1>{page.title}</h1>
 		<p class="ce-lead">{page.description}</p>
 		<p class="ce-audience">{page.audience}</p>
@@ -85,6 +89,23 @@
 		</ul>
 	</div>
 </header>
+
+{#if data.children.length}
+	<section class="ce-section ce-related" aria-labelledby="sector-children">
+		<div class="ce-shell">
+			<h2 id="sector-children">{labels.subsectorsTitle}</h2>
+			<div class="ce-related-grid ce-children-grid">
+				{#each data.children as child (child.id)}
+					<a class="ce-clickable-card" href={buildLocalizedPath(sectorPath(child.id), data.locale)}>
+						<h3>{sectorLabels[data.locale][child.id]}</h3>
+						<p>{child.summary}</p>
+						<span class="ce-link">{labels.detailLink}<span aria-hidden="true">→</span></span>
+					</a>
+				{/each}
+			</div>
+		</div>
+	</section>
+{/if}
 
 <div class="ce-section ce-detail-body">
 	<div class="ce-shell ce-detail-layout">
@@ -211,6 +232,9 @@
 		font-size: 0.98rem;
 		opacity: 0.85;
 	}
+	.ce-children-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
 	.ce-sector-expertises ul {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -235,7 +259,8 @@
 		line-height: 1.55;
 	}
 	@media (max-width: 760px) {
-		.ce-sector-expertises ul {
+		.ce-sector-expertises ul,
+		.ce-children-grid {
 			grid-template-columns: 1fr;
 		}
 	}

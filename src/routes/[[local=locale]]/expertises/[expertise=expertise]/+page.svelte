@@ -125,26 +125,6 @@
 		</div>
 	</section>
 
-	{#if data.guides}
-		<section class="editorial-section editorial-shell" aria-labelledby="expertise-guides">
-			<h2 id="expertise-guides">{data.guides.title}</h2>
-			<p class="section-intro">{data.guides.intro}</p>
-			<div class="guide-grid">
-				{#each data.guides.items as guide (guide.slug)}
-					<a
-						class="guide-card"
-						href={buildLocalizedPath(`/expertises/ia-documentaire/${guide.slug}`, data.locale)}
-					>
-						<span class="editorial-kicker">{guide.label}</span>
-						<h3>{guide.title}</h3>
-						<p>{guide.summary}</p>
-						<span class="guide-link">{data.guides.link} <span aria-hidden="true">→</span></span>
-					</a>
-				{/each}
-			</div>
-		</section>
-	{/if}
-
 	<ExpertisePractices title={content.practicesTitle} practices={content.practices} />
 
 	<ExpertiseNav title={content.otherFamiliesTitle} locale={data.locale} current={data.id} />
@@ -260,34 +240,6 @@
 		text-decoration: underline;
 		text-underline-offset: 4px;
 	}
-	.guide-grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1.5rem;
-	}
-	.guide-card {
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-		padding: 1.75rem;
-		background: var(--color-white);
-		border-top: 3px solid var(--color-surface-deep);
-	}
-	.guide-card h3 {
-		font-size: 1.2rem;
-		font-weight: 700;
-		line-height: 1.3;
-	}
-	.guide-card p {
-		line-height: 1.6;
-		color: var(--color-text-body);
-	}
-	.guide-link {
-		margin-top: auto;
-		font-weight: 600;
-		text-decoration: underline;
-		text-underline-offset: 4px;
-	}
 	a:focus-visible {
 		outline: 2px solid var(--color-accent-text);
 		outline-offset: 5px;
@@ -296,11 +248,8 @@
 		outline-color: var(--color-yellow);
 	}
 	@media (max-width: 1000px) {
-		.delivery,
-		.guide-grid {
-			grid-template-columns: 1fr;
-		}
 		.delivery {
+			grid-template-columns: 1fr;
 			gap: 3.5rem;
 		}
 	}

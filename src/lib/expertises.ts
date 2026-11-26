@@ -127,9 +127,9 @@ export const expertiseHub: Record<Lang, ExpertiseHubContent> = {
 			'ia-documentaire': {
 				need: 'Des informations utiles restent enfermées dans des documents, des textes et des dossiers difficiles à rapprocher.',
 				deliverables: [
-					'Extraction, classification et rapprochement de documents.',
-					'Recherche dans un corpus et restitution avec les sources.',
-					'Contrôle des résultats et validation humaine.'
+					'Référentiel documentaire, classification et rapprochement des pièces.',
+					'Contrôle documentaire et cohérence entre documents et données.',
+					'Traçabilité documentaire, sources consultables et validation humaine.'
 				]
 			},
 			'automatisation-processus': {

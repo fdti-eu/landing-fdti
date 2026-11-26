@@ -3,10 +3,10 @@
 		"title": "Filières",
 		"intro": "Des logiciels adaptés aux acteurs, aux flux et aux contraintes de chaque filière.",
 		"circularLabel": "Économie circulaire",
-		"metaTitle": "Filières : automobile, batteries, emballages, justice | FDTI",
-		"metaDescription": "Des logiciels métier adaptés aux acteurs, aux flux et aux contraintes de chaque filière : automobile et véhicules hors d’usage, batteries, emballages et justice.",
-		"otherTitle": "Votre secteur n’apparaît pas ici ?",
-		"otherText": "Ces filières sont celles où nous avons le plus travaillé. Nos expertises s’appliquent au-delà : nous avons aussi développé des outils pour la distribution, l’éclairage public et une organisation non gouvernementale.",
+		"metaTitle": "Filières : économie circulaire, automobile, batteries, emballages, justice | FDTI",
+		"metaDescription": "Des logiciels métier adaptés aux acteurs, aux flux et aux contraintes de chaque filière : économie circulaire, automobile, batteries, emballages et justice.",
+		"otherTitle": "Et dans votre secteur ?",
+		"otherText": "Nos expertises ne dépendent pas d’un secteur. Partout où des équipes traitent des dossiers, des documents et des données entre plusieurs acteurs, les mêmes questions se posent : quoi automatiser, quoi relier, quoi contrôler. Les filières présentées ici sont celles que nous connaissons le mieux ; ce ne sont pas les seules où nous intervenons.",
 		"otherExpertises": "Voir nos expertises",
 		"otherWork": "Voir toutes nos réalisations"
 	},
@@ -25,7 +25,8 @@
 		"contact": "Parlons d’un cas concret",
 		"faqTitle": "Avant de lancer un projet",
 		"ctaText": "Montrez-nous un flux réel, ses acteurs et les outils en place.",
-		"ctaButton": "Contacter FDTI"
+		"ctaButton": "Contacter FDTI",
+		"subsectorsTitle": "Les filières de l’économie circulaire"
 	},
 	"faqs": [
 		{
@@ -50,6 +51,96 @@
 		}
 	],
 	"pages": [
+		{
+			"id": "economie-circulaire",
+			"group": "",
+			"metaTitle": "Logiciels pour l’économie circulaire et les filières REP | FDTI",
+			"metaDescription": "Traçabilité des déchets, bordereaux Trackdéchets, codes EWC, signatures et échanges entre partenaires : FDTI développe les applications des filières REP, de la reprise au recyclage.",
+			"title": "Suivre chaque objet, chaque document et chaque acteur, de la reprise au recyclage.",
+			"summary": "Suivre un véhicule, une batterie ou des emballages entre les acteurs de la reprise, du réemploi et du recyclage.",
+			"description": "Nous développons les applications qui permettent aux industriels, aux éco-organismes et aux recycleurs de gérer leurs reprises : identifier ce qui est collecté, préparer un enlèvement, générer et suivre les documents, échanger avec chaque partenaire.",
+			"audience": "Pour les metteurs sur le marché, les éco-organismes, les collecteurs, les centres de traitement, les recycleurs et les opérateurs de réemploi.",
+			"terms": ["EWC & ADR", "BSD Trackdéchets", "API & notifications"],
+			"context": "Exemples issus de projets véhicules et batteries. Les obligations documentaires et les possibilités d’intégration se vérifient pour chaque pays, activité et système concerné.",
+			"sections": [
+				{
+					"id": "classification",
+					"title": "EWC et ADR : deux informations, deux usages.",
+					"navLabel": "EWC et ADR",
+					"situation": "Le code de la nomenclature déchets et les informations relatives au transport doivent être renseignés au bon endroit. Les réunir sous une étiquette « conformité » ne suffit pas à expliquer ce que l’outil fait.",
+					"actions": [
+						"Le code EWC est associé à la déclaration et peut être proposé depuis le type de batterie du référentiel.",
+						"L’état de la batterie est renseigné séparément, avec les documents de diagnostic attendus.",
+						"L’interface présente les informations ADR prévues selon cet état. Les équipes définissent les règles de saisie, les justificatifs et les validations nécessaires."
+					],
+					"rule": "L’application organise la donnée et applique des règles définies. Elle ne transforme pas automatiquement un code EWC en autorisation de transport ou de traitement.",
+					"result": "Des informations distinctes et consultables, utiles à l’examen du dossier par les intervenants compétents.",
+					"data": [
+						"Code déchet EWC",
+						"État et diagnostic",
+						"Informations de transport ADR",
+						"Pièces et validations"
+					]
+				},
+				{
+					"id": "bsd",
+					"title": "Intégrer le BSD dans le suivi de la déclaration.",
+					"navLabel": "BSD et Trackdéchets",
+					"situation": "L’application crée et met à jour les bordereaux de suivi des déchets via Trackdéchets, suit les signatures du producteur et du collecteur, puis transmet les informations de réception et de traitement.",
+					"actions": [
+						"L’application crée ou met à jour un BSD via Trackdéchets et conserve son identifiant avec la déclaration.",
+						"Elle consulte son statut et distingue notamment une signature du producteur manquante d’une signature du collecteur manquante.",
+						"Le parcours peut conditionner l’action de réception à ces signatures, puis transmettre les informations de réception et de traitement."
+					],
+					"rule": "Une étape bloquée doit dire pourquoi et par qui elle doit être débloquée. Le contrôle décrit est celui du parcours développé, pas une règle juridique universelle.",
+					"result": "Le BSD et la déclaration restent reliés ; l’utilisateur voit le statut documentaire et les actions attendues.",
+					"data": [
+						"Identifiant du BSD",
+						"Statut et signatures",
+						"Date et acteur de réception",
+						"Informations de traitement"
+					]
+				},
+				{
+					"id": "signature",
+					"title": "Rattacher la signature au bon dossier.",
+					"navLabel": "Signature électronique",
+					"situation": "Un document envoyé pour signature ne doit pas devenir une pièce détachée du véhicule ou de l’opération qui l’a généré.",
+					"actions": [
+						"Sur les parcours véhicules concernés, les documents de cession et de destruction sont générés dans le processus.",
+						"Le service de signature électronique DocuSign est intégré à ce parcours.",
+						"Le dossier métier permet de retrouver les documents et de suivre la progression de la signature."
+					],
+					"rule": "Signataires, documents et moment de la signature se définissent selon la procédure. Le projet prévoit aussi les cas où une étape reste incomplète.",
+					"result": "Une continuité entre la demande, les documents préparés et le suivi de leur signature.",
+					"data": [
+						"Dossier véhicule",
+						"Document généré",
+						"Signataires attendus",
+						"État de signature"
+					]
+				},
+				{
+					"id": "connexions",
+					"title": "Échanger des objets métier, pas seulement des fichiers.",
+					"navLabel": "API et systèmes partenaires",
+					"situation": "Les API et notifications échangent les données batterie, les offres de prix et les changements de statut avec les systèmes des prestataires. Les imports et exports complètent ces échanges selon les outils en place.",
+					"actions": [
+						"Une API prestataire permet notamment d’exporter ou d’importer des données batteries et de gérer des propositions de prix.",
+						"Des notifications sortantes signalent des événements précis : batterie attribuée, prête à enlever, reçue ou traitée ; offre créée ou acceptée.",
+						"Les accès sont authentifiés et limités au périmètre du partenaire. Les interfaces et les formats d’échange sont définis pour les opérations concernées."
+					],
+					"rule": "Une connexion à votre ERP ou à votre outil logistique doit être vérifiée : données disponibles, sens de l’échange, droits et traitement des erreurs. Nous ne supposons pas qu’un connecteur universel existe.",
+					"result": "Un partenaire peut alimenter le suivi depuis son système et recevoir les événements utiles à ses propres opérations.",
+					"data": [
+						"Données batterie",
+						"Propositions et accords de prix",
+						"Événements de statut",
+						"Identité et périmètre du partenaire"
+					]
+				}
+			]
+		},
 		{
 			"id": "automobile",
 			"group": "circular",
@@ -227,63 +318,6 @@
 						"BSD associé, le cas échéant",
 						"Statut de traitement"
 					]
-				},
-				{
-					"id": "classification",
-					"title": "EWC et ADR : deux informations, deux usages.",
-					"navLabel": "EWC et ADR",
-					"situation": "Le code de la nomenclature déchets et les informations relatives au transport doivent être renseignés au bon endroit. Les réunir sous une étiquette « conformité » ne suffit pas à expliquer ce que l’outil fait.",
-					"actions": [
-						"Le code EWC est associé à la déclaration et peut être proposé depuis le type de batterie du référentiel.",
-						"L’état de la batterie est renseigné séparément, avec les documents de diagnostic attendus.",
-						"L’interface présente les informations ADR prévues selon cet état. Les équipes définissent les règles de saisie, les justificatifs et les validations nécessaires."
-					],
-					"rule": "L’application organise la donnée et applique des règles définies. Elle ne transforme pas automatiquement un code EWC en autorisation de transport ou de traitement.",
-					"result": "Des informations distinctes et consultables, utiles à l’examen du dossier par les intervenants compétents.",
-					"data": [
-						"Code déchet EWC",
-						"État et diagnostic",
-						"Informations de transport ADR",
-						"Pièces et validations"
-					]
-				},
-				{
-					"id": "bsd",
-					"title": "Intégrer le BSD dans le suivi de la déclaration.",
-					"navLabel": "BSD et Trackdéchets",
-					"situation": "L’application crée et met à jour les bordereaux de suivi des déchets via Trackdéchets, suit les signatures du producteur et du collecteur, puis transmet les informations de réception et de traitement.",
-					"actions": [
-						"L’application crée ou met à jour un BSD via Trackdéchets et conserve son identifiant avec la déclaration.",
-						"Elle consulte son statut et distingue notamment une signature du producteur manquante d’une signature du collecteur manquante.",
-						"Le parcours peut conditionner l’action de réception à ces signatures, puis transmettre les informations de réception et de traitement."
-					],
-					"rule": "Une étape bloquée doit dire pourquoi et par qui elle doit être débloquée. Le contrôle décrit est celui du parcours développé, pas une règle juridique universelle.",
-					"result": "Le BSD et la déclaration restent reliés ; l’utilisateur voit le statut documentaire et les actions attendues.",
-					"data": [
-						"Identifiant du BSD",
-						"Statut et signatures",
-						"Date et acteur de réception",
-						"Informations de traitement"
-					]
-				},
-				{
-					"id": "connexions",
-					"title": "Échanger des objets métier, pas seulement des fichiers.",
-					"navLabel": "API et systèmes partenaires",
-					"situation": "Les API et notifications échangent les données batterie, les offres de prix et les changements de statut avec les systèmes des prestataires. Les imports et exports complètent ces échanges selon les outils en place.",
-					"actions": [
-						"Une API prestataire permet notamment d’exporter ou d’importer des données batteries et de gérer des propositions de prix.",
-						"Des notifications sortantes signalent des événements précis : batterie attribuée, prête à enlever, reçue ou traitée ; offre créée ou acceptée.",
-						"Les accès sont authentifiés et limités au périmètre du partenaire. Les interfaces et les formats d’échange sont définis pour les opérations concernées."
-					],
-					"rule": "Une connexion à votre ERP ou à votre outil logistique doit être vérifiée : données disponibles, sens de l’échange, droits et traitement des erreurs. Nous ne supposons pas qu’un connecteur universel existe.",
-					"result": "Un partenaire peut alimenter le suivi depuis son système et recevoir les événements utiles à ses propres opérations.",
-					"data": [
-						"Données batterie",
-						"Propositions et accords de prix",
-						"Événements de statut",
-						"Identité et périmètre du partenaire"
-					]
 				}
 			]
 		},
@@ -291,12 +325,12 @@
 			"id": "emballages",
 			"group": "circular",
 			"metaTitle": "Logiciels sur mesure pour les emballages et la REP | FDTI",
-			"metaDescription": "Référentiel emballages, collecte fournisseurs, restitutions REP et piste d’audit : FDTI adapte son savoir-faire de l’économie circulaire aux données emballages.",
+			"metaDescription": "Référentiel emballages, documentation PPWR, collecte fournisseurs et restitutions REP : FDTI adapte son savoir-faire de l’économie circulaire aux données emballages.",
 			"title": "Relier chaque produit à ses emballages, et chaque quantité à sa source.",
-			"summary": "Référentiel emballages, collecte des données fournisseurs, restitutions REP et piste d’audit, intégrés à vos outils existants.",
-			"description": "Les volumes vendus sont dans l’ERP, la nomenclature dans le PLM, les poids dans un fichier achats et la composition dans une fiche technique. Nous développons les outils qui relient ces données, font compléter celles qui manquent et préparent les restitutions attendues.",
+			"summary": "Référentiel emballages, documentation PPWR, collecte des données fournisseurs et restitutions REP, intégrés à vos outils existants.",
+			"description": "Les volumes vendus sont dans l’ERP, la nomenclature dans l’outil de gestion du cycle de vie produit (PLM), les poids dans un fichier achats et la composition dans une fiche technique. Nous développons les outils qui relient ces données, font compléter celles qui manquent et préparent les restitutions attendues.",
 			"audience": "Pour les metteurs sur le marché, les fabricants d’emballages, les éco-organismes et les opérateurs de réemploi, de collecte ou de recyclage.",
-			"terms": ["Référentiel emballages", "Collecte fournisseurs", "Restitutions REP"],
+			"terms": ["Référentiel emballages", "PPWR", "Restitutions REP"],
 			"context": "Notre expérience en économie circulaire porte sur les véhicules et les batteries. Nous proposons d’adapter ce savoir-faire aux emballages : les parcours ci-dessous décrivent ce que nous développerions, pas une réalisation livrée.",
 			"sections": [
 				{
@@ -305,7 +339,7 @@
 					"navLabel": "Référentiel emballages",
 					"situation": "Le fournisseur connaît une référence de pot ou de film, votre ERP un SKU, votre catalogue un GTIN. Une même référence d’emballage sert à plusieurs produits ; un produit change de conditionnement.",
 					"actions": [
-						"Importer les données depuis les API disponibles, les exports ERP, PIM ou PLM et les fichiers fournisseurs, en conservant l’origine, la date et le périmètre de chaque import.",
+						"Importer les données depuis les API disponibles, les exports de vos logiciels de gestion, de catalogue produit ou de cycle de vie produit et les fichiers fournisseurs, en conservant l’origine, la date et le périmètre de chaque import.",
 						"Relier produit commercial, configuration d’emballage et composants : contenant, fermeture, étiquette, regroupement, transport.",
 						"Présenter les correspondances proposées entre références internes et fournisseurs avec les éléments qui les justifient, et faire arbitrer les cas ambigus."
 					],
@@ -338,6 +372,25 @@
 					]
 				},
 				{
+					"id": "ppwr",
+					"title": "Rassembler la documentation exigée par le PPWR.",
+					"navLabel": "PPWR et documentation de conformité",
+					"situation": "Le règlement européen sur les emballages (PPWR, règlement (UE) 2025/40) s’applique depuis le 12 août 2026. Pour chaque emballage mis sur le marché, une documentation technique et une déclaration UE de conformité doivent pouvoir être présentées ; d’autres exigences, comme la recyclabilité ou le contenu recyclé, entrent en application progressivement.",
+					"actions": [
+						"Relier chaque emballage à ses composants, à ses matériaux et aux analyses de substances qui le concernent.",
+						"Rassembler les preuves exigence par exigence et signaler celles qui manquent ou arrivent à échéance.",
+						"Préparer le dossier de chaque emballage et conserver ses versions pendant la durée exigée."
+					],
+					"rule": "Le logiciel organise les preuves ; il ne certifie pas la conformité. Les exigences applicables et leur calendrier sont qualifiés avec vos responsables réglementaires.",
+					"result": "Pour chaque emballage, l’équipe retrouve son dossier technique, les preuves rassemblées et ce qui reste à compléter.",
+					"data": [
+						"Composants et matériaux",
+						"Analyses de substances (PFAS, métaux lourds)",
+						"Preuves par exigence",
+						"Version du dossier et durée de conservation"
+					]
+				},
+				{
 					"id": "restitutions",
 					"title": "Préparer les restitutions REP et pouvoir expliquer chaque quantité.",
 					"navLabel": "Restitutions et piste d’audit",
@@ -347,7 +400,7 @@
 						"Produire le fichier attendu, ou utiliser une API lorsqu’elle existe, après validation du périmètre et des règles.",
 						"Conserver les corrections, les validations et la version des règles utilisées pour chaque restitution."
 					],
-					"rule": "La REP et le règlement européen sur les emballages (PPWR) ne se confondent pas : les exigences applicables sont qualifiées avec vos responsables. Le logiciel ne certifie pas la conformité.",
+					"rule": "Les règles de chaque destinataire, pays et période sont versionnées : une restitution passée reste explicable après un changement de règle.",
 					"result": "Depuis une ligne de restitution, l’équipe retrouve les volumes sources, la version de l’emballage, les conversions et les justificatifs utilisés.",
 					"data": [
 						"Entité, pays et période",
