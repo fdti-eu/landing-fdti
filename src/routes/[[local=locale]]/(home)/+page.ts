@@ -19,7 +19,7 @@ export const load: PageLoad = async ({ params }) => {
 	const local = (params.local as Lang) || 'fr';
 	const content = await getHomePageContent(local);
 	const useCasesContent = await getUseCasesContent(local);
-	const [vehicles, batteries] = (await getData(local)).CircularEconomy.dossiers;
+	const sectorPages = (await getData(local)).Sectors.pages;
 
 	const useCasesLabels: Record<Lang, { title: string; subtitle: string }> = {
 		fr: {
@@ -50,7 +50,7 @@ export const load: PageLoad = async ({ params }) => {
 	return {
 		...content,
 		homepage_use_cases: sortCaseCards(useCasesContent.use_case_list ?? []).slice(0, 3),
-		sector_summaries: { vehicles: vehicles?.summary, batteries: batteries?.summary },
+		sector_summaries: Object.fromEntries(sectorPages.map(({ id, summary }) => [id, summary])),
 		homepage_use_cases_title: useCasesLabels[local].title,
 		homepage_use_cases_subtitle: useCasesLabels[local].subtitle,
 		locale: local,

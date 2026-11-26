@@ -1,7 +1,7 @@
 {
 	"metaTitle": "Analyse documentaire : extraction, synthèse et validation | FDTI",
 	"metaDescription": "FDTI développe des workflows d’analyse documentaire sur mesure : extraction de données, synthèses sourcées, contrôles métier et validation humaine intégrés au SI.",
-	"label": "Analyse documentaire",
+	"label": "IA documentaire",
 	"title": "Extraire, analyser et contrôler vos documents métier.",
 	"intro": "Préparer la lecture d’un dossier judiciaire, contrôler les pièces d’un dépôt de comptes, qualifier un document technique : nous développons les traitements et les interfaces qui relient vos documents à la prochaine action métier.",
 	"positioning": "Des logiciels sur mesure pour extraire, rapprocher et synthétiser l’information, avec des sources consultables et des étapes de validation définies avec vos équipes.",
@@ -34,7 +34,7 @@
 			"label": "Recherche technique",
 			"title": "Qualifier des brevets à partir de leur contenu.",
 			"text": "Un prototype de recherche dans des PDF qui prépare une qualification par thème avec des références de pages, pour orienter la lecture des experts.",
-			"href": "/solutions/analyse-documentaire/connaissance-et-veille#brevets"
+			"href": "/expertises/ia-documentaire/connaissance-et-veille#brevets"
 		},
 		{
 			"label": "Signature électronique",

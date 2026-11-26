@@ -13,6 +13,11 @@ const documentEnPath = 'src/locales/document-analysis/en.json';
 const documentEsPath = 'src/locales/document-analysis/es.json';
 const documentDePath = 'src/locales/document-analysis/de.json';
 const documentItPath = 'src/locales/document-analysis/it.json';
+const sectorsFrPath = 'src/locales/sectors/fr.json';
+const sectorsEnPath = 'src/locales/sectors/en.json';
+const sectorsEsPath = 'src/locales/sectors/es.json';
+const sectorsDePath = 'src/locales/sectors/de.json';
+const sectorsItPath = 'src/locales/sectors/it.json';
 const localePaths = [
 	frPath,
 	enPath,
@@ -23,7 +28,12 @@ const localePaths = [
 	documentEnPath,
 	documentEsPath,
 	documentDePath,
-	documentItPath
+	documentItPath,
+	sectorsFrPath,
+	sectorsEnPath,
+	sectorsEsPath,
+	sectorsDePath,
+	sectorsItPath
 ];
 
 const errors = [];
@@ -121,7 +131,7 @@ function walkStrings(value, callback, path = '$') {
 	}
 }
 
-function checkEnglishText(enData) {
+function checkEnglishText(enData, localePath = enPath) {
 	const allowedFrenchTextPaths = new Set([
 		'$.GetHomePageContent.trust_content.company_list[6].name'
 	]);
@@ -136,12 +146,14 @@ function checkEnglishText(enData) {
 			!allowedFrenchTextPaths.has(path) &&
 			forbiddenPatterns.some((pattern) => pattern.test(textWithoutFrenchBrands))
 		) {
-			errors.push(`${enPath} ${path}: possible French text in English locale (${truncate(text)})`);
+			errors.push(
+				`${localePath} ${path}: possible French text in English locale (${truncate(text)})`
+			);
 		}
 
 		for (const phrase of staleEnglishPhrases) {
 			if (text.includes(phrase)) {
-				errors.push(`${enPath} ${path}: stale English phrase still present (${phrase})`);
+				errors.push(`${localePath} ${path}: stale English phrase still present (${phrase})`);
 			}
 		}
 	});
@@ -207,11 +219,12 @@ function gitDiffNames(args) {
 
 function checkChangedLocaleFiles() {
 	const changedFiles = new Set(getChangedFiles());
-	const frChanged = changedFiles.has(frPath) || changedFiles.has(documentFrPath);
-	const enChanged = changedFiles.has(enPath) || changedFiles.has(documentEnPath);
-	const esChanged = changedFiles.has(esPath) || changedFiles.has(documentEsPath);
-	const deChanged = changedFiles.has(dePath) || changedFiles.has(documentDePath);
-	const itChanged = changedFiles.has(itPath) || changedFiles.has(documentItPath);
+	const changed = (...paths) => paths.some((path) => changedFiles.has(path));
+	const frChanged = changed(frPath, documentFrPath, sectorsFrPath);
+	const enChanged = changed(enPath, documentEnPath, sectorsEnPath);
+	const esChanged = changed(esPath, documentEsPath, sectorsEsPath);
+	const deChanged = changed(dePath, documentDePath, sectorsDePath);
+	const itChanged = changed(itPath, documentItPath, sectorsItPath);
 
 	if (frChanged && !enChanged) {
 		errors.push(
@@ -248,6 +261,11 @@ const documentEnData = readJson(documentEnPath);
 const documentEsData = readJson(documentEsPath);
 const documentDeData = readJson(documentDePath);
 const documentItData = readJson(documentItPath);
+const sectorsFrData = readJson(sectorsFrPath);
+const sectorsEnData = readJson(sectorsEnPath);
+const sectorsEsData = readJson(sectorsEsPath);
+const sectorsDeData = readJson(sectorsDePath);
+const sectorsItData = readJson(sectorsItPath);
 
 // Client references on the corporate homepage must not identify a case study.
 const clientNames = [
@@ -261,12 +279,12 @@ const identifiers = clientNames.map(
 			'iu'
 		)
 );
-for (const [locale, data, documents] of [
-	['fr', frData, documentFrData],
-	['en', enData, documentEnData],
-	['es', esData, documentEsData],
-	['de', deData, documentDeData],
-	['it', itData, documentItData]
+for (const [locale, data, documents, sectors] of [
+	['fr', frData, documentFrData, sectorsFrData],
+	['en', enData, documentEnData, sectorsEnData],
+	['es', esData, documentEsData, sectorsEsData],
+	['de', deData, documentDeData, sectorsDeData],
+	['it', itData, documentItData, sectorsItData]
 ]) {
 	for (const item of data?.GetUseCasesContent?.use_case_list ?? []) {
 		const at = `${locale} case ${item.id}`;
@@ -300,6 +318,9 @@ for (const [locale, data, documents] of [
 	if (identifiers.some((pattern) => pattern.test(JSON.stringify(documents?.proofs ?? [])))) {
 		errors.push(`${locale}: client identifier in document-analysis project cards`);
 	}
+	if (identifiers.some((pattern) => pattern.test(JSON.stringify(sectors?.pages ?? [])))) {
+		errors.push(`${locale}: client identifier in sector pages`);
+	}
 }
 
 if (frData) {
@@ -320,8 +341,22 @@ if (documentFrData) {
 		compareStructure(documentFrData, documentItData, documentItPath, '$.DocumentAnalysis');
 }
 
+if (sectorsFrData) {
+	for (const [data, path] of [
+		[sectorsEnData, sectorsEnPath],
+		[sectorsEsData, sectorsEsPath],
+		[sectorsDeData, sectorsDePath],
+		[sectorsItData, sectorsItPath]
+	]) {
+		if (data) compareStructure(sectorsFrData, data, path, '$.Sectors');
+	}
+}
+
 if (enData) {
 	checkEnglishText(enData);
+}
+if (sectorsEnData) {
+	checkEnglishText(sectorsEnData, sectorsEnPath);
 }
 if (documentEnData) {
 	checkEnglishText(documentEnData);

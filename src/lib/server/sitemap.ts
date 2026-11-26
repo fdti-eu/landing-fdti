@@ -1,8 +1,9 @@
 import { getData, getUseCasesContent, SUPPORTED_LOCALES, type Lang } from '#lib/data.ts';
 import { buildLocalizedUrl, type SeoAlternatePaths } from '#lib/functions/seo.ts';
 import { getJobOffers, type JobOffer } from '#lib/jobs.ts';
-import { offerPaths } from '#lib/expertise-offers.ts';
-import { solutionPageIds, solutionPageLocales, solutionPagePath } from '#lib/solution-pages.ts';
+import { expertiseIds, expertisePath } from '#lib/expertises.ts';
+import { expertisePageLocales } from '#lib/expertise-pages.ts';
+import { sectorIds, sectorPath } from '#lib/sectors.ts';
 
 type SitemapPage = {
 	path: string;
@@ -13,14 +14,11 @@ type SitemapPage = {
 type UseCase = Awaited<ReturnType<typeof getUseCasesContent>>['use_case_list'][number];
 
 const staticPages: SitemapPage[] = [
-	...Object.values(offerPaths).map((path) => ({ path, changefreq: 'monthly', priority: '0.90' })),
 	{ path: '/', changefreq: 'weekly', priority: '1.00' },
+	{ path: '/expertises', changefreq: 'weekly', priority: '0.95' },
 	{ path: '/filieres', changefreq: 'monthly', priority: '0.95' },
-	{ path: '/filieres/justice', changefreq: 'monthly', priority: '0.90' },
-	{ path: '/solutions', changefreq: 'weekly', priority: '0.95' },
+	...sectorIds.map((id) => ({ path: sectorPath(id), changefreq: 'monthly', priority: '0.90' })),
 	{ path: '/realisations', changefreq: 'weekly', priority: '0.95' },
-	{ path: '/filieres/economie-circulaire', changefreq: 'monthly', priority: '0.90' },
-	{ path: '/solutions/analyse-documentaire', changefreq: 'monthly', priority: '0.90' },
 	{ path: '/confidentialite', changefreq: 'monthly', priority: '0.60' },
 	{ path: '/condition-utilisation', changefreq: 'monthly', priority: '0.60' }
 ];
@@ -108,25 +106,6 @@ export async function buildSitemap(format: 'full' | 'simple') {
 		addLocalizedEntries(paths, 'weekly', '0.75');
 	}
 
-	const circularEconomyByLocale = Object.fromEntries(
-		await Promise.all(
-			SUPPORTED_LOCALES.map(async (locale) => [locale, (await getData(locale)).CircularEconomy])
-		)
-	) as Record<Lang, Awaited<ReturnType<typeof getData>>['CircularEconomy']>;
-	for (const [index] of circularEconomyByLocale.fr.dossiers.entries()) {
-		const localizedDossiers = SUPPORTED_LOCALES.map(
-			(locale) => circularEconomyByLocale[locale].dossiers[index]
-		);
-		if (localizedDossiers.some((dossier) => !dossier?.slug)) continue;
-		const paths = Object.fromEntries(
-			SUPPORTED_LOCALES.map((locale, localeIndex) => [
-				locale,
-				`/filieres/economie-circulaire/${localizedDossiers[localeIndex]!.slug}`
-			])
-		) as SeoAlternatePaths;
-		addLocalizedEntries(paths, 'monthly', '0.75');
-	}
-
 	const documentAnalysisByLocale = Object.fromEntries(
 		await Promise.all(
 			SUPPORTED_LOCALES.map(async (locale) => [locale, (await getData(locale)).DocumentAnalysis])
@@ -140,22 +119,22 @@ export async function buildSitemap(format: 'full' | 'simple') {
 		const paths = Object.fromEntries(
 			SUPPORTED_LOCALES.map((locale, localeIndex) => [
 				locale,
-				`/solutions/analyse-documentaire/${localizedGuides[localeIndex]!.slug}`
+				`/expertises/ia-documentaire/${localizedGuides[localeIndex]!.slug}`
 			])
 		) as SeoAlternatePaths;
 		addLocalizedEntries(paths, 'monthly', '0.75');
 	}
 
-	// Family pages are listed only for the locales in which they are published.
-	for (const id of solutionPageIds) {
-		const path = solutionPagePath(id);
-		const alternates = solutionPageLocales
+	// Expertise pages are listed only for the locales in which they are published.
+	for (const id of expertiseIds) {
+		const path = expertisePath(id);
+		const alternates = expertisePageLocales
 			.map(
 				(locale) =>
 					`\t\t<xhtml:link rel="alternate" hreflang="${locale}" href="${buildLocalizedUrl(path, locale)}" />`
 			)
 			.join('\n');
-		for (const locale of solutionPageLocales) {
+		for (const locale of expertisePageLocales) {
 			const location = buildLocalizedUrl(path, locale);
 			urls.set(
 				location,

@@ -1,7 +1,7 @@
 {
 	"metaTitle": "Dokumentenanalyse: Extraktion, Zusammenfassung und Validierung | FDTI",
 	"metaDescription": "FDTI entwickelt maßgeschneiderte Workflows zur Dokumentenanalyse: Datenextraktion, quellenbasierte Zusammenfassungen, fachliche Prüfungen und menschliche Validierung in Ihrem Informationssystem.",
-	"label": "Dokumentenanalyse",
+	"label": "Dokumenten-KI",
 	"title": "Geschäftsdokumente extrahieren, analysieren und kontrollieren.",
 	"intro": "Die Prüfung einer Gerichtsakte vorbereiten, Unterlagen eines Jahresabschlusses kontrollieren, ein technisches Dokument qualifizieren: Wir entwickeln die Verarbeitung und die Oberflächen, die Ihre Dokumente mit dem nächsten fachlichen Schritt verbinden.",
 	"positioning": "Maßgeschneiderte Software zum Extrahieren, Abgleichen und Zusammenfassen von Informationen, mit nachvollziehbaren Quellen und Validierungsschritten, die mit Ihren Teams definiert werden.",
@@ -34,7 +34,7 @@
 			"label": "Technische Recherche",
 			"title": "Patente anhand ihres Inhalts qualifizieren.",
 			"text": "Ein PDF-Suchprototyp, der eine thematische Qualifikation mit Seitenverweisen vorbereitet, um die Prüfung durch Fachleute zu orientieren.",
-			"href": "/solutions/analyse-documentaire/wissen-und-monitoring#patente"
+			"href": "/expertises/ia-documentaire/wissen-und-monitoring#patente"
 		},
 		{
 			"label": "Elektronische Signatur",

@@ -1,7 +1,7 @@
 {
 	"metaTitle": "Analisi documentale: estrazione, sintesi e validazione | FDTI",
 	"metaDescription": "FDTI sviluppa workflow di analisi documentale su misura: estrazione dati, sintesi con fonti, controlli aziendali e validazione umana integrati nel sistema informativo.",
-	"label": "Analisi documentale",
+	"label": "IA documentale",
 	"title": "Estrarre, analizzare e controllare i vostri documenti aziendali.",
 	"intro": "Preparare la lettura di una pratica giudiziaria, controllare i documenti di un deposito di bilancio, qualificare un documento tecnico: sviluppiamo i trattamenti e le interfacce che collegano i vostri documenti alla successiva azione aziendale.",
 	"positioning": "Software su misura per estrarre, confrontare e sintetizzare informazioni, con fonti consultabili e passaggi di validazione definiti con i vostri team.",
@@ -34,7 +34,7 @@
 			"label": "Ricerca tecnica",
 			"title": "Qualificare brevetti a partire dal loro contenuto.",
 			"text": "Un prototipo di ricerca in PDF che prepara una qualificazione per tema con riferimenti di pagina, per orientare la lettura degli esperti.",
-			"href": "/solutions/analyse-documentaire/conoscenza-e-monitoraggio#brevetti"
+			"href": "/expertises/ia-documentaire/conoscenza-e-monitoraggio#brevetti"
 		},
 		{
 			"label": "Firma elettronica",

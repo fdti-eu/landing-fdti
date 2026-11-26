@@ -8,14 +8,10 @@
 	import LocaleToggle from './LocaleToggle.svelte';
 	import { isSupportedLocale, type Lang } from '#lib/data.ts';
 	import { buildLocalizedPath } from '#lib/functions/seo.ts';
-	import {
-		navigationCopy,
-		sectorPaths,
-		sectorCopy,
-		solutionIds,
-		solutionLabels
-	} from '#lib/navigation.ts';
-	import { solutionHref } from '#lib/solution-pages.ts';
+	import { navigationCopy, sectorCopy } from '#lib/navigation.ts';
+	import { expertiseHub, expertiseIds, expertiseLabels } from '#lib/expertises.ts';
+	import { expertiseHref } from '#lib/expertise-pages.ts';
+	import { sectorIds, sectorLabels, sectorPath } from '#lib/sectors.ts';
 
 	let isNavbarOpen = $state(false);
 	let menuButton = $state<HTMLButtonElement>();
@@ -55,17 +51,17 @@
 			active: isPathActive('/', page.url.pathname, currentLocale, true)
 		},
 		{
-			href: buildLocalizedPath('/solutions', currentLocale),
-			label: navigation.solutions,
-			active: isPathActive('/solutions', page.url.pathname, currentLocale),
+			href: buildLocalizedPath('/expertises', currentLocale),
+			label: expertiseHub[currentLocale].label,
+			active: isPathActive('/expertises', page.url.pathname, currentLocale),
 			children: [
 				{
-					href: buildLocalizedPath('/solutions', currentLocale),
-					label: navigation.allSolutions
+					href: buildLocalizedPath('/expertises', currentLocale),
+					label: expertiseHub[currentLocale].all
 				},
-				...solutionIds.map((id) => ({
-					href: buildLocalizedPath(solutionHref(id, currentLocale), currentLocale),
-					label: solutionLabels[currentLocale][id]
+				...expertiseIds.map((id) => ({
+					href: buildLocalizedPath(expertiseHref(id, currentLocale), currentLocale),
+					label: expertiseLabels[currentLocale][id]
 				}))
 			]
 		},
@@ -78,32 +74,10 @@
 					href: buildLocalizedPath('/filieres', currentLocale),
 					label: sectorCopy[currentLocale].all
 				},
-				{
-					href: buildLocalizedPath('/filieres/economie-circulaire', currentLocale),
-					label: navigation.circular
-				},
-				{
-					href: buildLocalizedPath(
-						`/filieres/economie-circulaire/${sectorPaths[currentLocale].vehicles}`,
-						currentLocale
-					),
-					label: navigation.vehicles
-				},
-				{
-					href: buildLocalizedPath(
-						`/filieres/economie-circulaire/${sectorPaths[currentLocale].batteries}`,
-						currentLocale
-					),
-					label: navigation.batteries
-				},
-				{
-					href: buildLocalizedPath('/filieres/economie-circulaire/rep-emballages', currentLocale),
-					label: navigation.packaging
-				},
-				{
-					href: buildLocalizedPath('/filieres/justice', currentLocale),
-					label: sectorCopy[currentLocale].justice
-				}
+				...sectorIds.map((id) => ({
+					href: buildLocalizedPath(sectorPath(id), currentLocale),
+					label: sectorLabels[currentLocale][id]
+				}))
 			]
 		},
 		{

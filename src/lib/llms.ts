@@ -8,12 +8,17 @@ import frDocumentAnalysis from '#locales/document-analysis/fr.json';
 import esDocumentAnalysis from '#locales/document-analysis/es.json';
 import deDocumentAnalysis from '#locales/document-analysis/de.json';
 import itDocumentAnalysis from '#locales/document-analysis/it.json';
+import enSectors from '#locales/sectors/en.json';
+import frSectors from '#locales/sectors/fr.json';
+import esSectors from '#locales/sectors/es.json';
+import deSectors from '#locales/sectors/de.json';
+import itSectors from '#locales/sectors/it.json';
 import type { Lang, LocaleData } from '#lib/data.ts';
 import { buildLocalizedUrl } from '#lib/functions/seo.ts';
-import { expertiseOffers, offerPaths } from '#lib/expertise-offers.ts';
-import { sectorCopy, navigationCopy, solutionIds, solutionLabels } from '#lib/navigation.ts';
-import { solutionsContent } from '#lib/solutions.ts';
-import { solutionPageIds, solutionPagePath, solutionPages } from '#lib/solution-pages.ts';
+import { navigationCopy } from '#lib/navigation.ts';
+import { expertiseHub, expertiseIds, expertiseLabels, expertisePath } from '#lib/expertises.ts';
+import { expertiseHref, expertisePages } from '#lib/expertise-pages.ts';
+import { isSectorId, sectorLabels, sectorPath } from '#lib/sectors.ts';
 
 const htmlEntities: Record<string, string> = {
 	amp: '&',
@@ -65,15 +70,6 @@ function formatSection(title: string, content?: string): string {
 function buildLanguageSection(locale: Lang, data: LocaleData): string {
 	const home = data.GetHomePageContent;
 	let output = `\n# ${locale.toUpperCase()}\n`;
-	for (const key of Object.keys(offerPaths) as Array<keyof typeof offerPaths>) {
-		const offer = expertiseOffers[locale][key];
-		output += `\n## ${offer.label}\n${buildLocalizedUrl(offerPaths[key], locale)}\n${offer.description}\n`;
-		for (const item of [...offer.useCases, ...offer.steps]) {
-			output += `\n### ${item.title}\n${item.text}\n`;
-		}
-		output += `\n${offer.boundary}\n`;
-	}
-
 	if (home) {
 		const meta = home.meta_tags?.page_tags?.[0];
 		const seoTitle = meta?.title || home.hero_section?.title || 'FDTI';
@@ -142,54 +138,50 @@ function buildLanguageSection(locale: Lang, data: LocaleData): string {
 			.join('\n');
 	}
 
-	output += formatSection(navigationCopy[locale].sectors, navigationCopy[locale].sectorIntro);
-	output += `\n${buildLocalizedUrl('/filieres', locale)}\n`;
-	output += formatSection(sectorCopy[locale].justice, sectorCopy[locale].justiceIntro);
-	output += `\n${buildLocalizedUrl('/filieres/justice', locale)}\n`;
-	const circular = data.CircularEconomy;
-	output += formatSection(circular.title, circular.intro);
-	output += `\n${buildLocalizedUrl('/filieres/economie-circulaire', locale)}\n`;
-
-	const documentAnalysis = data.DocumentAnalysis;
-	output += formatSection(documentAnalysis.title, documentAnalysis.intro);
-	output += `\n${buildLocalizedUrl('/solutions/analyse-documentaire', locale)}\n`;
-	for (const guide of documentAnalysis.guides) {
-		output += formatSection(guide.title, guide.summary);
-		output += `\n${buildLocalizedUrl(`/solutions/analyse-documentaire/${guide.slug}`, locale)}\n`;
+	const sectors = data.Sectors;
+	output += `\n# ${navigationCopy[locale].sectors}\n${buildLocalizedUrl('/filieres', locale)}\n${sectors.hub.intro}\n`;
+	for (const sector of sectors.pages) {
+		if (!isSectorId(sector.id)) continue;
+		output += `\n## ${sectorLabels[locale][sector.id]}\n${buildLocalizedUrl(sectorPath(sector.id), locale)}\n${sector.title}\n${sector.description}\n${sector.audience}\n`;
+		for (const section of sector.sections) {
+			output += `\n### ${section.title}\n${section.situation}\n${section.actions.map((item) => `- ${item}`).join('\n')}\n${section.result}\n`;
+		}
 	}
 
-	output += `\n# ${navigationCopy[locale].solutions}\n${buildLocalizedUrl('/solutions', locale)}\n`;
-	for (const id of solutionIds) {
-		const family = solutionsContent[locale].families[id];
-		output += formatSection(solutionLabels[locale][id], family.need);
-		output += family.deliverables.map((item) => `- ${item}`).join('\n');
-		output += `\n${family.evidence}\n${buildLocalizedUrl('/solutions', locale)}#${id}\n`;
+	const hub = expertiseHub[locale];
+	output += `\n# ${hub.label}\n${buildLocalizedUrl('/expertises', locale)}\n${hub.intro}\n`;
+	const pages = expertisePages[locale];
+	for (const id of expertiseIds) {
+		const card = hub.cards[id];
+		output += `\n## ${expertiseLabels[locale][id]}\n${buildLocalizedUrl(expertiseHref(id, locale), locale)}\n${card.need}\n`;
+		const page = pages?.pages[id];
+		if (!pages || !page) {
+			output += card.deliverables.map((item) => `- ${item}`).join('\n') + '\n';
+			continue;
+		}
+		output += `${page.lead}\n`;
+		for (const situation of page.situations) {
+			output += `\n### ${situation.title}\n${situation.text}\n`;
+		}
+		output += `\n### ${pages.optionsTitle}\n${page.optionsIntro}\n`;
+		for (const option of page.options) {
+			output += `- ${option.title}. ${pages.whenLabel} : ${option.when} ${pages.impactLabel} : ${option.impact}\n`;
+		}
+		for (const item of [...(page.examples?.items ?? []), ...(page.method?.steps ?? [])]) {
+			output += `\n### ${item.title}\n${item.text}\n`;
+		}
+		if (page.method) output += `\n${page.method.note}\n`;
+		output += `\n### ${pages.deliverablesTitle}\n${page.deliverables.map((item) => `- ${item}`).join('\n')}\n`;
+		if (page.guides) {
+			for (const guide of data.DocumentAnalysis.guides) {
+				output += formatSection(guide.title, guide.summary);
+				output += `\n${buildLocalizedUrl(`${expertisePath(id)}/${guide.slug}`, locale)}\n`;
+			}
+		}
 	}
-
-	const familyPages = solutionPages[locale];
-	if (familyPages) {
-		for (const id of solutionPageIds) {
-			const page = familyPages.pages[id];
-			output += `\n## ${solutionLabels[locale][id]}\n${buildLocalizedUrl(solutionPagePath(id), locale)}\n${page.lead}\n`;
-			for (const situation of page.situations) {
-				output += `\n### ${situation.title}\n${situation.text}\n`;
-			}
-			output += `\n### ${familyPages.optionsTitle}\n${page.optionsIntro}\n`;
-			for (const option of page.options) {
-				output += `- ${option.title}. ${familyPages.whenLabel} : ${option.when} ${familyPages.impactLabel} : ${option.impact}\n`;
-			}
-			for (const item of [...(page.examples?.items ?? []), ...(page.method?.steps ?? [])]) {
-				output += `\n### ${item.title}\n${item.text}\n`;
-			}
-			if (page.method) output += `\n${page.method.note}\n`;
-			output += `\n### ${familyPages.deliverablesTitle}\n${page.deliverables.map((item) => `- ${item}`).join('\n')}\n`;
-		}
-		output += `\n## ${solutionLabels[locale]['ia-documents']}\n${buildLocalizedUrl(solutionPagePath('ia-documents'), locale)}\n${familyPages.documents.optionsIntro}\n`;
-		for (const option of familyPages.documents.options) {
-			output += `- ${option.title}. ${familyPages.whenLabel} : ${option.when} ${familyPages.impactLabel} : ${option.impact}\n`;
-		}
-		output += `\n## ${familyPages.practicesTitle}\n`;
-		for (const practice of familyPages.practices) {
+	if (pages) {
+		output += `\n## ${pages.practicesTitle}\n`;
+		for (const practice of pages.practices) {
 			output += `- ${practice.title} : ${practice.text}\n`;
 		}
 	}
@@ -202,11 +194,11 @@ function buildLanguageSection(locale: Lang, data: LocaleData): string {
 }
 
 export function buildLlmsText() {
-	const frData = { ...frLocale, DocumentAnalysis: frDocumentAnalysis };
-	const enData = { ...enLocale, DocumentAnalysis: enDocumentAnalysis };
-	const esData = { ...esLocale, DocumentAnalysis: esDocumentAnalysis };
-	const deData = { ...deLocale, DocumentAnalysis: deDocumentAnalysis };
-	const itData = { ...itLocale, DocumentAnalysis: itDocumentAnalysis };
+	const frData = { ...frLocale, DocumentAnalysis: frDocumentAnalysis, Sectors: frSectors };
+	const enData = { ...enLocale, DocumentAnalysis: enDocumentAnalysis, Sectors: enSectors };
+	const esData = { ...esLocale, DocumentAnalysis: esDocumentAnalysis, Sectors: esSectors };
+	const deData = { ...deLocale, DocumentAnalysis: deDocumentAnalysis, Sectors: deSectors };
+	const itData = { ...itLocale, DocumentAnalysis: itDocumentAnalysis, Sectors: itSectors };
 
 	return [
 		'# FDTI llms.txt',

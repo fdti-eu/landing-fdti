@@ -1,17 +1,12 @@
 import { error, redirect } from '@sveltejs/kit';
 import { getData, getUseCasesContent, SUPPORTED_LOCALES, type Lang } from '#lib/data.ts';
 import { buildLocalizedPath, type SeoAlternatePaths } from '#lib/functions/seo.ts';
+import { caseTaxonomy, sectorLabels, sectorPath } from '#lib/sectors.ts';
+import { expertiseHub, expertiseLabels } from '#lib/expertises.ts';
+import { expertiseHref } from '#lib/expertise-pages.ts';
 import type { PageLoad } from './$types';
 
 export const prerender = true;
-
-const relatedTopics: Record<string, { document?: string[]; circular?: string[] }> = {
-	'10': { document: ['extraction-et-integration'], circular: ['vehicules'] },
-	'1': { document: ['dossiers-et-controles'] },
-	'2': { circular: ['vehicules'] },
-	'3': { circular: ['batteries', 'documents-et-integrations'] },
-	'8': { circular: ['batteries', 'documents-et-integrations'] }
-};
 
 export async function entries() {
 	const entries: { local?: Lang; slug: string }[] = [];
@@ -72,36 +67,23 @@ export const load: PageLoad = async ({ params, depends }) => {
 		)
 	) as SeoAlternatePaths;
 
-	const topics = relatedTopics[useCase.id];
+	// The sector and expertise pages that present this case study.
+	const tags = caseTaxonomy[useCase.id];
 	const relatedGuides: { href: string; label: string; summary: string }[] = [];
-	if (topics) {
-		const sourceData = local === 'fr' ? localizedData : await getData('fr');
-		const collections = [
-			{
-				slugs: topics.document ?? [],
-				source: sourceData.DocumentAnalysis.guides,
-				localized: localizedData.DocumentAnalysis.guides,
-				root: '/solutions/analyse-documentaire'
-			},
-			{
-				slugs: topics.circular ?? [],
-				source: sourceData.CircularEconomy.dossiers,
-				localized: localizedData.CircularEconomy.dossiers,
-				root: '/filieres/economie-circulaire'
-			}
-		];
-		for (const collection of collections) {
-			for (const slug of collection.slugs) {
-				const index = collection.source.findIndex((guide) => guide.slug === slug);
-				const guide = collection.localized[index];
-				if (!guide) throw error(500, `Missing ${local} related guide for ${slug}`);
-				relatedGuides.push({
-					href: buildLocalizedPath(`${collection.root}/${guide.slug}`, local),
-					label: guide.label,
-					summary: guide.summary
-				});
-			}
-		}
+	if (tags?.sector) {
+		const sector = localizedData.Sectors.pages.find(({ id }) => id === tags.sector);
+		relatedGuides.push({
+			href: buildLocalizedPath(sectorPath(tags.sector), local),
+			label: sectorLabels[local][tags.sector],
+			summary: sector?.summary ?? ''
+		});
+	}
+	for (const id of tags?.expertises ?? []) {
+		relatedGuides.push({
+			href: buildLocalizedPath(expertiseHref(id, local), local),
+			label: expertiseLabels[local][id],
+			summary: expertiseHub[local].cards[id].need
+		});
 	}
 
 	return {
@@ -110,6 +92,6 @@ export const load: PageLoad = async ({ params, depends }) => {
 		locale: local,
 		alternatePaths,
 		relatedGuides,
-		relatedGuidesLabel: localizedData.CircularEconomy.explore
+		relatedGuidesLabel: localizedData.Sectors.labels.caseRelatedTitle
 	};
 };

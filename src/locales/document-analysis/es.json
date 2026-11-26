@@ -1,7 +1,7 @@
 {
 	"metaTitle": "Análisis documental: extracción, síntesis y validación | FDTI",
 	"metaDescription": "FDTI desarrolla flujos de análisis documental a medida: extracción de datos, síntesis con fuentes, controles de negocio y validación humana integrados en el SI.",
-	"label": "Análisis documental",
+	"label": "IA documental",
 	"title": "Extraer, analizar y controlar sus documentos empresariales.",
 	"intro": "Preparar la lectura de un expediente judicial, controlar las piezas de un depósito de cuentas, calificar un documento técnico: desarrollamos los tratamientos y las interfaces que conectan sus documentos con la siguiente acción empresarial.",
 	"positioning": "Software a medida para extraer, conciliar y sintetizar información, con fuentes consultables y etapas de validación definidas con sus equipos.",
@@ -34,7 +34,7 @@
 			"label": "Investigación técnica",
 			"title": "Calificar patentes a partir de su contenido.",
 			"text": "Un prototipo de búsqueda en PDF que prepara una calificación por tema con referencias de páginas, para orientar la lectura de expertos.",
-			"href": "/solutions/analyse-documentaire/conocimiento-y-vigilancia#patentes"
+			"href": "/expertises/ia-documentaire/conocimiento-y-vigilancia#patentes"
 		},
 		{
 			"label": "Firma electrónica",

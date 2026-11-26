@@ -1,8 +1,7 @@
 <script lang="ts">
 	import ContactLink from '#lib/components/ContactLink.svelte';
-	import type { LocaleData } from '#lib/data.ts';
 	interface Props {
-		content: Pick<LocaleData['CircularEconomy'], 'ctaText' | 'ctaButton'>;
+		content: { ctaText: string; ctaButton: string };
 		eventPlacement?: string;
 	}
 

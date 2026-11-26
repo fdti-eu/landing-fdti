@@ -1,0 +1,433 @@
+{
+	"hub": {
+		"title": "Settori",
+		"intro": "Software adatto agli attori, ai flussi e ai requisiti di ogni settore.",
+		"circularLabel": "Economia circolare",
+		"metaTitle": "Filières : automobile, batteries, emballages, justice | FDTI",
+		"metaDescription": "Des logiciels métier adaptés aux acteurs, aux flux et aux contraintes de chaque filière : automobile et véhicules hors d’usage, batteries, emballages et justice.",
+		"otherTitle": "Votre secteur n’apparaît pas ici ?",
+		"otherText": "Ces filières sont celles où nous avons le plus travaillé. Nos expertises s’appliquent au-delà : nous avons aussi développé des outils pour la distribution, l’éclairage public et une organisation non gouvernementale.",
+		"otherExpertises": "Voir nos expertises",
+		"otherWork": "Voir toutes nos réalisations"
+	},
+	"labels": {
+		"back": "Tutti i settori",
+		"casesTitle": "I nostri progetti in questo settore",
+		"expertisesTitle": "Competenze coinvolte",
+		"caseRelatedTitle": "Settore e competenze",
+		"detailLink": "Vedere il settore",
+		"contents": "Indice",
+		"actionLabel": "Cosa fa l'applicazione",
+		"dataLabel": "Dati e azioni gestiti",
+		"ruleLabel": "Il dettaglio che conta",
+		"resultLabel": "Cosa ottiene il team",
+		"backToContents": "Tornate all'indice",
+		"contact": "Parliamo di un caso concreto",
+		"faqTitle": "Prima di avviare un progetto",
+		"ctaText": "Mostrateci un flusso reale, i soggetti coinvolti e gli strumenti in uso.",
+		"ctaButton": "Contattare FDTI"
+	},
+	"faqs": [
+		{
+			"question": "È un software pronto all'uso?",
+			"answer": "Progettiamo e sviluppiamo applicazioni su misura. Gli esempi mostrano funzionalità che abbiamo già realizzato; definiamo con voi quelle adatte alle vostre esigenze, le regole da adattare e i sistemi da collegare."
+		},
+		{
+			"question": "Dobbiamo sostituire gli strumenti esistenti (ERP, trasporti, MES, fatturazione...)?",
+			"answer": "Il primo passo è individuare ciò che è già coperto. Un'integrazione o un modulo complementare può bastare. Verifichiamo le possibilità di scambio con i vostri team IT prima di definire l'ambito."
+		},
+		{
+			"question": "L'applicazione garantisce la conformità normativa?",
+			"answer": "Implementa i controlli e gli scambi documentali definiti per il progetto. La classificazione dei rifiuti, le regole di trasporto e gli obblighi applicabili devono essere convalidati dai responsabili competenti. Un codice EER o un collegamento a Trackdéchets, piattaforma specifica dei flussi di rifiuti francesi, non garantiscono da soli la conformità."
+		},
+		{
+			"question": "Lavorate solo con veicoli e batterie?",
+			"answer": "Sono le filiere illustrate qui attraverso i nostri progetti. Per altre attività esaminiamo analogie e differenze: prodotti o materiali, soggetti, documenti, transazioni e strumenti esistenti. La pertinenza si valuta in base alle operazioni da gestire."
+		},
+		{
+			"question": "Qual è il ruolo dell'IA?",
+			"answer": "Quando un'esigenza riguarda la lettura di documenti, l'estrazione di informazioni o il supporto alla classificazione, possiamo valutare un componente di IA. Non tutte le funzionalità descritte dipendono dall'IA: l'identificazione tramite API, le regole di inserimento e gli scambi di stato rispondono già a esigenze concrete."
+		}
+	],
+	"pages": [
+		{
+			"id": "automobile",
+			"group": "circular",
+			"metaTitle": "Automotive | FDTI",
+			"metaDescription": "Targa o VIN, caratteristiche recuperate, documenti amministrativi e interfacce per la rete di ritiro.",
+			"title": "Identificare il veicolo. Completare la pratica. Organizzarne il ritiro.",
+			"summary": "Targa o VIN, caratteristiche recuperate, documenti amministrativi e interfacce per la rete di ritiro.",
+			"description": "Un privato o un'officina inizia dichiarando un veicolo. A partire da questi dati, i team devono ottenere informazioni affidabili, predisporre i documenti e trasmettere la richiesta ai soggetti incaricati. Ecco le funzionalità che abbiamo sviluppato per collegare queste fasi.",
+			"audience": "Pour les constructeurs, les réseaux de reprise, les garages, les centres de traitement et les opérateurs de filière REP.",
+			"terms": ["Targa / VIN", "Percorsi B2B e B2C", "Firma elettronica"],
+			"context": "Esempio di progetto: piattaforma di ritiro dei veicoli, con percorsi per privati e professionisti, collegata a un sistema gestionale esistente.",
+			"sections": [
+				{
+					"id": "identification",
+					"title": "Partire da una targa o da un VIN, non da una scheda vuota.",
+					"navLabel": "Arricchimento dei dati tramite targa / VIN",
+					"situation": "Arricchire una scheda veicolo a partire da una targa o un VIN: recuperare marca, modello e caratteristiche disponibili da un servizio di identificazione.",
+					"actions": [
+						"Il dichiarante indica il paese e il tipo di identificativo disponibile: targa o VIN, il numero di identificazione del veicolo.",
+						"L'applicazione interroga un servizio di identificazione e riporta nella scheda le caratteristiche ottenute.",
+						"I campi obbligatori rimasti vuoti vengono richiesti all'utente. Una modalità manuale consente di completare la dichiarazione quando i dati non sono disponibili."
+					],
+					"rule": "La modalità di identificazione e i campi richiesti variano in base al paese. L'integrazione non presuppone che ogni ricerca restituisca una scheda completa.",
+					"result": "Una scheda veicolo strutturata, con le caratteristiche disponibili recuperate e le informazioni mancanti completate.",
+					"data": [
+						"Paese di immatricolazione",
+						"Targa o VIN",
+						"Marca e modello",
+						"Caratteristiche e campi mancanti"
+					]
+				},
+				{
+					"id": "dossier",
+					"title": "Far avanzare la pratica amministrativa insieme alla richiesta.",
+					"navLabel": "Pratica e firme",
+					"situation": "Il percorso raccoglie i documenti del dichiarante, genera i documenti di cessione e distruzione previsti per le operazioni francesi e li trasmette ai firmatari.",
+					"actions": [
+						"Il flusso riunisce le informazioni e i documenti necessari per gestire la richiesta.",
+						"Il team ritrova questi elementi nella pratica del veicolo, anziché in scambi separati.",
+						"La generazione dei documenti di cessione e distruzione e la relativa firma elettronica sono integrate nel processo previsto per le operazioni francesi interessate."
+					],
+					"rule": "Il contenuto documentale e le fasi di firma dipendono dal paese e dalla procedura. Il progetto utilizza i documenti applicabili e definisce i firmatari previsti.",
+					"result": "La richiesta, i relativi documenti e il monitoraggio delle firme sono associati al veicolo interessato.",
+					"data": [
+						"Informazioni del dichiarante",
+						"Documenti della pratica",
+						"Documenti di cessione / distruzione",
+						"Monitoraggio delle firme"
+					]
+				},
+				{
+					"id": "reseau",
+					"title": "Offrire alla rete uno strumento di lavoro condiviso.",
+					"navLabel": "Rete di ritiro",
+					"situation": "Interfacce distinte consentono a privati e officine di dichiarare i veicoli, ai centri per veicoli fuori uso di seguire le prese in carico e ai team di coordinamento di consultare l’avanzamento della rete.",
+					"actions": [
+						"Percorsi distinti raccolgono le richieste di privati e professionisti.",
+						"Le interfacce di gestione consentono a team e partner di monitorare i veicoli e le fasi di presa in carico.",
+						"I collegamenti al sistema esistente fanno circolare le informazioni necessarie tra dichiarazione, raccolta e monitoraggio fino alla demolizione."
+					],
+					"rule": "Il portale pubblico e lo strumento professionale rispondono a esigenze diverse. Le schermate e gli accessi devono rispettare questa separazione.",
+					"result": "Monitoraggio per veicolo e interfacce adatte a chi dichiara, prende in carico e coordina le operazioni.",
+					"data": [
+						"Dichiarazione privato / professionista",
+						"Officine e centri per veicoli fuori uso",
+						"Fasi di presa in carico",
+						"Scambi con il sistema esistente"
+					]
+				}
+			]
+		},
+		{
+			"id": "batteries",
+			"group": "circular",
+			"metaTitle": "Batterie | FDTI",
+			"metaDescription": "Codice EER, stato e diagnosi, lista dei colli, prezzi di trattamento e trasporto, ricezione e monitoraggio del trattamento.",
+			"title": "Una batteria da gestire, con caratteristiche, vincoli e condizioni di ritiro.",
+			"summary": "Codice EER, stato e diagnosi, lista dei colli, prezzi di trattamento e trasporto, ricezione e monitoraggio del trattamento.",
+			"description": "Una batteria non è soltanto un riferimento e un indirizzo di prelievo. Il tipo, lo stato, i documenti e le condizioni accettate ne influenzano la presa in carico. Abbiamo sviluppato i moduli seguenti per progetti di riciclo e batterie di seconda vita.",
+			"audience": "Pour les constructeurs, les détenteurs de batteries, les collecteurs, les recycleurs et les acheteurs de seconde vie.",
+			"terms": ["Codice EER", "Stato / diagnosi / ADR", "Lista dei colli e offerte di prezzo"],
+			"context": "Esempi tratti da diverse applicazioni sviluppate per un costruttore automobilistico e un riciclatore di batterie. I moduli sono presentati insieme per spiegare le operazioni che coprono.",
+			"sections": [
+				{
+					"id": "identification",
+					"title": "Identificare la batteria e indicarne il codice del rifiuto.",
+					"navLabel": "Identificazione batterie, VIN / BIN e catalogo",
+					"situation": "La dichiarazione riunisce gli identificativi VIN o BIN e le caratteristiche del catalogo: modello, dimensioni e peso. Il detentore completa stato, carica, stato di salute, codici EER e ONU, giustificativi e fotografie.",
+					"actions": [
+						"La dichiarazione associa la batteria al relativo tipo e alle informazioni del detentore.",
+						"Il flusso propone un codice EER (Elenco europeo dei rifiuti), indicato anche con l'acronimo inglese EWC, a partire dalla dichiarazione esistente o dal tipo di batteria di riferimento.",
+						"Il dichiarante può selezionare o correggere il codice. Questo viene salvato nella pratica e le modifiche sono consultabili nello storico."
+					],
+					"rule": "La precompilazione proviene da un catalogo di riferimento. Non sostituisce la convalida della classificazione del rifiuto da parte dei soggetti responsabili.",
+					"result": "Una batteria caratterizzata in una pratica utilizzabile per raccolta, trasporto e tracciabilità.",
+					"data": [
+						"Riferimento e tipo di batteria",
+						"Detentore",
+						"Codice EER selezionato",
+						"Storico delle modifiche"
+					]
+				},
+				{
+					"id": "diagnostic",
+					"title": "Rilevare lo stato della batteria prima del prelievo.",
+					"navLabel": "Diagnosi e stato",
+					"situation": "Il dichiarante registra lo stato della batteria e allega diagnosi, fotografie e lista di controllo. L’interfaccia mostra le informazioni di trasporto ADR associate allo stato selezionato.",
+					"actions": [
+						"Il dichiarante indica lo stato della batteria e allega i documenti di diagnosi e controllo previsti dal flusso.",
+						"Le informazioni di trasporto ADR associate allo stato selezionato vengono mostrate nell'interfaccia.",
+						"Sono richieste fotografie generali e, in base al contesto del dichiarante e alla leggibilità dell'identificativo, una fotografia del numero di serie."
+					],
+					"rule": "I documenti richiesti dipendono dal contesto. Le regole di trasporto e imballaggio vengono definite con i responsabili competenti; il portale non le deduce da una fotografia.",
+					"result": "Una pratica che riunisce lo stato dichiarato, le fotografie e i documenti necessari per valutare la presa in carico.",
+					"data": [
+						"Stato della batteria",
+						"Diagnosi e lista di controllo",
+						"Fotografie e numero di serie",
+						"Informazioni ADR"
+					]
+				},
+				{
+					"id": "collecte",
+					"title": "Creare una lista dei colli coerente.",
+					"navLabel": "Imballaggio, pallettizzazione e raccolta",
+					"situation": "L’utente raggruppa i colli di più dichiarazioni in una lista di imballaggio. L’applicazione verifica la compatibilità dell’operatore della raccolta e del sito di destinazione per preparare una partenza comune.",
+					"actions": [
+						"L'utente consulta le dichiarazioni con detentore, operatore della raccolta, sito di consegna, chimica, imballaggio e stato.",
+						"Seleziona i colli da includere nella lista dei colli, o packing list.",
+						"Nel flusso sviluppato, la selezione impedisce di combinare siti destinatari o operatori della raccolta incompatibili con il raggruppamento in corso."
+					],
+					"rule": "Questo controllo di raggruppamento è una regola operativa esplicita. Per la vostra organizzazione definiamo i criteri che consentono o impediscono una partenza congiunta.",
+					"result": "Una lista dei colli collegata alle dichiarazioni, all'imballaggio, alla pallettizzazione e al trasporto previsto.",
+					"data": [
+						"Dichiarazioni e colli",
+						"Operatore della raccolta",
+						"Sito di consegna",
+						"Chimica, imballaggio e ADR"
+					]
+				},
+				{
+					"id": "offres",
+					"title": "Distinguere il prezzo di trattamento dal costo logistico.",
+					"navLabel": "Offerte e prezzi",
+					"situation": "I fornitori propongono separatamente prezzi di trattamento e logistica, con valuta e commento. Ogni offerta conserva autore, data e stato di accettazione o rifiuto.",
+					"actions": [
+						"Una proposta comprende il prezzo di trattamento, il costo logistico, la valuta e un eventuale commento.",
+						"Le proposte successive vengono conservate con autore, data e stato di accettazione o rifiuto.",
+						"Le operazioni sulle offerte sono accessibili ai fornitori anche tramite API. Le notifiche possono segnalare al loro sistema la creazione o l'accettazione di un'offerta."
+					],
+					"rule": "L'esempio riguarda la negoziazione dei prezzi per batterie e gruppi di prelievo. Un'attività di intermediazione con più contratti di acquisto e vendita richiederebbe una definizione specifica dell'ambito.",
+					"result": "Le condizioni proposte e accettate restano consultabili con la pratica, senza dover cercare l'ultimo accordo in una catena di e-mail.",
+					"data": [
+						"Prezzo di trattamento",
+						"Costo logistico e valuta",
+						"Autore e data della proposta",
+						"Accettazione / rifiuto"
+					]
+				},
+				{
+					"id": "reception",
+					"title": "Collegare raccolta, ricezione e trattamento.",
+					"navLabel": "Ricezione e trattamento",
+					"situation": "L’applicazione segue le fasi pronta per il ritiro, raccolta, ricevuta e trattata. La ricezione registra data e operatore; gli scambi con Trackdéchets aggiornano il BSD nei percorsi interessati.",
+					"actions": [
+						"Gli stati distinguono in particolare le batterie pronte per il prelievo, raccolte, ricevute e trattate.",
+						"In un flusso francese collegato a Trackdéchets, la ricezione registra una data e il nome della persona che riceve, quindi aggiorna il BSD associato e la dichiarazione.",
+						"I partner possono essere informati dei cambi di stato per aggiornare il proprio monitoraggio."
+					],
+					"rule": "Il monitoraggio fisico e quello documentale sono collegati, ma restano distinti. Il flusso mostra la fase raggiunta e le azioni ancora da svolgere.",
+					"result": "Una dichiarazione monitorata dopo la partenza dal sito del detentore, con le fasi e i documenti associati.",
+					"data": [
+						"Stato della batteria",
+						"Data e responsabile della ricezione",
+						"BSD francese associato, se applicabile",
+						"Stato del trattamento"
+					]
+				},
+				{
+					"id": "classification",
+					"title": "EER e ADR: due informazioni, due finalità.",
+					"navLabel": "EER e ADR",
+					"situation": "Il codice dell'elenco dei rifiuti e le informazioni relative al trasporto devono essere inseriti nel punto corretto. Riunirli sotto un'etichetta di «conformità» non basta a spiegare cosa fa lo strumento.",
+					"actions": [
+						"Il codice EER è associato alla dichiarazione e può essere proposto in base al tipo di batteria di riferimento.",
+						"Lo stato della batteria viene indicato separatamente, insieme ai documenti diagnostici richiesti.",
+						"L'interfaccia mostra le informazioni ADR previste per tale stato. I team definiscono le regole di inserimento, i giustificativi e le convalide necessarie."
+					],
+					"rule": "L'applicazione organizza i dati e applica regole definite. Non trasforma automaticamente un codice EER in un'autorizzazione al trasporto o al trattamento.",
+					"result": "Informazioni distinte e consultabili, utili ai soggetti competenti per esaminare la pratica.",
+					"data": [
+						"Codice del rifiuto EER",
+						"Stato e diagnosi",
+						"Informazioni di trasporto ADR",
+						"Documenti e convalide"
+					]
+				},
+				{
+					"id": "bsd",
+					"title": "Integrare il BSD nel monitoraggio della dichiarazione.",
+					"navLabel": "BSD e Trackdéchets, flussi francesi",
+					"situation": "L’applicazione crea e aggiorna i documenti francesi di tracciabilità dei rifiuti (BSD) tramite Trackdéchets, segue le firme del produttore e dell’operatore della raccolta e trasmette le informazioni di ricezione e trattamento.",
+					"actions": [
+						"L'applicazione crea o aggiorna un BSD tramite la piattaforma francese Trackdéchets e ne conserva l'identificativo con la dichiarazione.",
+						"Ne consulta lo stato e distingue, in particolare, la firma mancante del produttore da quella dell'operatore della raccolta.",
+						"Il flusso può subordinare l'azione di ricezione a queste firme, quindi trasmettere le informazioni di ricezione e trattamento."
+					],
+					"rule": "Una fase bloccata deve indicare perché e chi deve sbloccarla. Il controllo descritto appartiene al flusso sviluppato per i rifiuti francesi, non è una regola giuridica universale né un obbligo italiano.",
+					"result": "Il BSD e la dichiarazione restano collegati; l'utente vede lo stato documentale e le azioni richieste.",
+					"data": [
+						"Identificativo del BSD francese",
+						"Stato e firme",
+						"Data e responsabile della ricezione",
+						"Informazioni sul trattamento"
+					]
+				},
+				{
+					"id": "connexions",
+					"title": "Scambiare oggetti aziendali, non solo file.",
+					"navLabel": "API e sistemi dei partner",
+					"situation": "API e notifiche scambiano dati delle batterie, offerte di prezzo e cambi di stato con i sistemi dei fornitori. Importazioni ed esportazioni completano gli scambi in base agli strumenti esistenti.",
+					"actions": [
+						"Un'API per i fornitori consente, tra l'altro, di esportare o importare dati sulle batterie e gestire proposte di prezzo.",
+						"Le notifiche in uscita segnalano eventi precisi: batteria assegnata, pronta per il prelievo, ricevuta o trattata; offerta creata o accettata.",
+						"Gli accessi sono autenticati e limitati all'ambito del partner. Le interfacce e i formati di scambio vengono definiti per le operazioni interessate."
+					],
+					"rule": "Un collegamento al vostro ERP o software logistico deve essere verificato: dati disponibili, direzione dello scambio, diritti e gestione degli errori. Non presupponiamo l'esistenza di un connettore universale.",
+					"result": "Un partner può aggiornare il monitoraggio dal proprio sistema e ricevere gli eventi utili alle sue operazioni.",
+					"data": [
+						"Dati della batteria",
+						"Proposte e accordi di prezzo",
+						"Eventi di stato",
+						"Identità e ambito del partner"
+					]
+				}
+			]
+		},
+		{
+			"id": "emballages",
+			"group": "circular",
+			"metaTitle": "Logiciels sur mesure pour les emballages et la REP | FDTI",
+			"metaDescription": "Référentiel emballages, collecte fournisseurs, restitutions REP et piste d’audit : FDTI adapte son savoir-faire de l’économie circulaire aux données emballages.",
+			"title": "Relier chaque produit à ses emballages, et chaque quantité à sa source.",
+			"summary": "Référentiel emballages, collecte des données fournisseurs, restitutions REP et piste d’audit, intégrés à vos outils existants.",
+			"description": "Les volumes vendus sont dans l’ERP, la nomenclature dans le PLM, les poids dans un fichier achats et la composition dans une fiche technique. Nous développons les outils qui relient ces données, font compléter celles qui manquent et préparent les restitutions attendues.",
+			"audience": "Pour les metteurs sur le marché, les fabricants d’emballages, les éco-organismes et les opérateurs de réemploi, de collecte ou de recyclage.",
+			"terms": ["Référentiel emballages", "Collecte fournisseurs", "Restitutions REP"],
+			"context": "Notre expérience en économie circulaire porte sur les véhicules et les batteries. Nous proposons d’adapter ce savoir-faire aux emballages : les parcours ci-dessous décrivent ce que nous développerions, pas une réalisation livrée.",
+			"sections": [
+				{
+					"id": "referentiel",
+					"title": "Relier chaque produit aux emballages qui le composent.",
+					"navLabel": "Référentiel emballages",
+					"situation": "Le fournisseur connaît une référence de pot ou de film, votre ERP un SKU, votre catalogue un GTIN. Une même référence d’emballage sert à plusieurs produits ; un produit change de conditionnement.",
+					"actions": [
+						"Importer les données depuis les API disponibles, les exports ERP, PIM ou PLM et les fichiers fournisseurs, en conservant l’origine, la date et le périmètre de chaque import.",
+						"Relier produit commercial, configuration d’emballage et composants : contenant, fermeture, étiquette, regroupement, transport.",
+						"Présenter les correspondances proposées entre références internes et fournisseurs avec les éléments qui les justifient, et faire arbitrer les cas ambigus."
+					],
+					"rule": "Les correspondances sont datées et versionnées. Deux emballages proches ne sont jamais fusionnés sans validation.",
+					"result": "Un référentiel où chaque produit est relié à ses composants d’emballage, avec l’origine de chaque donnée.",
+					"data": [
+						"Produit, SKU et GTIN",
+						"Configuration et composants d’emballage",
+						"Matériau, masse et unité",
+						"Fournisseur, justificatif et date de validité"
+					]
+				},
+				{
+					"id": "donnees-manquantes",
+					"title": "Rendre visible la donnée qui manque, et la faire compléter.",
+					"navLabel": "Collecte fournisseurs et contrôles",
+					"situation": "Une connexion à l’ERP ne fournit pas un poids jamais renseigné. Il faut identifier le fournisseur concerné, demander la bonne information, suivre la réponse et faire valider la preuve.",
+					"actions": [
+						"Contrôler les unités, les poids, les matériaux et la validité des justificatifs à chaque import.",
+						"Orienter chaque manque vers la personne ou le fournisseur qui peut y répondre, avec les références concernées.",
+						"Suivre les demandes, recevoir les justificatifs et faire valider les valeurs avant leur utilisation."
+					],
+					"rule": "Une valeur inconnue reste visible : elle n’est ni estimée sans le dire, ni absorbée dans un total.",
+					"result": "Une file de travail qui indique ce qui bloque, qui peut répondre et quelles références sont concernées.",
+					"data": [
+						"Poids absent ou unité incompatible",
+						"Justificatif périmé",
+						"Fournisseur à solliciter",
+						"Statut de la demande et preuve reçue"
+					]
+				},
+				{
+					"id": "restitutions",
+					"title": "Préparer les restitutions REP et pouvoir expliquer chaque quantité.",
+					"navLabel": "Restitutions et piste d’audit",
+					"situation": "Les campagnes de déclaration demandent des quantités par catégorie, par entité, par pays et par période. Les règles changent, et il faut pouvoir expliquer après coup comment chaque chiffre a été obtenu.",
+					"actions": [
+						"Appliquer les correspondances vers les catégories du destinataire, par entité, pays et période.",
+						"Produire le fichier attendu, ou utiliser une API lorsqu’elle existe, après validation du périmètre et des règles.",
+						"Conserver les corrections, les validations et la version des règles utilisées pour chaque restitution."
+					],
+					"rule": "La REP et le règlement européen sur les emballages (PPWR) ne se confondent pas : les exigences applicables sont qualifiées avec vos responsables. Le logiciel ne certifie pas la conformité.",
+					"result": "Depuis une ligne de restitution, l’équipe retrouve les volumes sources, la version de l’emballage, les conversions et les justificatifs utilisés.",
+					"data": [
+						"Entité, pays et période",
+						"Catégories du destinataire",
+						"Volumes sources et conversions",
+						"Corrections et validations"
+					]
+				}
+			]
+		},
+		{
+			"id": "justice",
+			"group": "",
+			"metaTitle": "Logiciels et IA pour la justice et les contentieux | FDTI",
+			"metaDescription": "Pré-analyse sourcée des dossiers, contrôle des dépôts de comptes annuels, tableaux d’indemnisation justifiés : FDTI développe des outils pour les greffes, juridictions et équipes judiciaires.",
+			"title": "Préparer le dossier, contrôler les pièces, justifier chaque montant.",
+			"summary": "Préparer la lecture d’un dossier judiciaire, contrôler ses pièces et retrouver la source d’un calcul sans se substituer à la décision judiciaire.",
+			"description": "Nous développons les outils qui préparent la lecture d’un dossier, contrôlent les pièces d’un dépôt et rattachent chaque montant à sa source. Ils s’intègrent aux logiciels en place et peuvent être hébergés sur vos serveurs. La décision reste à la personne compétente.",
+			"audience": "Pour les greffes et juridictions, les éditeurs de logiciels judiciaires et les équipes chargées de contentieux de masse.",
+			"terms": ["Pré-analyse sourcée", "Contrôle des dépôts", "Contentieux collectif"],
+			"context": "Exemples issus d’une plateforme d’IA utilisée dans les tribunaux de commerce et d’une application de préparation des indemnisations dans un contentieux collectif.",
+			"sections": [
+				{
+					"id": "pre-analyse",
+					"title": "Retrouver la page qui étaye chaque argument.",
+					"navLabel": "Pré-analyse d’une affaire",
+					"situation": "Pour préparer une audience, le juge doit retrouver les demandes de chaque partie et les arguments répartis dans plusieurs conclusions et pièces.",
+					"actions": [
+						"Le traitement extrait le contenu des pièces PDF du dossier, y compris des liasses numérisées.",
+						"L’analyse structure les faits, les demandes et les moyens de chaque partie.",
+						"Chaque point est rattaché au document et aux pages sources ; les pièces non exploitables sont signalées pour être reprises."
+					],
+					"rule": "L’outil prépare la lecture, il ne se substitue pas à l’appréciation du juge. Un PDF sans texte exploitable est signalé, pas présenté comme analysé.",
+					"result": "Le juge confronte la synthèse aux écrits des parties, avec le numéro de page correspondant.",
+					"data": [
+						"Conclusions et pièces des parties",
+						"Faits, demandes et moyens",
+						"Document et page source",
+						"Pièces à reprendre"
+					]
+				},
+				{
+					"id": "comptes-annuels",
+					"title": "Contrôler les pièces d’un dépôt de comptes annuels.",
+					"navLabel": "Contrôle des dépôts",
+					"situation": "Pour contrôler un dépôt, le greffier identifie le bilan, les annexes et la déclaration de confidentialité, puis vérifie que l’exercice et les montants concordent d’une pièce à l’autre.",
+					"actions": [
+						"Le moteur classe les pièces reçues : bilan, compte de résultat, annexes, déclaration de confidentialité.",
+						"Il sélectionne les contrôles applicables et vérifie la cohérence de l’exercice, des montants et de la confidentialité demandée.",
+						"Les résultats sont restitués dans le logiciel du greffe : ce qui concorde, l’écart signalé, ce qui appelle une relecture."
+					],
+					"rule": "Chaque contrôle dépend d’une règle métier et du type de pièce. Détecter une incohérence ne constitue pas une certification de validité juridique du dépôt.",
+					"result": "Le greffier accède directement aux points de contrôle et aux écarts à trancher avant de valider un dépôt.",
+					"data": [
+						"Pièces attendues et reçues",
+						"Exercice et montants",
+						"Confidentialité demandée",
+						"Écarts à trancher"
+					]
+				},
+				{
+					"id": "indemnisation",
+					"title": "Préparer les tableaux d’indemnisation et justifier chaque montant.",
+					"navLabel": "Contentieux collectif",
+					"situation": "Dans un contentieux portant sur des milliers de personnes, les décisions, les classeurs des avocats et les évaluations d’experts n’écrivent ni les noms ni les montants de la même façon.",
+					"actions": [
+						"L’application extrait les données des décisions PDF et importe les classeurs sans perdre les lignes d’origine.",
+						"Elle propose les rapprochements de personnes ; l’équipe arbitre les homonymies et les demandes rectifiées.",
+						"Elle applique les conversions de devises aux taux officiels datés et génère les tableaux éditables destinés au jugement."
+					],
+					"rule": "Chaque arbitrage humain est conservé : une correction garde la valeur initiale et son motif.",
+					"result": "Pour chaque ligne, l’équipe retrouve la pièce source, l’évaluation d’expertise, la valeur initiale, le montant retenu et le motif de toute correction.",
+					"data": [
+						"Décisions et classeurs des avocats",
+						"Évaluations d’experts",
+						"Rapprochements de personnes",
+						"Montant initial, montant retenu et motif"
+					]
+				}
+			]
+		}
+	]
+}

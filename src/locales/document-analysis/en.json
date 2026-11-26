@@ -1,7 +1,7 @@
 {
 	"metaTitle": "Document analysis: extraction, synthesis and validation | FDTI",
 	"metaDescription": "FDTI builds custom document-analysis workflows: data extraction, sourced summaries, business checks and human validation integrated with your systems.",
-	"label": "Document analysis",
+	"label": "Document AI",
 	"title": "Extract, analyze and control your business documents.",
 	"intro": "Prepare the review of a legal case file, check the documents in an annual-accounts filing, qualify a technical document: we build the processing and interfaces that connect your documents to the next business action.",
 	"positioning": "Custom software to extract, cross-check and summarize information, with source references and validation steps defined with your teams.",
@@ -34,7 +34,7 @@
 			"label": "Technical research",
 			"title": "Qualify patents from their content.",
 			"text": "A PDF-search prototype that prepares thematic qualification with page references, to guide expert review.",
-			"href": "/solutions/analyse-documentaire/knowledge-and-monitoring#patents"
+			"href": "/expertises/ia-documentaire/knowledge-and-monitoring#patents"
 		},
 		{
 			"label": "Electronic signature",

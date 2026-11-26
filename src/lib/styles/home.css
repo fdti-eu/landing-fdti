@@ -280,7 +280,7 @@
 	.capability-link:focus-visible {
 		color: var(--color-white);
 	}
-	.capability-solutions {
+	.capability-expertises {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 12px 28px;
@@ -288,17 +288,17 @@
 		padding-top: 24px;
 		border-top: 1px solid var(--color-grey);
 	}
-	.capability-solutions a {
+	.capability-expertises a {
 		color: var(--color-white);
 		text-decoration: underline;
 		text-underline-offset: 5px;
 	}
-	.capability-solutions a:first-child {
+	.capability-expertises a:first-child {
 		color: var(--color-yellow);
 		font-weight: 700;
 	}
-	.capability-solutions a:hover,
-	.capability-solutions a:focus-visible {
+	.capability-expertises a:hover,
+	.capability-expertises a:focus-visible {
 		color: var(--color-yellow);
 	}
 	.sectors-preview-section {

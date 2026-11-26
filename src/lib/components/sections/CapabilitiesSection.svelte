@@ -4,12 +4,17 @@
 	import CapabilityDiagram from './CapabilityDiagram.svelte';
 	import type { Lang } from '#lib/data.ts';
 	import { buildLocalizedPath } from '#lib/functions/seo.ts';
-	import { navigationCopy, solutionIds, solutionLabels, type SolutionId } from '#lib/navigation.ts';
-	import { solutionHref } from '#lib/solution-pages.ts';
+	import {
+		expertiseHub,
+		expertiseIds,
+		expertiseLabels,
+		type ExpertiseId
+	} from '#lib/expertises.ts';
+	import { expertiseHref } from '#lib/expertise-pages.ts';
 
-	const capabilitySolutions: SolutionId[] = [
-		'ia-documents',
-		'automatisation-agents',
+	const capabilityExpertises: ExpertiseId[] = [
+		'agents-copilotes-ia',
+		'automatisation-processus',
 		'applications-web'
 	];
 
@@ -170,18 +175,18 @@
 				</div>
 				<a
 					class="capability-link"
-					href={buildLocalizedPath(solutionHref(capabilitySolutions[index], locale), locale)}
+					href={buildLocalizedPath(expertiseHref(capabilityExpertises[index], locale), locale)}
 				>
-					{solutionLabels[locale][capabilitySolutions[index]]}
+					{expertiseLabels[locale][capabilityExpertises[index]]}
 				</a>
 			</Card>
 		{/each}
 	</div>
-	<nav class="capability-solutions" aria-label={navigationCopy[locale].solutions}>
-		<a href={buildLocalizedPath('/solutions', locale)}>{navigationCopy[locale].allSolutions}</a>
-		{#each solutionIds as id (id)}
-			<a href={buildLocalizedPath(solutionHref(id, locale), locale)}>
-				{solutionLabels[locale][id]}
+	<nav class="capability-expertises" aria-label={expertiseHub[locale].label}>
+		<a href={buildLocalizedPath('/expertises', locale)}>{expertiseHub[locale].all}</a>
+		{#each expertiseIds as id (id)}
+			<a href={buildLocalizedPath(expertiseHref(id, locale), locale)}>
+				{expertiseLabels[locale][id]}
 			</a>
 		{/each}
 	</nav>
