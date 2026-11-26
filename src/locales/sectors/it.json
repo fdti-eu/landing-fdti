@@ -2,7 +2,6 @@
 	"hub": {
 		"title": "Settori",
 		"intro": "Software adatto agli attori, ai flussi e ai requisiti di ogni settore.",
-		"circularLabel": "Economia circolare",
 		"metaTitle": "Filières : économie circulaire, automobile, batteries, emballages, justice | FDTI",
 		"metaDescription": "Des logiciels métier adaptés aux acteurs, aux flux et aux contraintes de chaque filière : économie circulaire, automobile, batteries, emballages et justice.",
 		"otherTitle": "Et dans votre secteur ?",
@@ -25,8 +24,7 @@
 		"contact": "Parliamo di un caso concreto",
 		"faqTitle": "Prima di avviare un progetto",
 		"ctaText": "Mostrateci un flusso reale, i soggetti coinvolti e gli strumenti in uso.",
-		"ctaButton": "Contattare FDTI",
-		"subsectorsTitle": "I settori dell’economia circolare"
+		"ctaButton": "Contattare FDTI"
 	},
 	"faqs": [
 		{
@@ -53,7 +51,7 @@
 	"pages": [
 		{
 			"id": "economie-circulaire",
-			"group": "",
+			"group": "circular",
 			"metaTitle": "Software per l'economia circolare | FDTI",
 			"metaDescription": "FDTI sviluppa applicazioni aziendali che collegano il ritiro dei veicoli, la raccolta delle batterie, la gestione documentale e gli scambi con i partner.",
 			"title": "Dal veicolo identificato al rifiuto preso in carico.",

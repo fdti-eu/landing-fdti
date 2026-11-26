@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 	import { buildLocalizedPath, buildLocalizedUrl } from '#lib/functions/seo.ts';
-	import { isSectorId, sectorChildren, sectorLabels, sectorPath } from '#lib/sectors.ts';
+	import { isSectorId, sectorLabels, sectorPath } from '#lib/sectors.ts';
 	import PageSeo from '#lib/components/PageSeo.svelte';
 
 	let { data }: { data: PageData } = $props();
@@ -28,16 +28,7 @@
 	<section class="editorial-section editorial-shell">
 		<div class="sector-grid">
 			{#each pages as page (page.id)}
-				<a
-					class="sector-card"
-					class:wide={isSectorId(page.id) && sectorChildren(page.id).length > 0}
-					href={href(page.id)}
-				>
-					{#if page.group === 'circular'}
-						<span class="editorial-kicker">{hub.circularLabel}</span>
-					{:else}
-						<span class="editorial-kicker" aria-hidden="true">&nbsp;</span>
-					{/if}
+				<a class="sector-card" href={href(page.id)}>
 					<h2>{label(page.id)}</h2>
 					<p>{page.summary}</p>
 					<span class="sector-arrow" aria-hidden="true">→</span>
@@ -58,12 +49,8 @@
 <style>
 	.sector-grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 1.5rem;
-	}
-	.sector-card.wide {
-		grid-column: 1 / -1;
-		background: var(--color-surface-green);
 	}
 	.sector-card {
 		display: flex;

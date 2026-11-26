@@ -15,16 +15,6 @@ export const isSectorId = (value: string): value is SectorId =>
 
 export const sectorPath = (id: SectorId) => `/filieres/${id}`;
 
-/** Parent sector of the sectors it contains. */
-export const sectorParents: Partial<Record<SectorId, SectorId>> = {
-	automobile: 'economie-circulaire',
-	batteries: 'economie-circulaire',
-	emballages: 'economie-circulaire'
-};
-
-export const sectorChildren = (id: SectorId) =>
-	sectorIds.filter((child) => sectorParents[child] === id);
-
 export const sectorLabels: Record<Lang, Record<SectorId, string>> = {
 	fr: {
 		'economie-circulaire': 'Économie circulaire',
@@ -64,9 +54,9 @@ export const sectorLabels: Record<Lang, Record<SectorId, string>> = {
 };
 
 /** Sector and expertise tags of each published case study, by case study id. */
-export const caseTaxonomy: Record<string, { sector?: SectorId; expertises: ExpertiseId[] }> = {
+export const caseTaxonomy: Record<string, { sectors: SectorId[]; expertises: ExpertiseId[] }> = {
 	'1': {
-		sector: 'justice',
+		sectors: ['justice'],
 		expertises: [
 			'ia-documentaire',
 			'agents-copilotes-ia',
@@ -75,7 +65,7 @@ export const caseTaxonomy: Record<string, { sector?: SectorId; expertises: Exper
 		]
 	},
 	'2': {
-		sector: 'automobile',
+		sectors: ['automobile', 'economie-circulaire'],
 		expertises: [
 			'applications-web',
 			'api-integrations',
@@ -84,23 +74,23 @@ export const caseTaxonomy: Record<string, { sector?: SectorId; expertises: Exper
 		]
 	},
 	'3': {
-		sector: 'batteries',
+		sectors: ['batteries', 'economie-circulaire'],
 		expertises: ['applications-web', 'api-integrations', 'automatisation-processus']
 	},
-	'4': { expertises: ['data-pilotage', 'applications-web'] },
-	'5': { expertises: ['data-pilotage'] },
-	'6': { expertises: ['data-pilotage'] },
-	'7': { expertises: ['data-pilotage'] },
+	'4': { sectors: [], expertises: ['data-pilotage', 'applications-web'] },
+	'5': { sectors: [], expertises: ['data-pilotage'] },
+	'6': { sectors: [], expertises: ['data-pilotage'] },
+	'7': { sectors: [], expertises: ['data-pilotage'] },
 	'8': {
-		sector: 'batteries',
+		sectors: ['batteries', 'economie-circulaire'],
 		expertises: ['applications-web', 'automatisation-processus', 'api-integrations']
 	},
 	'9': {
-		sector: 'justice',
+		sectors: ['justice'],
 		expertises: ['applications-web', 'ia-documentaire', 'infrastructure-exploitation']
 	},
 	'10': {
-		sector: 'automobile',
+		sectors: ['automobile', 'economie-circulaire'],
 		expertises: ['ia-documentaire', 'agents-copilotes-ia', 'applications-web']
 	}
 };
@@ -110,18 +100,16 @@ const proposedSectorExpertises: Partial<Record<SectorId, ExpertiseId[]>> = {
 	emballages: ['applications-web', 'api-integrations', 'data-pilotage', 'automatisation-processus']
 };
 
-/** Case studies of a sector, including those of the sectors it contains. */
 export const sectorCaseIds = (id: SectorId) =>
 	Object.entries(caseTaxonomy)
-		.filter(([, tags]) => tags.sector && (tags.sector === id || sectorParents[tags.sector] === id))
+		.filter(([, tags]) => tags.sectors.includes(id))
 		.map(([caseId]) => caseId);
 
 /** Expertise of a sector, in the canonical expertise order. */
 export const sectorExpertises = (id: SectorId): ExpertiseId[] => {
 	const used = new Set([
 		...(proposedSectorExpertises[id] ?? []),
-		...sectorCaseIds(id).flatMap((caseId) => caseTaxonomy[caseId]!.expertises),
-		...sectorChildren(id).flatMap((child) => proposedSectorExpertises[child] ?? [])
+		...sectorCaseIds(id).flatMap((caseId) => caseTaxonomy[caseId]!.expertises)
 	]);
 	return expertiseIds.filter((expertise) => used.has(expertise));
 };

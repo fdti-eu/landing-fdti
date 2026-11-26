@@ -2,7 +2,6 @@
 	"hub": {
 		"title": "Filières",
 		"intro": "Des logiciels adaptés aux acteurs, aux flux et aux contraintes de chaque filière.",
-		"circularLabel": "Économie circulaire",
 		"metaTitle": "Filières : économie circulaire, automobile, batteries, emballages, justice | FDTI",
 		"metaDescription": "Des logiciels métier adaptés aux acteurs, aux flux et aux contraintes de chaque filière : économie circulaire, automobile, batteries, emballages et justice.",
 		"otherTitle": "Et dans votre secteur ?",
@@ -25,8 +24,7 @@
 		"contact": "Parlons d’un cas concret",
 		"faqTitle": "Avant de lancer un projet",
 		"ctaText": "Montrez-nous un flux réel, ses acteurs et les outils en place.",
-		"ctaButton": "Contacter FDTI",
-		"subsectorsTitle": "Les filières de l’économie circulaire"
+		"ctaButton": "Contacter FDTI"
 	},
 	"faqs": [
 		{
@@ -53,7 +51,7 @@
 	"pages": [
 		{
 			"id": "economie-circulaire",
-			"group": "",
+			"group": "circular",
 			"metaTitle": "Logiciels pour l’économie circulaire et les filières REP | FDTI",
 			"metaDescription": "Traçabilité des déchets, bordereaux Trackdéchets, codes EWC, signatures et échanges entre partenaires : FDTI développe les applications des filières REP, de la reprise au recyclage.",
 			"title": "Suivre chaque objet, chaque document et chaque acteur, de la reprise au recyclage.",

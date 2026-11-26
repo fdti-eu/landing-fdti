@@ -70,11 +70,11 @@ export const load: PageLoad = async ({ params, depends }) => {
 	// The sector and expertise pages that present this case study.
 	const tags = caseTaxonomy[useCase.id];
 	const relatedGuides: { href: string; label: string; summary: string }[] = [];
-	if (tags?.sector) {
-		const sector = localizedData.Sectors.pages.find(({ id }) => id === tags.sector);
+	for (const id of tags?.sectors ?? []) {
+		const sector = localizedData.Sectors.pages.find((page) => page.id === id);
 		relatedGuides.push({
-			href: buildLocalizedPath(sectorPath(tags.sector), local),
-			label: sectorLabels[local][tags.sector],
+			href: buildLocalizedPath(sectorPath(id), local),
+			label: sectorLabels[local][id],
 			summary: sector?.summary ?? ''
 		});
 	}

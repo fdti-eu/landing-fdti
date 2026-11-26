@@ -1,14 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { getData, SUPPORTED_LOCALES, type Lang } from '#lib/data.ts';
 import { buildSeoAlternatePaths } from '#lib/functions/seo.ts';
-import {
-	sectorCaseIds,
-	sectorChildren,
-	sectorIds,
-	sectorParents,
-	sectorPath,
-	type SectorId
-} from '#lib/sectors.ts';
+import { sectorCaseIds, sectorIds, sectorPath, type SectorId } from '#lib/sectors.ts';
 import { sortCaseCards } from '#lib/case-studies.ts';
 import type { PageLoad } from './$types';
 
@@ -33,12 +26,7 @@ export const load: PageLoad = async ({ params, depends }) => {
 		id,
 		page,
 		labels: data.Sectors.labels,
-		parent: sectorParents[id],
-		children: sectorChildren(id).map((child) => ({
-			id: child,
-			summary: data.Sectors.pages.find((item) => item.id === child)?.summary ?? ''
-		})),
-		faqs: sectorParents[id] || sectorChildren(id).length ? data.Sectors.faqs : [],
+		faqs: page.group === 'circular' ? data.Sectors.faqs : [],
 		alternatePaths: buildSeoAlternatePaths(sectorPath(id)),
 		projects: sortCaseCards(
 			data.GetUseCasesContent.use_case_list.filter((item) => caseIds.includes(item.id))
