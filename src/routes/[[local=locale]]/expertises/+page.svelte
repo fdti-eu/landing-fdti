@@ -5,8 +5,7 @@
 	import { expertiseHref } from '#lib/expertise-pages.ts';
 	import { sectorIds, sectorLabels, sectorPath } from '#lib/sectors.ts';
 	import { buildLocalizedPath, buildLocalizedUrl } from '#lib/functions/seo.ts';
-	import CaseVisual from '#lib/components/CaseVisual.svelte';
-	import { pageImage } from '#lib/page-visuals.ts';
+	import ExpertiseDiagram, { diagramIds } from '#lib/components/expertises/ExpertiseDiagram.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -30,9 +29,8 @@
 		{#each expertiseIds as id, index (id)}
 			{@const card = content.cards[id]}
 			{@const href = buildLocalizedPath(expertiseHref(id, data.locale), data.locale)}
-			{@const visual = pageImage(id)}
 			<section {id} class="expertise-card" aria-labelledby={`${id}-title`}>
-				{#if visual}<CaseVisual class="card-visual" image={visual} loading="lazy" />{/if}
+				{#if diagramIds.includes(id)}<ExpertiseDiagram class="card-visual" {id} />{/if}
 				<p class="expertise-number" aria-hidden="true">0{index + 1}</p>
 				<h2 id={`${id}-title`}><a {href}>{labels[id]}</a></h2>
 				<p class="need">{card.need}</p>

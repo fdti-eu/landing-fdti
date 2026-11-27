@@ -30,6 +30,13 @@ export const load: PageLoad = async ({ params, depends }) => {
 		alternatePaths: buildSeoAlternatePaths(sectorPath(id)),
 		projects: sortCaseCards(
 			data.GetUseCasesContent.use_case_list.filter((item) => caseIds.includes(item.id))
-		).map(({ id, slug, title, challenge, category }) => ({ id, slug, title, challenge, category }))
+		).map(({ id, slug, title, challenge, category, metrics }) => ({
+			id,
+			slug,
+			title,
+			challenge,
+			category,
+			metrics
+		}))
 	};
 };

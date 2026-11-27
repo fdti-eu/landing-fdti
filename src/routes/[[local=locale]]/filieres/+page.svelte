@@ -3,8 +3,8 @@
 	import { buildLocalizedPath, buildLocalizedUrl } from '#lib/functions/seo.ts';
 	import { isSectorId, sectorLabels, sectorPath } from '#lib/sectors.ts';
 	import PageSeo from '#lib/components/PageSeo.svelte';
-	import CaseVisual from '#lib/components/CaseVisual.svelte';
-	import { pageImage } from '#lib/page-visuals.ts';
+	import SectorPhoto from '#lib/components/SectorPhoto.svelte';
+	import { sectorPhoto } from '#lib/page-visuals.ts';
 
 	let { data }: { data: PageData } = $props();
 	const hub = $derived(data.hub);
@@ -31,8 +31,8 @@
 		<div class="sector-grid">
 			{#each pages as page (page.id)}
 				<a class="sector-card" href={href(page.id)}>
-					{#if isSectorId(page.id) && pageImage(page.id)}
-						<CaseVisual class="card-visual" image={pageImage(page.id)!} loading="lazy" />
+					{#if isSectorId(page.id) && sectorPhoto(page.id)}
+						<SectorPhoto class="card-visual" src={sectorPhoto(page.id)!} loading="lazy" />
 					{/if}
 					<h2>{label(page.id)}</h2>
 					<p>{page.summary}</p>

@@ -33,6 +33,7 @@ export type ExpertisePagesContent = {
 	practices: TitledText[];
 	otherFamiliesTitle: string;
 	sectorsLabel: string;
+	featuredLabel: string;
 	pageLink: string;
 	ctaText: string;
 	pages: Record<ExpertiseId, ExpertisePage>;
@@ -70,6 +71,7 @@ export const expertisePages: Partial<Record<Lang, ExpertisePagesContent>> = {
 		],
 		otherFamiliesTitle: 'Les autres expertises',
 		sectorsLabel: 'Dans nos filières :',
+		featuredLabel: 'Réalisation à la une',
 		pageLink: 'Voir la page',
 		ctaText:
 			'Décrivez-nous la situation de départ, les outils en place et ce que vous attendez. Nous vous dirons ce qui mérite d’être développé, ce qui peut être adapté et par où commencer.',

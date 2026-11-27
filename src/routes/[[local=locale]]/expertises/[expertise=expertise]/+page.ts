@@ -33,10 +33,11 @@ export const load: PageLoad = async ({ params }) => {
 		content,
 		alternatePaths: buildExpertiseAlternatePaths(id),
 		alternateLocales: expertisePageLocales,
-		projects: data.GetUseCasesContent.use_case_list.map(({ id, title, slug }) => ({
+		projects: data.GetUseCasesContent.use_case_list.map(({ id, title, slug, metrics }) => ({
 			id,
 			title,
-			slug
+			slug,
+			metrics
 		}))
 	};
 };

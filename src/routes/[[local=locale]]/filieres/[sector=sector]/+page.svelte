@@ -11,7 +11,9 @@
 	import { onDestroy } from 'svelte';
 	import CaseVisual from '#lib/components/CaseVisual.svelte';
 	import { caseImage } from '#lib/case-studies.ts';
-	import { pageImage } from '#lib/page-visuals.ts';
+	import SectorPhoto from '#lib/components/SectorPhoto.svelte';
+	import FeaturedCase from '#lib/components/FeaturedCase.svelte';
+	import { featuredCases, sectorPhoto } from '#lib/page-visuals.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -22,7 +24,8 @@
 	const canonical = $derived(buildLocalizedUrl(sectorPath(data.id), data.locale));
 	const expertises = $derived(sectorExpertises(data.id));
 	const navigation = $derived(navigationCopy[data.locale]);
-	const visual = $derived(pageImage(data.id));
+	const photo = $derived(sectorPhoto(data.id));
+	const featured = $derived(data.projects.find((item) => item.id === featuredCases[data.id]));
 
 	let activeSection = $state('');
 	let scrollFrame = 0;
@@ -87,11 +90,15 @@
 				{#each page.terms as term, termIndex (termIndex)}<li>{term}</li>{/each}
 			</ul>
 		</div>
-		{#if visual}
-			<CaseVisual class="hero-visual" image={visual} fetchpriority="high" />
+		{#if photo}
+			<SectorPhoto class="hero-visual" src={photo} fetchpriority="high" />
 		{/if}
 	</div>
 </header>
+
+{#if featured}
+	<FeaturedCase label={labels.featuredLabel} locale={data.locale} project={featured} />
+{/if}
 
 <div class="ce-section ce-detail-body">
 	<div class="ce-shell ce-detail-layout">

@@ -24,7 +24,8 @@
 		"contact": "Hablemos de un caso concreto",
 		"faqTitle": "Antes de iniciar un proyecto",
 		"ctaText": "Muéstrenos un flujo real, sus participantes y las herramientas existentes.",
-		"ctaButton": "Contactar con FDTI"
+		"ctaButton": "Contactar con FDTI",
+		"featuredLabel": "Proyecto destacado"
 	},
 	"faqs": [
 		{

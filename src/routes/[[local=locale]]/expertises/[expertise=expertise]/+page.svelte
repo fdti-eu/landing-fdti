@@ -9,7 +9,9 @@
 	import { buildLocalizedPath, buildLocalizedUrl } from '#lib/functions/seo.ts';
 	import CaseVisual from '#lib/components/CaseVisual.svelte';
 	import { caseImage } from '#lib/case-studies.ts';
-	import { pageImage } from '#lib/page-visuals.ts';
+	import ExpertiseDiagram, { diagramIds } from '#lib/components/expertises/ExpertiseDiagram.svelte';
+	import FeaturedCase from '#lib/components/FeaturedCase.svelte';
+	import { featuredCases } from '#lib/page-visuals.ts';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -18,7 +20,7 @@
 	const labels = $derived(expertiseLabels[data.locale]);
 	const navigation = $derived(navigationCopy[data.locale]);
 	const canonical = $derived(buildLocalizedUrl(expertisePath(data.id), data.locale));
-	const visual = $derived(pageImage(data.id));
+	const featured = $derived(data.projects.find((item) => item.id === featuredCases[data.id]));
 	const sectors = $derived(sectorIds.filter((id) => sectorExpertises(id).includes(data.id)));
 	const proofs = $derived(
 		page.proofs.flatMap((proof) => {
@@ -41,11 +43,15 @@
 				<h1>{page.title}</h1>
 				<p class="hero-lead">{page.lead}</p>
 			</div>
-			{#if visual}
-				<CaseVisual class="hero-visual" image={visual} fetchpriority="high" />
+			{#if diagramIds.includes(data.id)}
+				<ExpertiseDiagram class="hero-visual" id={data.id} />
 			{/if}
 		</div>
 	</header>
+
+	{#if featured}
+		<FeaturedCase label={content.featuredLabel} locale={data.locale} project={featured} />
+	{/if}
 
 	<section class="editorial-section editorial-shell" aria-labelledby="expertise-situations">
 		<h2 id="expertise-situations">{content.situationsTitle}</h2>

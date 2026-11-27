@@ -1,35 +1,18 @@
-import { caseImage, type CaseFocus, type CaseImage } from '#lib/case-studies.ts';
 import type { ExpertiseId } from '#lib/expertises.ts';
 import type { SectorId } from '#lib/sectors.ts';
 
-/** Photograph of an expertise or sector page and the gold element framed by the site. */
-const PAGE_IMAGES: Partial<Record<ExpertiseId | SectorId, { file: string; focus: CaseFocus }>> = {
-	'ia-documentaire': {
-		file: 'document-control',
-		focus: { x: 43, y: 27.5, width: 14, height: 22.5 }
-	},
-	'economie-circulaire': {
-		file: 'returnable-crates',
-		focus: { x: 32, y: 35, width: 36.5, height: 33.5 }
-	}
+/** Wide overview photograph of each sector, shown in anthracite and gold duotone. */
+const SECTOR_PHOTOS: Partial<Record<SectorId, string>> = {
+	'economie-circulaire': 'recycling-site-overview'
 };
 
-/** Case study whose photograph illustrates a page that has no photograph of its own yet. */
-const FALLBACK_CASES: Partial<Record<ExpertiseId | SectorId, string>> = {
-	'applications-web': '2',
-	'api-integrations': '3',
-	'data-pilotage': '7',
-	'automatisation-processus': '8',
-	'agents-copilotes-ia': '10',
-	'infrastructure-exploitation': '4',
-	automobile: '2',
-	batteries: '8',
-	emballages: '6',
-	justice: '1'
+export const sectorPhoto = (id: SectorId) => {
+	const file = SECTOR_PHOTOS[id];
+	return file ? `/images/sectors/${file}.webp` : undefined;
 };
 
-export const pageImage = (id: ExpertiseId | SectorId): CaseImage | undefined => {
-	const entry = PAGE_IMAGES[id];
-	if (entry) return { src: `/images/pages/${entry.file}.webp`, focus: entry.focus };
-	return caseImage(FALLBACK_CASES[id]);
+/** Case study whose indicators are featured below the title of a page. */
+export const featuredCases: Partial<Record<ExpertiseId | SectorId, string>> = {
+	'ia-documentaire': '1',
+	'economie-circulaire': '3'
 };
