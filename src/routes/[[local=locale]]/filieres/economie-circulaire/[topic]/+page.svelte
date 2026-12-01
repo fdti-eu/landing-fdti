@@ -9,6 +9,7 @@
 	import { onDestroy } from 'svelte';
 	import { navigationCopy } from '#lib/navigation.ts';
 	import { expertiseOffers, offerPaths } from '#lib/expertise-offers.ts';
+	import { batteryRegulation } from '#lib/battery-regulation.ts';
 
 	let { data }: { data: PageData } = $props();
 	const { content, dossier } = $derived(data);
@@ -16,8 +17,29 @@
 	const canonical = $derived(
 		buildLocalizedUrl(`/filieres/economie-circulaire/${dossier.slug}`, data.locale)
 	);
-	const title = $derived(`${dossier.label} | FDTI`);
 	const dossierIndex = $derived(content.dossiers.findIndex((item) => item.slug === dossier.slug));
+	const batteryGuide = $derived(dossierIndex === 1 ? batteryRegulation[data.locale] : undefined);
+	const title = $derived(batteryGuide?.metaTitle ?? `${dossier.label} | FDTI`);
+	const description = $derived(batteryGuide?.metaDescription ?? dossier.summary);
+	const heroLabel = $derived(batteryGuide?.hero.label ?? dossier.label);
+	const heroTitle = $derived(batteryGuide?.hero.title ?? dossier.title);
+	const heroDescription = $derived(batteryGuide?.hero.description ?? dossier.description);
+	const heroTerms = $derived(batteryGuide?.hero.terms ?? dossier.terms);
+	const tocItems = $derived([
+		...(batteryGuide
+			? [
+					{ id: batteryGuide.producerSection.id, navLabel: batteryGuide.producerSection.navLabel },
+					{
+						id: batteryGuide.obligationsSection.id,
+						navLabel: batteryGuide.obligationsSection.navLabel
+					},
+					{ id: batteryGuide.recyclerSection.id, navLabel: batteryGuide.recyclerSection.navLabel }
+				]
+			: []),
+		...dossier.sections.map((section) => ({ id: section.id, navLabel: section.navLabel }))
+	]);
+	const moduleIndexOffset = $derived(batteryGuide ? 3 : 0);
+	const formatIndex = (index: number) => String(index + 1).padStart(2, '0');
 	const dossierTransitionPrefix = $derived(`expertise-circular-dossier-${dossierIndex}`);
 	const homeLabels: Record<Lang, string> = {
 		fr: 'Accueil',
@@ -40,8 +62,8 @@
 		scrollFrame = requestAnimationFrame(() => {
 			const threshold =
 				(document.querySelector('.ce-topic-nav')?.getBoundingClientRect().bottom ?? 160) + 40;
-			activeSection = dossier.sections[0].id;
-			for (const section of dossier.sections) {
+			activeSection = tocItems[0]?.id ?? '';
+			for (const section of tocItems) {
 				const element = document.getElementById(section.id);
 				if (element && element.getBoundingClientRect().top <= threshold) activeSection = section.id;
 			}
@@ -57,13 +79,13 @@
 
 <PageSeo
 	{title}
-	description={dossier.summary}
+	{description}
 	{canonical}
 	imageAlt={imageAlts[data.locale]}
 	structuredData={[
 		schema('BreadcrumbList', {
 			name: title,
-			description: dossier.summary,
+			description,
 			url: canonical,
 			itemListElement: [
 				{
@@ -96,12 +118,12 @@
 			<p class="ce-eyebrow">{navigationCopy[data.locale].resources}</p>
 		{/if}
 		<p class="ce-eyebrow" style={`view-transition-name: ${dossierTransitionPrefix}-label;`}>
-			{dossier.label}
+			{heroLabel}
 		</p>
-		<h1 style={`view-transition-name: ${dossierTransitionPrefix}-title;`}>{dossier.title}</h1>
-		<p class="ce-lead">{dossier.description}</p>
+		<h1 style={`view-transition-name: ${dossierTransitionPrefix}-title;`}>{heroTitle}</h1>
+		<p class="ce-lead">{heroDescription}</p>
 		<ul class="ce-terms">
-			{#each dossier.terms as term, termIndex (termIndex)}<li>{term}</li>{/each}
+			{#each heroTerms as term, termIndex (termIndex)}<li>{term}</li>{/each}
 		</ul>
 	</div>
 </header>
@@ -112,13 +134,13 @@
 			<nav aria-label={content.contents}>
 				<p class="ce-eyebrow">{content.contents}</p>
 				<ol>
-					{#each dossier.sections as section, index (section.id)}
+					{#each tocItems as section, index (section.id)}
 						<li>
 							<a
 								href={`#${section.id}`}
 								aria-current={activeSection === section.id ? 'location' : undefined}
 							>
-								<span>0{index + 1}</span>{section.navLabel}
+								<span>{formatIndex(index)}</span>{section.navLabel}
 							</a>
 						</li>
 					{/each}
@@ -134,10 +156,145 @@
 			</a>
 		</aside>
 		<div class="ce-detail-content">
+			{#if batteryGuide}
+				<section class="ce-feature ce-regulation-first" id={batteryGuide.producerSection.id}>
+					<p class="ce-feature-index" aria-hidden="true">01</p>
+					<h2>{batteryGuide.producerSection.title}</h2>
+					<p class="ce-situation">{batteryGuide.producerSection.situation}</p>
+					<div class="ce-role-grid">
+						{#each batteryGuide.producerSection.cards as card (card.actor)}
+							<article class="ce-role-card">
+								<p class="ce-eyebrow">{card.role}</p>
+								<h3>{card.actor}</h3>
+								<p>{card.obligations}</p>
+							</article>
+						{/each}
+					</div>
+					<div class="ce-rule">
+						<h3>{content.ruleLabel}</h3>
+						<p>{batteryGuide.producerSection.rule}</p>
+					</div>
+					<div class="ce-result">
+						<h3>{content.resultLabel}</h3>
+						<p>{batteryGuide.producerSection.result}</p>
+					</div>
+					<a class="ce-return-to-contents" href="#sommaire">
+						{content.backToContents}<span aria-hidden="true">↑</span>
+					</a>
+				</section>
+
+				<section class="ce-feature" id={batteryGuide.obligationsSection.id}>
+					<p class="ce-feature-index" aria-hidden="true">02</p>
+					<h2>{batteryGuide.obligationsSection.title}</h2>
+					<p class="ce-situation">{batteryGuide.obligationsSection.situation}</p>
+					<div class="ce-obligation-grid">
+						{#each batteryGuide.obligationsSection.items as item (item.name)}
+							<article class="ce-obligation-card">
+								<p class="ce-eyebrow">{item.article}</p>
+								<h3>{item.name}</h3>
+								<dl class="ce-obligation-meta">
+									<div>
+										<dt>{batteryGuide.obligationsSection.columns.scope}</dt>
+										<dd>{item.scope}</dd>
+									</div>
+									<div>
+										<dt>{batteryGuide.obligationsSection.columns.timeline}</dt>
+										<dd>{item.timeline}</dd>
+									</div>
+									<div>
+										<dt>{batteryGuide.obligationsSection.columns.data}</dt>
+										<dd>{item.dataNeeds}</dd>
+									</div>
+								</dl>
+							</article>
+						{/each}
+					</div>
+					<div class="ce-rule">
+						<h3>{content.ruleLabel}</h3>
+						<p>{batteryGuide.obligationsSection.rule}</p>
+					</div>
+					<div class="ce-result">
+						<h3>{content.resultLabel}</h3>
+						<p>{batteryGuide.obligationsSection.result}</p>
+					</div>
+					<a class="ce-return-to-contents" href="#sommaire">
+						{content.backToContents}<span aria-hidden="true">↑</span>
+					</a>
+				</section>
+
+				<section class="ce-feature" id={batteryGuide.recyclerSection.id}>
+					<p class="ce-feature-index" aria-hidden="true">03</p>
+					<h2>{batteryGuide.recyclerSection.title}</h2>
+					<p class="ce-situation">{batteryGuide.recyclerSection.situation}</p>
+					<div class="ce-feature-grid">
+						<div>
+							<h3 class="ce-small-heading">{content.actionLabel}</h3>
+							<ol class="ce-actions-list">
+								{#each batteryGuide.recyclerSection.actions as action, actionIndex (actionIndex)}<li>
+										{action}
+									</li>{/each}
+							</ol>
+						</div>
+						<aside class="ce-data-card">
+							<h3 class="ce-small-heading">{content.dataLabel}</h3>
+							<ul>
+								{#each batteryGuide.recyclerSection.data as item, itemIndex (itemIndex)}<li>
+										{item}
+									</li>{/each}
+							</ul>
+						</aside>
+					</div>
+					<div class="ce-rule">
+						<h3>{content.ruleLabel}</h3>
+						<p>{batteryGuide.recyclerSection.rule}</p>
+					</div>
+					<div class="ce-result">
+						<h3>{content.resultLabel}</h3>
+						<p>{batteryGuide.recyclerSection.result}</p>
+					</div>
+					<div class="ce-battery-proofs">
+						<p class="ce-eyebrow">{batteryGuide.recyclerSection.proofsLabel}</p>
+						<div class="ce-related-grid">
+							{#each batteryGuide.recyclerSection.proofs as proof (proof.path)}
+								<a href={buildLocalizedPath(proof.path, data.locale)}>
+									<span class="ce-eyebrow">{proof.label}</span>
+									<h3>{proof.title}</h3>
+									<p>{proof.text}</p>
+									<span class="ce-link">{proof.cta}<span aria-hidden="true">↗</span></span>
+								</a>
+							{/each}
+						</div>
+					</div>
+					<details class="ce-sources">
+						<summary>{batteryGuide.recyclerSection.sourcesTitle}</summary>
+						<ul class="ce-sources-list">
+							{#each batteryGuide.recyclerSection.sources as source (source.url)}
+								<li>
+									<a href={source.url} rel="noopener noreferrer external" target="_blank">
+										{source.label} ↗
+									</a>
+									<p>{source.note}</p>
+								</li>
+							{/each}
+						</ul>
+						<p class="ce-sources-note">{batteryGuide.recyclerSection.sourcesNote}</p>
+					</details>
+					<a class="ce-return-to-contents" href="#sommaire">
+						{content.backToContents}<span aria-hidden="true">↑</span>
+					</a>
+				</section>
+
+				<div class="ce-modules-divider">
+					<p class="ce-eyebrow">{batteryGuide.modulesHeading.eyebrow}</p>
+					<h2>{batteryGuide.modulesHeading.title}</h2>
+				</div>
+			{/if}
 			<p class="ce-context">{dossier.context}</p>
 			{#each dossier.sections as section, index (section.id)}
 				<section class="ce-feature" id={section.id}>
-					<p class="ce-feature-index" aria-hidden="true">0{index + 1}</p>
+					<p class="ce-feature-index" aria-hidden="true">
+						{formatIndex(index + moduleIndexOffset)}
+					</p>
 					<h2>{section.title}</h2>
 					<p class="ce-situation">{section.situation}</p>
 					<div class="ce-feature-grid">
