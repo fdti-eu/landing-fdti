@@ -1,37 +1,17 @@
 <script lang="ts">
 	import type { Lang } from '#lib/data.ts';
-	import { expertiseOffers } from '#lib/expertise-offers.ts';
 	import { buildLocalizedPath } from '#lib/functions/seo.ts';
-	import { navigationCopy, sectorCopy, sectorPaths } from '#lib/navigation.ts';
+	import { navigationCopy } from '#lib/navigation.ts';
+	import { buildSectorCards, type SectorSummaries } from '#lib/sectors.ts';
 
 	interface Props {
 		locale?: Lang;
-		summaries?: { vehicles?: string; batteries?: string };
+		summaries?: SectorSummaries;
 	}
 
 	let { locale = 'fr', summaries = {} }: Props = $props();
 	const nav = $derived(navigationCopy[locale]);
-	const copy = $derived(sectorCopy[locale]);
-	const circularPath = '/filieres/economie-circulaire';
-	const sectors = $derived([
-		{ title: nav.circular, text: copy.circularIntro, path: circularPath },
-		{
-			title: nav.vehicles,
-			text: summaries.vehicles,
-			path: `${circularPath}/${sectorPaths[locale].vehicles}`
-		},
-		{
-			title: nav.batteries,
-			text: summaries.batteries,
-			path: `${circularPath}/${sectorPaths[locale].batteries}`
-		},
-		{
-			title: nav.packaging,
-			text: expertiseOffers[locale].packaging.description,
-			path: `${circularPath}/rep-emballages`
-		},
-		{ title: copy.justice, text: copy.justiceIntro, path: '/filieres/justice' }
-	]);
+	const sectors = $derived(buildSectorCards(locale, summaries));
 </script>
 
 <section class="sectors-preview-section" id="sectors">
