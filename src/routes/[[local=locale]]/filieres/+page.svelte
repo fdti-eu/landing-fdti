@@ -17,14 +17,14 @@
 	canonical={buildLocalizedUrl('/filieres', data.locale)}
 	openGraph={false}
 />
-<div class="editorial-page">
+<div class="editorial-page sectors-page">
 	<header class="editorial-hero">
 		<div class="editorial-shell">
 			<h1>{heading}</h1>
 			<p>{description}</p>
 		</div>
 	</header>
-	<section class="editorial-section editorial-shell">
+	<section class="editorial-section editorial-shell sectors-section">
 		<ul class="sector-grid">
 			{#each sectors as sector (sector.path)}
 				<li>
@@ -39,6 +39,17 @@
 </div>
 
 <style>
+	.sectors-page :global(.editorial-hero) {
+		padding-top: 56px;
+		padding-bottom: 56px;
+	}
+	.sectors-page :global(.editorial-hero > div > p:last-child) {
+		margin-top: 18px;
+	}
+	.sectors-section {
+		padding-top: 48px;
+		padding-bottom: 72px;
+	}
 	.sector-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -52,7 +63,7 @@
 		display: flex;
 		flex-direction: column;
 		height: 100%;
-		padding: 1.75rem 1.75rem 2rem;
+		padding: 1.5rem 1.75rem 1.6rem;
 		background: var(--color-white);
 		border: 1px solid var(--color-line-cool-soft);
 		border-top: 3px solid var(--color-surface-deep);
@@ -64,7 +75,7 @@
 		position: absolute;
 		width: 13px;
 		height: 13px;
-		top: 1.9rem;
+		top: 1.65rem;
 		right: 1.75rem;
 		border-top: 1px solid currentColor;
 		border-right: 1px solid currentColor;
@@ -75,7 +86,7 @@
 		line-height: 1.25;
 		letter-spacing: -0.02em;
 		padding-right: 1.75rem;
-		margin: 0 0 0.9rem;
+		margin: 0 0 0.7rem;
 	}
 	.sector-grid p {
 		font-size: 0.95rem;
