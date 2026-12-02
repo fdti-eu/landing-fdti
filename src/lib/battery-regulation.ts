@@ -91,9 +91,9 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 			'Producteurs REP, fabricants de batteries, opérateurs de seconde vie et recycleurs : les obligations du règlement (UE) 2023/1542 et les applications développées par FDTI.',
 		hero: {
 			label: 'Filière batteries · Règlement (UE) 2023/1542',
-			title: 'Suivre une batterie quand elle change de mains',
+			title: 'Suivre chaque batterie jusqu’à sa seconde vie ou son recyclage',
 			description:
-				'Un atelier dépose une batterie. Qui décide si elle peut servir à nouveau ? Comment le producteur sait-il qu’elle a été traitée ? Nous développons les applications qui relient le diagnostic de l’atelier, la décision de reprise et la réception chez le recycleur.',
+				'L’atelier identifie une batterie par son numéro de série. Le transporteur enlève une palette. Le recycleur réceptionne un lot. Nous développons les applications qui relient ces trois références pour que le producteur sache ce qu’est devenue chaque batterie.',
 			terms: [
 				'Règlement (UE) 2023/1542',
 				'Passeport batterie · 18 fév. 2027',
@@ -258,7 +258,7 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 		},
 		modulesHeading: {
 			eyebrow: 'Modules opérationnels développés',
-			title: 'Comment ces obligations se traduisent dans les applications terrain.'
+			title: 'Comment s’organise la reprise d’une batterie'
 		}
 	},
 	en: {
@@ -267,9 +267,9 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 			'EPR producers, battery manufacturers, second-life operators and recyclers: obligations under Regulation (EU) 2023/1542 and the business applications built by FDTI.',
 		hero: {
 			label: 'Battery sector · Regulation (EU) 2023/1542',
-			title: 'Tracking a battery as it changes hands',
+			title: 'Tracking each battery through to second life or recycling',
 			description:
-				'A workshop removes a battery. Who decides whether it can be used again? How does the producer know it was treated? We build applications that connect the workshop diagnosis, the take-back decision and the receipt at the recycling plant.',
+				'The workshop identifies a battery by its serial number. The carrier collects a pallet. The recycler receives a batch. We build applications that link those three records so the producer knows what happened to each battery.',
 			terms: [
 				'Regulation (EU) 2023/1542',
 				'Battery passport · 18 Feb 2027',
@@ -434,7 +434,7 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 		},
 		modulesHeading: {
 			eyebrow: 'Operational modules built in production',
-			title: 'How these obligations translate into field applications.'
+			title: 'How battery take-back works'
 		}
 	},
 	es: {
@@ -443,9 +443,9 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 			'Las obligaciones de productores, fabricantes, operadores de segunda vida y recicladores, y las aplicaciones que desarrollamos para seguir las baterías.',
 		hero: {
 			label: 'Sector de las baterías · Reglamento (UE) 2023/1542',
-			title: 'Seguir una batería cuando cambia de manos',
+			title: 'Seguir cada batería hasta su segunda vida o su reciclado',
 			description:
-				'Un taller retira una batería. ¿Quién decide si se puede volver a utilizar? ¿Cómo sabe el productor que se ha tratado? Desarrollamos aplicaciones que conectan el diagnóstico del taller, la decisión sobre el destino de la batería y su recepción en la planta de reciclaje.',
+				'El taller identifica una batería por su número de serie. El transportista recoge un palé. El reciclador recibe un lote. Desarrollamos aplicaciones que relacionan esas tres referencias para que el productor sepa qué ha sido de cada batería.',
 			terms: [
 				'Reglamento (UE) 2023/1542',
 				'Pasaporte de la batería · 18 feb. 2027',
@@ -611,7 +611,7 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 		},
 		modulesHeading: {
 			eyebrow: 'Aplicaciones para las operaciones sobre el terreno',
-			title: 'Cómo se traducen estas obligaciones en el trabajo diario'
+			title: 'Cómo se organiza la recogida de una batería'
 		}
 	},
 	de: {
@@ -620,9 +620,9 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 			'Welche Pflichten haben Erzeuger, Hersteller, Second-Life-Betriebe und Recycler? Wie unsere Anwendungen die Rücknahme und den weiteren Weg einer Batterie abbilden.',
 		hero: {
 			label: 'Batteriebranche · Verordnung (EU) 2023/1542',
-			title: 'Eine Batterie über Betriebsgrenzen hinweg verfolgen',
+			title: 'Jede Batterie bis zur Zweitnutzung oder zum Recycling verfolgen',
 			description:
-				'Eine Werkstatt baut eine Batterie aus. Wer entscheidet, ob sie weiterverwendet werden kann? Woher weiß der Hersteller, dass sie behandelt wurde? Wir entwickeln Anwendungen, die den Werkstattbefund, die Rücknahmeentscheidung und den Wareneingang beim Recycler miteinander verbinden.',
+				'Die Werkstatt erfasst die Seriennummer einer Batterie. Der Spediteur holt eine Palette ab. Der Recycler nimmt eine Charge an. Wir entwickeln Anwendungen, die diese drei Angaben verknüpfen. So weiß der Hersteller, was aus jeder Batterie geworden ist.',
 			terms: [
 				'Verordnung (EU) 2023/1542',
 				'Batteriepass · 18. Feb. 2027',
@@ -787,7 +787,7 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 		},
 		modulesHeading: {
 			eyebrow: 'Anwendungen für den Betrieb',
-			title: 'Wie diese Pflichten in den Arbeitsabläufen vor Ort aussehen'
+			title: 'Wie die Rücknahme einer Batterie abläuft'
 		}
 	},
 	it: {
@@ -796,9 +796,9 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 			'Gli obblighi di produttori, fabbricanti, operatori di seconda vita e riciclatori e le applicazioni che sviluppiamo per seguire le batterie lungo la filiera.',
 		hero: {
 			label: 'Filiera delle batterie · Regolamento (UE) 2023/1542',
-			title: 'Seguire una batteria quando passa di mano',
+			title: 'Seguire ogni batteria fino alla seconda vita o al riciclaggio',
 			description:
-				'Un’officina smonta una batteria. Chi decide se può essere utilizzata di nuovo? Come fa il produttore a sapere se è stata trattata? Sviluppiamo applicazioni che collegano la diagnosi in officina, la decisione sul ritiro e il ricevimento presso il riciclatore.',
+				'L’officina identifica una batteria dal numero di serie. Il trasportatore ritira un pallet. Il riciclatore riceve un lotto. Sviluppiamo applicazioni che collegano questi tre riferimenti perché il produttore sappia che cosa è successo a ogni batteria.',
 			terms: [
 				'Regolamento (UE) 2023/1542',
 				'Passaporto della batteria · 18 feb. 2027',
@@ -964,7 +964,7 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 		},
 		modulesHeading: {
 			eyebrow: 'Applicazioni per le operazioni sul campo',
-			title: 'Come si traducono questi obblighi nel lavoro quotidiano'
+			title: 'Come si organizza il ritiro di una batteria'
 		}
 	}
 };
