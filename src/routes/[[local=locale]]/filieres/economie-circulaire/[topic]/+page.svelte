@@ -264,6 +264,30 @@
 						<p>{batteryGuide.recyclerSection.result}</p>
 					</div>
 					<div class="ce-battery-proofs">
+						<h3>{batteryGuide.recyclerSection.vehicles.title}</h3>
+						<p>
+							{batteryGuide.recyclerSection.vehicles.battery}
+							<a rel="external" href={`${regulationUrl}#art_3`}>2023/1542 · Art. 3</a>
+							· <a rel="external" href={`${regulationUrl}#art_77`}>Art. 77</a>
+						</p>
+						<p>
+							{batteryGuide.recyclerSection.vehicles.treatment}
+							<a
+								rel="external"
+								href={`https://eur-lex.europa.eu/legal-content/${data.locale.toUpperCase()}/TXT/HTML/?uri=OJ:L_202601738#art_2`}
+							>
+								2026/1738 · Art. 2
+							</a>
+							·
+							<a
+								rel="external"
+								href={`https://eur-lex.europa.eu/legal-content/${data.locale.toUpperCase()}/TXT/HTML/?uri=OJ:L_202601738#art_28`}
+							>
+								Art. 28
+							</a>
+						</p>
+					</div>
+					<div class="ce-battery-proofs">
 						<p class="ce-eyebrow">{batteryGuide.recyclerSection.proofsLabel}</p>
 						<div class="ce-related-grid">
 							{#each batteryGuide.recyclerSection.proofs as proof (proof.path)}
