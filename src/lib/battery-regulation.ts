@@ -3,6 +3,7 @@ import type { Lang } from '#lib/data.ts';
 export type BatteryObligation = {
 	name: string;
 	article: string;
+	articleNumber: number;
 	scope: string;
 	timeline: string;
 	dataNeeds: string;
@@ -89,14 +90,13 @@ export const batteryRegulation: Partial<Record<Lang, BatteryRegulationGuide>> = 
 			'Producteurs REP, fabricants de batteries, opérateurs de seconde vie et recycleurs : les obligations du règlement (UE) 2023/1542 et les applications développées par FDTI.',
 		hero: {
 			label: 'Filière batteries · Règlement (UE) 2023/1542',
-			title:
-				'La filière batteries s’organise autour de ceux qui mettent les batteries sur le marché.',
+			title: 'Suivre une batterie quand elle change de mains',
 			description:
-				'Responsabilité élargie des producteurs (REP), passeport numérique de batterie, contenu recyclé, empreinte carbone et devoir de diligence : le règlement européen (UE) 2023/1542 crée une chaîne de preuves de la fabrication jusqu’au recyclage. Nous développons les applications qui relient les producteurs, leurs réseaux de détenteurs et les recycleurs.',
+				'Un atelier dépose une batterie. Qui décide si elle peut servir à nouveau ? Comment le producteur sait-il qu’elle a été traitée ? Nous développons les applications qui relient le diagnostic de l’atelier, la décision de reprise et la réception chez le recycleur.',
 			terms: [
 				'Règlement (UE) 2023/1542',
 				'Passeport batterie · 18 fév. 2027',
-				'Contenu recyclé & preuves recycleurs'
+				'Seconde vie et recyclage'
 			]
 		},
 		producerSection: {
@@ -122,7 +122,7 @@ export const batteryRegulation: Partial<Record<Lang, BatteryRegulationGuide>> = 
 					actor: 'Opérateur de seconde vie ou de remanufacturage',
 					role: 'Nouveau fabricant et nouveau producteur',
 					obligations:
-						'Tout opérateur qui remet sur le marché une batterie issue d’une préparation en vue du réemploi, d’une réaffectation ou d’un remanufacturage devient fabricant et producteur de cette batterie (articles 38 et 56) et lui associe un nouveau passeport relié à celui d’origine (article 77).'
+						'Après préparation en vue du réemploi, réaffectation ou remanufacturage, il faut identifier qui remet la batterie sur le marché et dans quel pays (articles 38 et 56). Pour une batterie soumise au passeport, le nouveau passeport renvoie à celui de la batterie d’origine (article 77).'
 				}
 			],
 			rule: 'La responsabilité REP s’apprécie État membre par État membre, y compris en vente à distance directe aux utilisateurs finaux (avec mandataire REP obligatoire selon l’article 56, paragraphe 3).',
@@ -145,8 +145,9 @@ export const batteryRegulation: Partial<Record<Lang, BatteryRegulationGuide>> = 
 				{
 					name: 'Passeport numérique de batterie',
 					article: 'Art. 77–78, annexe XIII',
+					articleNumber: 77,
 					scope:
-						'Batteries de véhicules électriques (VE), batteries industrielles > 2 kWh et batteries de moyens de transport légers (MTL : vélos, trottinettes et cat. L ≤ 25 kg).',
+						'Batteries de véhicules électriques (VE), batteries industrielles de plus de 2 kWh et batteries de moyens de transport légers (MTL). Pour ces dernières, la limite de 25 kg porte sur la batterie.',
 					timeline: '18 février 2027.',
 					dataNeeds:
 						'Enregistrement électronique par batterie, accessible via code QR et identifiant unique dans le registre européen, avec droits d’accès distincts (public, autorités, réparateurs, seconde vie, recycleurs).'
@@ -154,25 +155,28 @@ export const batteryRegulation: Partial<Record<Lang, BatteryRegulationGuide>> = 
 				{
 					name: 'Contenu recyclé',
 					article: 'Art. 8',
+					articleNumber: 8,
 					scope:
 						'VE, industrielles > 2 kWh (hors stockage exclusivement externe) et SLI (démarrage) dès 2028/2031 ; MTL à partir de 2033/2036.',
 					timeline:
-						'Documentation dès le 18 août 2028 (ou 24 mois après l’acte délégué). Seuils minimaux au 18 août 2031 (16 % cobalt, 85 % plomb, 6 % lithium, 6 % nickel), puis relevés au 18 août 2036.',
+						'Pour les trois premières catégories, documentation au 18 août 2028 ou 24 mois après l’entrée en vigueur de l’acte délégué, si cette date est plus tardive. Premiers seuils au 18 août 2031 : 16 % de cobalt, 85 % de plomb, 6 % de lithium et 6 % de nickel.',
 					dataNeeds:
 						'Part de cobalt, lithium et nickel recyclés dans les matières actives, et de plomb recyclé dans la batterie, justifiée par modèle, par an et par unité de fabrication.'
 				},
 				{
 					name: 'Empreinte carbone',
 					article: 'Art. 7, annexe II',
+					articleNumber: 7,
 					scope: 'VE, industrielles rechargeables > 2 kWh et MTL.',
 					timeline:
-						'Échéances conditionnées à l’entrée en vigueur des actes délégués et d’exécution de la Commission (12 à 18 mois après adoption si cette date est postérieure aux dates cibles).',
+						'Le calendrier dépend de la catégorie de batterie et de l’entrée en vigueur des actes délégués et d’exécution.',
 					dataNeeds:
 						'Déclaration d’empreinte carbone par modèle et par usine (kg CO₂e / kWh), puis étiquetage de classe de performance et respect d’un seuil maximal sur le cycle de vie.'
 				},
 				{
 					name: 'Devoir de diligence matières premières',
 					article: 'Chap. VII (art. 47–52) · mod. (UE) 2025/1561',
+					articleNumber: 48,
 					scope:
 						'Opérateurs mettant des batteries sur le marché au-dessus du seuil de chiffre d’affaires applicable (cobalt, lithium, nickel, graphite naturel).',
 					timeline:
@@ -187,11 +191,10 @@ export const batteryRegulation: Partial<Record<Lang, BatteryRegulationGuide>> = 
 		},
 		recyclerSection: {
 			id: 'maillon-recycleurs',
-			navLabel: 'Le maillon recycleurs',
-			title:
-				'La preuve du contenu recyclé et de la conformité REP dépend des données des recycleurs.',
+			navLabel: 'De la dépose au traitement',
+			title: 'De la batterie déposée au lot traité',
 			situation:
-				'Un metteur sur le marché ne peut pas démontrer seul ce qu’une batterie est devenue ni attester la part de matières réellement valorisées. Entre la dépose sur site, le transport ADR, la pesée en usine, le traitement et la matière récupérée, chaque rupture de saisie détruit la preuve.',
+				'L’atelier identifie une batterie par son numéro de série. Le transporteur enlève plusieurs batteries sur une palette. Le recycleur pèse un lot. Pour répondre au producteur qui demande ce qu’est devenue sa batterie, il faut retrouver le lien entre ces trois références.',
 			actions: [
 				'Côté metteur sur le marché (constructeur, industriel, détenteur) : nous outillons la déclaration par numéro de véhicule ou de batterie, l’application des règles d’orientation pays par pays, la mise en vente des lots de seconde vie et le suivi de chaque dossier jusqu’au certificat de traitement.',
 				'Côté recycleur : nous relions les déclarations transmises par les détenteurs ou les constructeurs aux enlèvements, listes de colisage, bordereaux Trackdéchets, pesées en réception et certificats de recyclage.',
@@ -203,9 +206,9 @@ export const batteryRegulation: Partial<Record<Lang, BatteryRegulationGuide>> = 
 				'Poids pesé en réception et bordereau (BSD)',
 				'Orientation seconde vie ou certificat de recyclage'
 			],
-			rule: 'Nous distinguons ce qui est déjà en production dans nos plateformes (déclarations, orientation REP, colisage, Trackdéchets, réceptions, seconde vie et certificats) de ce qui se cadre avec vos équipes selon votre rôle (connecteurs passeport batterie, collecte documentaire fournisseurs ou consolidation multi-sites).',
+			rule: 'Le certificat de traitement documente le devenir du lot. Pour justifier le contenu recyclé d’une batterie neuve, le fabricant doit aussi documenter les matières incorporées, par modèle, par usine et par année.',
 			result:
-				'Vous partez d’une expertise déjà mise en production des deux côtés de la filière — producteur et recycleur — pour construire des outils adaptés à vos flux réels plutôt qu’un logiciel générique.',
+				'À partir du dossier de reprise, vos équipes retrouvent le lot de seconde vie ou le justificatif de traitement correspondant. Les deux réalisations ci-dessous montrent le parcours côté producteur et côté recycleur.',
 			proofsLabel: 'Réalisations batteries en production',
 			proofs: [
 				{
@@ -256,14 +259,13 @@ export const batteryRegulation: Partial<Record<Lang, BatteryRegulationGuide>> = 
 			'EPR producers, battery manufacturers, second-life operators and recyclers: obligations under Regulation (EU) 2023/1542 and the business applications built by FDTI.',
 		hero: {
 			label: 'Battery sector · Regulation (EU) 2023/1542',
-			title:
-				'The battery value chain revolves around the operators who place batteries on the market.',
+			title: 'Tracking a battery as it changes hands',
 			description:
-				'Extended producer responsibility (EPR), digital battery passport, recycled content, carbon footprint and raw-material due diligence: Regulation (EU) 2023/1542 creates an unbroken chain of evidence from manufacturing to recycling. We build the operational applications connecting producers, battery holders and recyclers.',
+				'A workshop removes a battery. Who decides whether it can be used again? How does the producer know it was treated? We build applications that connect the workshop diagnosis, the take-back decision and the receipt at the recycling plant.',
 			terms: [
 				'Regulation (EU) 2023/1542',
 				'Battery passport · 18 Feb 2027',
-				'Recycled content & recycler evidence'
+				'Second life and recycling'
 			]
 		},
 		producerSection: {
@@ -289,7 +291,7 @@ export const batteryRegulation: Partial<Record<Lang, BatteryRegulationGuide>> = 
 					actor: 'Second-life and remanufacturing operators',
 					role: 'New manufacturer and new EPR producer',
 					obligations:
-						'Any operator placing on the market a battery resulting from preparation for reuse, repurposing or remanufacturing becomes its manufacturer and EPR producer (Articles 38 and 56), and must issue a new battery passport linked to the original one (Article 77).'
+						'After preparation for reuse, repurposing or remanufacturing, identify who places the battery back on the market and in which country (Articles 38 and 56). For batteries subject to the passport requirement, the new passport links to the original (Article 77).'
 				}
 			],
 			rule: 'EPR status applies Member State by Member State, including direct distance sales to end-users (which require an authorized EPR representative under Article 56(3)).',
@@ -312,8 +314,9 @@ export const batteryRegulation: Partial<Record<Lang, BatteryRegulationGuide>> = 
 				{
 					name: 'Digital battery passport',
 					article: 'Art. 77–78, Annex XIII',
+					articleNumber: 77,
 					scope:
-						'Electric vehicle (EV) batteries, industrial batteries > 2 kWh, and light means of transport (LMT) batteries (e-bikes, e-scooters and L-category vehicles ≤ 25 kg).',
+						'Electric vehicle (EV) batteries, industrial batteries over 2 kWh and light means of transport (LMT) batteries. For LMT batteries, the 25 kg limit applies to the battery itself.',
 					timeline: '18 February 2027.',
 					dataNeeds:
 						'Individual electronic record accessible via QR code and unique identifier registered in the EU registry, with role-based access (public, authorities, repairers, second-life operators and recyclers).'
@@ -321,6 +324,7 @@ export const batteryRegulation: Partial<Record<Lang, BatteryRegulationGuide>> = 
 				{
 					name: 'Recycled content',
 					article: 'Art. 8',
+					articleNumber: 8,
 					scope:
 						'EV, industrial > 2 kWh (excluding exclusively external storage) and SLI (starter) batteries from 2028/2031; LMT batteries from 2033/2036.',
 					timeline:
@@ -331,15 +335,17 @@ export const batteryRegulation: Partial<Record<Lang, BatteryRegulationGuide>> = 
 				{
 					name: 'Carbon footprint',
 					article: 'Art. 7, Annex II',
+					articleNumber: 7,
 					scope: 'EV batteries, rechargeable industrial batteries > 2 kWh and LMT batteries.',
 					timeline:
-						'Application dates are conditional on the entry into force of Commission delegated and implementing acts (12 to 18 months after adoption where later than the baseline dates).',
+						'The timetable depends on the battery category and on when the delegated and implementing acts enter into force.',
 					dataNeeds:
 						'Carbon footprint declaration per model and manufacturing plant (kg CO2e / kWh), followed by performance class labelling and lifecycle maximum thresholds.'
 				},
 				{
 					name: 'Raw-material due diligence',
 					article: 'Chapter VII (Art. 47–52) · amended by (EU) 2025/1561',
+					articleNumber: 48,
 					scope:
 						'Economic operators placing batteries on the market above the applicable turnover threshold (cobalt, lithium, nickel and natural graphite).',
 					timeline:
@@ -354,10 +360,10 @@ export const batteryRegulation: Partial<Record<Lang, BatteryRegulationGuide>> = 
 		},
 		recyclerSection: {
 			id: 'maillon-recycleurs',
-			navLabel: 'The recycler link',
-			title: 'Proving recycled content and EPR compliance depends on recycler data.',
+			navLabel: 'From removal to treatment',
+			title: 'From a single battery to a treatment batch',
 			situation:
-				'An operator placing batteries on the market cannot prove on its own what became of a battery or substantiate recovered material shares. Between removal on site, ADR transport, plant weigh-in, treatment and material recovery, every manual handoff breaks the audit trail.',
+				'The workshop records a serial number. The carrier collects a pallet of batteries. The recycler weighs a batch. When a producer asks what happened to one battery, the answer depends on being able to match those three records.',
 			actions: [
 				'On the producer side (carmakers, industrial operators, holders): we build workflows covering vehicle or battery identification, country-specific routing rules, second-life lot auctions and file tracking through to the treatment certificate.',
 				'On the recycler side: we connect holder or producer declarations to pickups, packing lists, Trackdéchets tracking forms, weigh-in receipts and recycling certificates.',
@@ -369,9 +375,9 @@ export const batteryRegulation: Partial<Record<Lang, BatteryRegulationGuide>> = 
 				'Weighed receipt and waste tracking form',
 				'Second-life routing or recycling certificate'
 			],
-			rule: 'We separate what is already live in our production platforms (declarations, EPR routing, packing lists, waste forms, receipts, second-life lots and certificates) from what we scope with your teams based on your role (battery passport connectors, supplier document collection or multi-site consolidation).',
+			rule: 'A treatment certificate records what happened to a batch. To substantiate recycled content in a new battery, the manufacturer also needs records of the materials used, by model, plant and year.',
 			result:
-				'You start from software expertise already proven on both sides of the value chain—producer and recycler—to build tools around your actual flows rather than a generic package.',
+				'From the take-back record, your team can find the second-life lot or the corresponding treatment certificate. The two case studies below show how this works for the producer and the recycler.',
 			proofsLabel: 'Battery platforms in production',
 			proofs: [
 				{

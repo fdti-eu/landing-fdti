@@ -157,6 +157,7 @@
 		</aside>
 		<div class="ce-detail-content">
 			{#if batteryGuide}
+				{@const regulationUrl = `https://eur-lex.europa.eu/legal-content/${data.locale.toUpperCase()}/TXT/HTML/?uri=CELEX:02023R1542-20260813`}
 				<section class="ce-feature ce-regulation-first" id={batteryGuide.producerSection.id}>
 					<p class="ce-feature-index" aria-hidden="true">01</p>
 					<h2>{batteryGuide.producerSection.title}</h2>
@@ -172,7 +173,10 @@
 					</div>
 					<div class="ce-rule">
 						<h3>{content.ruleLabel}</h3>
-						<p>{batteryGuide.producerSection.rule}</p>
+						<p>
+							{batteryGuide.producerSection.rule}
+							<a rel="external" href={`${regulationUrl}#art_56`}>EUR-Lex · Art. 56</a>
+						</p>
 					</div>
 					<div class="ce-result">
 						<h3>{content.resultLabel}</h3>
@@ -190,7 +194,11 @@
 					<div class="ce-obligation-grid">
 						{#each batteryGuide.obligationsSection.items as item (item.name)}
 							<article class="ce-obligation-card">
-								<p class="ce-eyebrow">{item.article}</p>
+								<p class="ce-eyebrow">
+									<a rel="external" href={`${regulationUrl}#art_${item.articleNumber}`}>
+										{item.article}
+									</a>
+								</p>
 								<h3>{item.name}</h3>
 								<dl class="ce-obligation-meta">
 									<div>
@@ -246,7 +254,10 @@
 					</div>
 					<div class="ce-rule">
 						<h3>{content.ruleLabel}</h3>
-						<p>{batteryGuide.recyclerSection.rule}</p>
+						<p>
+							{batteryGuide.recyclerSection.rule}
+							<a rel="external" href={`${regulationUrl}#art_8`}>EUR-Lex · Art. 8</a>
+						</p>
 					</div>
 					<div class="ce-result">
 						<h3>{content.resultLabel}</h3>
