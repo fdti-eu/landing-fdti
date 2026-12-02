@@ -72,6 +72,7 @@ export type BatteryRegulationGuide = {
 		rule: string;
 		result: string;
 		proofsLabel: string;
+		vehicles: { title: string; battery: string; treatment: string };
 		proofs: BatteryProofLink[];
 		sourcesTitle: string;
 		sourcesNote: string;
@@ -210,6 +211,13 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 			result:
 				'À partir du dossier de reprise, vos équipes retrouvent le lot de seconde vie ou le justificatif de traitement correspondant. Les deux réalisations ci-dessous montrent le parcours côté producteur et côté recycleur.',
 			proofsLabel: 'Réalisations batteries en production',
+			vehicles: {
+				title: 'Quand un camion, un bus ou un deux-roues électrique arrive en fin de vie',
+				battery:
+					'Sur un camion ou un bus électrique ou hybride, la batterie de traction est une batterie de véhicule électrique. Sur une moto ou un scooter de catégorie L, elle relève de cette catégorie au-delà de 25 kg ; à 25 kg ou moins, elle peut relever des batteries de moyens de transport légers si elle en remplit les critères. Dans les deux cas, le passeport concerne les batteries mises sur le marché ou mises en service à partir du 18 février 2027.',
+				treatment:
+					'À partir du 1er septembre 2031, les règles de collecte et de traitement des véhicules hors d’usage (VHU) s’étendent notamment aux camions, bus et véhicules de catégorie L visés par le règlement. Le centre de traitement autorisé extrait les batteries séparément et les stocke dans une zone dédiée. Pour suivre leur devenir, il faut pouvoir relier le véhicule reçu, chaque batterie déposée et le lot remis au recycleur.'
+			},
 			proofs: [
 				{
 					label: 'Producteur REP · 19 pays',
@@ -379,6 +387,13 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 			result:
 				'From the take-back record, your team can find the second-life lot or the corresponding treatment certificate. The two case studies below show how this works for the producer and the recycler.',
 			proofsLabel: 'Battery platforms in production',
+			vehicles: {
+				title: 'When an electric truck, bus or motorcycle reaches end of life',
+				battery:
+					'The traction battery in an electric or hybrid truck or bus is an electric vehicle battery. In a category L motorcycle or moped, a traction battery over 25 kg falls into that category; at 25 kg or less, it may qualify as a light means of transport battery if it meets the other criteria. Both categories require a passport for batteries placed on the market or put into service from 18 February 2027.',
+				treatment:
+					'From 1 September 2031, end-of-life vehicle collection and treatment rules extend to trucks, buses and category L vehicles within the regulation’s scope. The authorised treatment facility removes the batteries separately and stores them in a designated area. Tracking their destination means linking the incoming vehicle, each battery removed and the batch sent to the recycler.'
+			},
 			proofs: [
 				{
 					label: 'EPR producer · 19 countries',
@@ -549,6 +564,13 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 			result:
 				'Desde el expediente de recogida, su equipo puede localizar el lote de segunda vida o el justificante de tratamiento. Estos dos proyectos muestran el recorrido desde el productor y desde el reciclador.',
 			proofsLabel: 'Aplicaciones en uso en el sector',
+			vehicles: {
+				title: 'Cuando un camión, un autobús o una moto eléctrica llega al final de su vida útil',
+				battery:
+					'La batería de tracción de un camión o autobús eléctrico o híbrido es una batería para vehículos eléctricos. En una moto o un ciclomotor de categoría L, también lo es si pesa más de 25 kg; con 25 kg o menos, puede ser una batería para medios de transporte ligeros si cumple los demás criterios. En ambos casos, se exige pasaporte para las baterías introducidas en el mercado o puestas en servicio a partir del 18 de febrero de 2027.',
+				treatment:
+					'Desde el 1 de septiembre de 2031, las normas de recogida y tratamiento de vehículos al final de su vida útil se extienden a los camiones, autobuses y vehículos de categoría L incluidos en el reglamento. La instalación de tratamiento autorizada retira las baterías por separado y las almacena en una zona designada. Para seguir su destino, hay que vincular el vehículo recibido, cada batería retirada y el lote entregado al reciclador.'
+			},
 			proofs: [
 				{
 					label: 'Productor · RAP en 19 países',
@@ -719,6 +741,13 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 			result:
 				'Über den Rücknahmevorgang findet Ihr Team das zugehörige Second-Life-Los oder den Behandlungsnachweis. Die beiden Projekte zeigen diesen Ablauf aus Sicht des Herstellers und des Recyclers.',
 			proofsLabel: 'Anwendungen im laufenden Betrieb',
+			vehicles: {
+				title: 'Wenn ein Elektro-Lkw, ein Bus oder ein elektrisches Zweirad ausgedient hat',
+				battery:
+					'Die Antriebsbatterie eines Elektro- oder Hybrid-Lkw oder -Busses gilt als Elektrofahrzeugbatterie. Bei Motorrädern und Mopeds der Klasse L gilt das, wenn die Batterie mehr als 25 kg wiegt. Bis einschließlich 25 kg kann sie als LV-Batterie gelten, sofern die übrigen Kriterien erfüllt sind. Für beide Kategorien ist ein Batteriepass erforderlich, wenn die Batterie ab dem 18. Februar 2027 in Verkehr gebracht oder in Betrieb genommen wird.',
+				treatment:
+					'Ab dem 1. September 2031 gelten die Vorschriften zur Sammlung und Behandlung von Altfahrzeugen auch für die von der Verordnung erfassten Lkw, Busse und Fahrzeuge der Klasse L. Der zugelassene Behandlungsbetrieb entnimmt die Batterien separat und lagert sie in einem ausgewiesenen Bereich. Um ihren Verbleib nachzuvollziehen, muss sich jede ausgebaute Batterie dem angelieferten Fahrzeug und der Charge beim Recycler zuordnen lassen.'
+			},
 			proofs: [
 				{
 					label: 'Herstellerverantwortung · 19 Länder',
@@ -888,6 +917,13 @@ export const batteryRegulation: Record<Lang, BatteryRegulationGuide> = {
 			result:
 				'Dal fascicolo di ritiro, il vostro team può risalire al lotto destinato alla seconda vita o al documento di trattamento. I due progetti mostrano il percorso dal punto di vista del produttore e del riciclatore.',
 			proofsLabel: 'Applicazioni in uso nella filiera',
+			vehicles: {
+				title: 'Quando un camion, un autobus o una moto elettrica arriva a fine vita',
+				battery:
+					'La batteria di trazione di un camion o di un autobus elettrico o ibrido è una batteria per veicoli elettrici. Su una moto o un ciclomotore di categoria L rientra in questa categoria se pesa più di 25 kg; fino a 25 kg inclusi può essere una batteria per mezzi di trasporto leggeri, se soddisfa gli altri criteri. In entrambi i casi il passaporto è richiesto per le batterie immesse sul mercato o messe in servizio dal 18 febbraio 2027.',
+				treatment:
+					'Dal 1º settembre 2031 le norme sulla raccolta e sul trattamento dei veicoli fuori uso si estendono a camion, autobus e veicoli di categoria L che rientrano nel regolamento. L’impianto di trattamento autorizzato rimuove separatamente le batterie e le conserva in un’area dedicata. Per seguirne la destinazione occorre collegare il veicolo ricevuto, ogni batteria rimossa e il lotto consegnato al riciclatore.'
+			},
 			proofs: [
 				{
 					label: 'Responsabilità del produttore · 19 paesi',
