@@ -1015,9 +1015,9 @@
 						"note": "Depositi di bilancio, pratiche del registro delle imprese e fascicoli giudiziari."
 					},
 					{
-						"label": "Percorsi operativi coperti",
-						"value": "4",
-						"note": "Bilanci d’esercizio, registro delle imprese, iscrizioni di persone fisiche e fascicoli giudiziari."
+						"label": "Controlli disponibili",
+						"value": "Oltre 50",
+						"note": "Per i depositi di bilancio, il motore seleziona le verifiche applicabili a ciascuna pratica."
 					}
 				],
 				"tags": ["LLM", "OCR", "FastAPI", "SvelteKit", "PostgreSQL", "Keycloak"],
@@ -1050,9 +1050,9 @@
 				],
 				"indexCard": {
 					"title": "La cancelleria controlla le pratiche e il giudice ritrova la pagina di ogni argomento",
-					"description": "Nel proprio gestionale abituale i cancellieri esaminano gli scostamenti tra una pratica dichiarata e i suoi allegati. Il giudice prepara l’udienza con una sintesi collegata alle pagine fonte.",
-					"proof": "≈ 50 tribunali attrezzati",
-					"note": "Piattaforma integrata nel software gestionale delle cancellerie."
+					"description": "I cancellieri individuano documenti mancanti e incongruenze prima di convalidare le pratiche. Nel gestionale abituale ritrovano i controlli applicabili alla pratica e gli scostamenti da risolvere. Per preparare un’udienza, i giudici dispongono di una sintesi delle domande e degli argomenti, con le pagine delle fonti da rileggere.",
+					"proof": "Oltre 50 controlli",
+					"note": "Verifiche applicabili ai depositi di bilancio."
 				},
 				"slug": "automazione-cancellerie-tribunali"
 			},

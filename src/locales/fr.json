@@ -1015,9 +1015,9 @@
 						"note": "Dépôts de comptes annuels, formalités du registre du commerce et dossiers judiciaires."
 					},
 					{
-						"label": "Parcours métier couverts",
-						"value": "4",
-						"note": "Comptes annuels, registre du commerce, immatriculations de personnes physiques et affaires judiciaires."
+						"label": "Contrôles métier disponibles",
+						"value": "Plus de 50",
+						"note": "Pour les dépôts de comptes annuels, le moteur sélectionne les vérifications applicables au dossier."
 					}
 				],
 				"tags": ["LLM", "OCR", "FastAPI", "SvelteKit", "PostgreSQL", "Keycloak"],
@@ -1050,9 +1050,9 @@
 				],
 				"indexCard": {
 					"title": "Le greffier contrôle les formalités, le juge retrouve la page qui étaye un argument",
-					"description": "Dans leur logiciel habituel, les greffiers examinent les écarts entre une formalité déclarée et ses justificatifs. Pour préparer une affaire, le juge dispose d’une synthèse renvoyant aux pages sources.",
-					"proof": "≈ 50 tribunaux équipés",
-					"note": "Plateforme intégrée au logiciel métier des greffes."
+					"description": "Les greffiers repèrent les pièces manquantes et les incohérences avant de valider les formalités. Dans leur logiciel habituel, ils retrouvent les contrôles applicables au dossier et les écarts à trancher. Pour préparer une audience, les juges disposent d’une synthèse des demandes et des arguments, avec les pages sources à relire.",
+					"proof": "Plus de 50 contrôles métier",
+					"note": "Vérifications applicables aux dépôts de comptes annuels."
 				},
 				"slug": "automatisation-greffes"
 			},

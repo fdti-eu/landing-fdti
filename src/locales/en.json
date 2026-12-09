@@ -1010,9 +1010,9 @@
 						"note": "Annual-account filings, trade-register formalities and court case files."
 					},
 					{
-						"label": "Business workflows covered",
-						"value": "4",
-						"note": "Annual accounts, trade register, sole-trader registrations and court cases."
+						"label": "Business checks available",
+						"value": "More than 50",
+						"note": "For annual-account filings, the engine selects the checks applicable to each case."
 					}
 				],
 				"tags": ["LLM", "OCR", "FastAPI", "SvelteKit", "PostgreSQL", "Keycloak"],
@@ -1045,9 +1045,9 @@
 				],
 				"indexCard": {
 					"title": "Court clerks check filings and judges trace every argument back to its source page",
-					"description": "Inside their usual software, court clerks review discrepancies between a declared filing and its supporting documents. Judges prepare hearings from a summary linked to source pages.",
-					"proof": "≈ 50 courts equipped",
-					"note": "Integrated into the court registries’ line-of-business software."
+					"description": "Court clerks identify missing documents and inconsistencies before validating filings. In their existing software, they find the checks applicable to each case and the discrepancies to resolve. To prepare for a hearing, judges have a summary of the claims and arguments, with source pages to review.",
+					"proof": "More than 50 business checks",
+					"note": "Checks applicable to annual-account filings."
 				},
 				"slug": "automatisation-greffes"
 			},

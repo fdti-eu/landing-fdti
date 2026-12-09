@@ -1019,9 +1019,9 @@
 						"note": "Depósitos de cuentas anuales, trámites mercantiles y expedientes judiciales."
 					},
 					{
-						"label": "Recorridos de negocio cubiertos",
-						"value": "4",
-						"note": "Cuentas anuales, registro mercantil, altas de personas físicas y asuntos judiciales."
+						"label": "Comprobaciones disponibles",
+						"value": "Más de 50",
+						"note": "Para los depósitos de cuentas anuales, el motor selecciona las comprobaciones aplicables a cada expediente."
 					}
 				],
 				"tags": ["LLM", "OCR", "FastAPI", "SvelteKit", "PostgreSQL", "Keycloak"],
@@ -1054,9 +1054,9 @@
 				],
 				"indexCard": {
 					"title": "El secretario controla los trámites y el juez localiza la página de cada argumento",
-					"description": "En su herramienta habitual, las secretarías revisan las discrepancias entre un trámite declarado y sus justificantes. El juez prepara el asunto con una síntesis enlazada a las páginas fuente.",
-					"proof": "≈ 50 tribunales equipados",
-					"note": "Plataforma integrada en el software de gestión de las secretarías."
+					"description": "Los secretarios judiciales detectan documentos faltantes e incoherencias antes de validar los trámites. En su software habitual encuentran las comprobaciones aplicables al expediente y las discrepancias que deben resolver. Para preparar una vista, los jueces disponen de una síntesis de las pretensiones y los argumentos, con las páginas fuente que deben consultar.",
+					"proof": "Más de 50 comprobaciones",
+					"note": "Comprobaciones aplicables a los depósitos de cuentas anuales."
 				},
 				"slug": "automatizacion-secretarias-judiciales"
 			},

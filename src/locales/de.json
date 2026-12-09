@@ -1015,9 +1015,9 @@
 						"note": "Jahresabschlüsse, Handelsregistermeldungen und Gerichtsakten."
 					},
 					{
-						"label": "Abgedeckte Fachabläufe",
-						"value": "4",
-						"note": "Jahresabschlüsse, Handelsregister, Einzelunternehmer-Eintragungen und Streitverfahren."
+						"label": "Verfügbare fachliche Prüfungen",
+						"value": "Mehr als 50",
+						"note": "Bei der Einreichung von Jahresabschlüssen wählt das System die für den jeweiligen Vorgang zutreffenden Prüfungen aus."
 					}
 				],
 				"tags": ["LLM", "OCR", "FastAPI", "SvelteKit", "PostgreSQL", "Keycloak"],
@@ -1050,9 +1050,9 @@
 				],
 				"indexCard": {
 					"title": "Urkundsbeamte prüfen Registerakten, Richter finden die Belegseite jedes Arguments",
-					"description": "In ihrer gewohnten Software prüfen Geschäftsstellen Abweichungen zwischen Anmeldung und Belegen. Richter bereiten Verfahren mit einer Übersicht samt Seitenverweisen vor.",
-					"proof": "≈ 50 ausgestattete Gerichte",
-					"note": "In die Fachanwendung der Handelsgerichte integriert."
+					"description": "Urkundsbeamte erkennen fehlende Unterlagen und Widersprüche, bevor sie Registervorgänge freigeben. In ihrer gewohnten Software finden sie die für den Vorgang zutreffenden Prüfungen und die zu klärenden Abweichungen. Zur Vorbereitung einer Verhandlung erhalten Richter eine Zusammenfassung der Anträge und Argumente mit den nachzulesenden Quellseiten.",
+					"proof": "Mehr als 50 fachliche Prüfungen",
+					"note": "Prüfungen für die Einreichung von Jahresabschlüssen."
 				},
 				"slug": "automatisierung-handelsgerichte"
 			},
