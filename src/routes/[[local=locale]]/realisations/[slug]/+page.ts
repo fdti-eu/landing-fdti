@@ -5,9 +5,10 @@ import type { PageLoad } from './$types';
 
 export const prerender = true;
 
-const relatedTopics: Record<string, { document?: string[]; circular?: string[] }> = {
-	'10': { document: ['extraction-et-integration'], circular: ['vehicules'] },
-	'1': { document: ['dossiers-et-controles'] },
+const relatedTopics: Record<string, { document?: boolean; circular?: string[] }> = {
+	'10': { document: true, circular: ['vehicules'] },
+	'1': { document: true },
+	'9': { document: true },
 	'2': { circular: ['vehicules'] },
 	'3': { circular: ['batteries', 'documents-et-integrations'] },
 	'8': { circular: ['batteries', 'documents-et-integrations'] }
@@ -76,13 +77,14 @@ export const load: PageLoad = async ({ params, depends }) => {
 	const relatedGuides: { href: string; label: string; summary: string }[] = [];
 	if (topics) {
 		const sourceData = local === 'fr' ? localizedData : await getData('fr');
+		if (topics.document) {
+			relatedGuides.push({
+				href: buildLocalizedPath('/solutions/analyse-documentaire', local),
+				label: localizedData.DocumentAnalysis.label,
+				summary: localizedData.DocumentAnalysis.intro
+			});
+		}
 		const collections = [
-			{
-				slugs: topics.document ?? [],
-				source: sourceData.DocumentAnalysis.guides,
-				localized: localizedData.DocumentAnalysis.guides,
-				root: '/solutions/analyse-documentaire'
-			},
 			{
 				slugs: topics.circular ?? [],
 				source: sourceData.CircularEconomy.dossiers,
