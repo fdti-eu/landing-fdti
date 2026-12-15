@@ -153,10 +153,6 @@ function buildLanguageSection(locale: Lang, data: LocaleData): string {
 	const documentAnalysis = data.DocumentAnalysis;
 	output += formatSection(documentAnalysis.title, documentAnalysis.intro);
 	output += `\n${buildLocalizedUrl('/solutions/analyse-documentaire', locale)}\n`;
-	for (const guide of documentAnalysis.guides) {
-		output += formatSection(guide.title, guide.summary);
-		output += `\n${buildLocalizedUrl(`/solutions/analyse-documentaire/${guide.slug}`, locale)}\n`;
-	}
 
 	output += `\n# ${navigationCopy[locale].solutions}\n${buildLocalizedUrl('/solutions', locale)}\n`;
 	for (const id of solutionIds) {

@@ -1001,12 +1001,12 @@
 			{
 				"id": "1",
 				"category": "Justicia y sector público",
-				"title": "El secretario controla los trámites y el juez localiza la página de cada argumento",
+				"title": "La IA lee los documentos, la regla fija los controles, el secretario judicial decide",
 				"date": "2025",
 				"location": "Francia",
-				"challenge": "Para revisar un depósito de cuentas anuales, la secretaría del tribunal debe identificar balance, memoria y declaración de confidencialidad, y comprobar que el ejercicio y los importes coinciden entre documentos. En un trámite del registro mercantil, contrasta los datos declarados con estatutos y escrituras. El juez afronta otra dificultad: localizar con rapidez las pretensiones de cada parte y los argumentos repartidos en varios escritos y anexos.",
-				"approach": "Hemos desarrollado una API de análisis documental integrada en el software de gestión de las secretarías judiciales y una aplicación web, alojadas en los servidores del editor. El reto consistía en tratar expedientes escaneados heterogéneos dejando siempre la valoración jurídica en manos humanas. En cuentas anuales, el motor clasifica los documentos recibidos y selecciona entre más de 50 controles los aplicables al depósito para mostrar qué coincide, qué difiere y qué requiere lectura manual. En asuntos judiciales, estructura hechos, pretensiones y fundamentos por parte con referencia a las páginas originales.",
-				"impact": "Instalada en unos cincuenta tribunales mercantiles, la plataforma procesa cerca de 40.000 expedientes al mes. En su herramienta habitual, la secretaría accede directamente a los controles y discrepancias que debe resolver antes de validar un depósito, y este marco preciso ha permitido a las secretarías armonizar sus prácticas de revisión. Para preparar la vista, el juez contrasta la síntesis con los escritos originales página por página.",
+				"challenge": "Cada mes, las secretarías de los tribunales mercantiles reciben decenas de miles de trámites: depósitos de cuentas anuales, inscripciones en el registro mercantil, altas, asuntos judiciales. Para un depósito de cuentas, el secretario judicial identifica el balance, la memoria y la declaración de confidencialidad, y comprueba que el ejercicio y los importes coinciden de un documento a otro. Los lotes escaneados son heterogéneos, y un control erróneo compromete a la secretaría. Por eso cada expediente debe pasar por las mismas verificaciones, y cada discrepancia debe poder justificarse con el documento afectado.",
+				"approach": "Hemos desarrollado una API de análisis documental conectada al software de gestión de las secretarías judiciales, así como una aplicación web, alojadas en los servidores del editor. Elegimos un encadenamiento fijo en lugar de un agente autónomo. El motor clasifica los documentos recibidos, identifica el tipo de depósito y selecciona, de un catálogo de más de 50 verificaciones, las que se aplican al expediente. Los modelos de IA leen los escaneos, extraen los datos contables y comparan los documentos. El resultado de cada control se convierte en una propuesta de validación, de requerimiento o de rechazo según las reglas configuradas por cada secretaría, nunca según el modelo. Un expediente fuera del marco pasa a tratamiento manual antes de cualquier análisis automático. Cada cambio se vuelve a ejecutar sobre expedientes reales cuyo resultado de referencia ha sido validado por una persona. Para un asunto judicial, la herramienta estructura los hechos, las pretensiones y los fundamentos de cada parte, con remisión a las páginas fuente.",
+				"impact": "Desplegada en unos cincuenta tribunales mercantiles, la plataforma procesa cerca de 40.000 expedientes al mes. Antes de validar un depósito, el secretario judicial accede directamente a los controles y a las discrepancias que debe resolver. Cada expediente pasa por las mismas verificaciones según su tipo de depósito. La precisión de este marco ha llevado a las secretarías a armonizar sus prácticas de verificación. Para preparar una vista, el juez contrasta la síntesis con los escritos de las partes, página por página.",
 				"metrics": [
 					{
 						"label": "Tribunales equipados",
@@ -1029,22 +1029,27 @@
 					{
 						"actor": "Software judicial",
 						"title": "Transmitir el trámite",
-						"text": "La aplicación de gestión envía los datos declarados y los documentos aportados. La API identifica el tipo de cada pieza del expediente."
+						"text": "La aplicación de gestión envía los datos declarados y los documentos aportados. La API identifica la naturaleza de cada documento y el tipo de depósito."
+					},
+					{
+						"actor": "Plataforma",
+						"title": "Apartar los casos fuera del marco",
+						"text": "Un tipo de depósito no reconocido, o incompatible con la confidencialidad solicitada, pasa a tratamiento manual, sin análisis automático."
+					},
+					{
+						"actor": "Plataforma",
+						"title": "Aplicar los controles previstos",
+						"text": "Las verificaciones aplicables proceden del catálogo. La IA lee los escaneos, extrae los importes y compara el ejercicio, el balance y la declaración de confidencialidad."
 					},
 					{
 						"actor": "Secretario",
-						"title": "Controlar las cuentas anuales",
-						"text": "Examina las discrepancias señaladas entre balance, ejercicio declarado y solicitud de confidencialidad, y revisa el documento cuando persiste una duda."
+						"title": "Resolver las discrepancias",
+						"text": "En su software habitual, ve lo que coincide, la discrepancia detectada y la propuesta derivada de las reglas de la secretaría. En caso de duda, vuelve al documento."
 					},
 					{
 						"actor": "Secretario",
 						"title": "Verificar actos mercantiles",
 						"text": "Compara los datos declarados con estatutos, actas y justificantes para centrarse en las discordancias."
-					},
-					{
-						"actor": "Plataforma",
-						"title": "Agrupar justificantes personales",
-						"text": "En el alta de personas físicas, distingue documentos de identidad, domicilio y ausencia de condena y reúne sus controles."
 					},
 					{
 						"actor": "Juez",
@@ -1053,8 +1058,8 @@
 					}
 				],
 				"indexCard": {
-					"title": "El secretario controla los trámites y el juez localiza la página de cada argumento",
-					"description": "En su herramienta habitual, las secretarías revisan las discrepancias entre un trámite declarado y sus justificantes. El juez prepara el asunto con una síntesis enlazada a las páginas fuente.",
+					"title": "La IA lee los documentos, la regla fija los controles, el secretario judicial decide",
+					"description": "En su software habitual, los secretarios judiciales ven los controles aplicables a cada depósito y las discrepancias que deben resolver. La IA lee y compara los documentos; los controles y la decisión siguen las reglas de la secretaría.",
 					"proof": "≈ 50 tribunales equipados",
 					"note": "Plataforma integrada en el software de gestión de las secretarías."
 				},

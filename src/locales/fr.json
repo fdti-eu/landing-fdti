@@ -997,12 +997,12 @@
 			{
 				"id": "1",
 				"category": "Justice & secteur public",
-				"title": "Le greffier contrôle les formalités, le juge retrouve la page qui étaye un argument",
+				"title": "L’IA lit les pièces, la règle fixe les contrôles, le greffier tranche",
 				"date": "2025",
 				"location": "France",
-				"challenge": "Pour contrôler un dépôt de comptes annuels, le greffier doit identifier le bilan, les annexes et la déclaration de confidentialité, puis vérifier que l’exercice et les montants concordent d’une pièce à l’autre. Pour une formalité au registre du commerce, il confronte les données déclarées aux statuts et aux actes. Le juge fait face à une autre difficulté : retrouver rapidement les demandes de chaque partie et les arguments répartis dans plusieurs conclusions et pièces.",
-				"approach": "Nous avons développé une API d’analyse documentaire reliée au logiciel métier des greffes ainsi qu’une application web, hébergées sur les serveurs de l’éditeur. La difficulté consistait à traiter des liasses numérisées hétérogènes sans jamais substituer l’outil à l’appréciation humaine. Pour un dépôt de comptes, le moteur classe les pièces reçues et sélectionne parmi plus de 50 vérifications celles qui s’appliquent au dossier : le greffier voit ce qui concorde, l’écart signalé et ce qui appelle une relecture. Pour une affaire judiciaire, l’outil structure faits, demandes et moyens par partie avec renvoi aux pages sources.",
-				"impact": "Déployée dans une cinquantaine de tribunaux de commerce, la plateforme traite près de 40 000 dossiers par mois. Dans son logiciel habituel, le greffier accède directement aux points de contrôle et aux écarts à trancher avant de valider un dépôt, et la précision de ce cadre a conduit les greffes à harmoniser leurs pratiques de vérification. Pour préparer une audience, le juge confronte la synthèse aux écrits des parties avec le numéro de page correspondant.",
+				"challenge": "Chaque mois, les greffes des tribunaux de commerce reçoivent des dizaines de milliers de formalités : dépôts de comptes annuels, inscriptions au registre du commerce, immatriculations, affaires judiciaires. Pour un dépôt de comptes, le greffier identifie le bilan, les annexes et la déclaration de confidentialité, puis vérifie que l’exercice et les montants concordent d’une pièce à l’autre. Les liasses numérisées sont hétérogènes, et un contrôle erroné engage le greffe. Chaque dossier doit donc passer par les mêmes vérifications, et chaque écart doit pouvoir être justifié par la pièce concernée.",
+				"approach": "Nous avons développé une API d’analyse documentaire reliée au logiciel métier des greffes, ainsi qu’une application web, hébergées sur les serveurs de l’éditeur. Nous avons choisi un enchaînement fixé plutôt qu’un agent autonome. Le moteur classe les pièces reçues, identifie le cas de dépôt et retient, dans un catalogue de plus de 50 vérifications, celles qui s’appliquent au dossier. Les modèles d’IA lisent les scans, extraient les données comptables et comparent les pièces. Le résultat de chaque contrôle devient une proposition de validation, de réclamation ou de refus selon les règles paramétrées par chaque greffe, jamais selon le modèle. Un dossier hors cadre part en traitement manuel avant toute analyse automatique. Chaque évolution est rejouée sur des dossiers réels dont le résultat de référence a été validé humainement. Pour une affaire judiciaire, l’outil structure les faits, les demandes et les moyens de chaque partie, avec renvoi aux pages sources.",
+				"impact": "Déployée dans une cinquantaine de tribunaux de commerce, la plateforme traite près de 40 000 dossiers par mois. Avant de valider un dépôt, le greffier accède directement aux contrôles et aux écarts à trancher. Chaque dossier passe par les mêmes vérifications selon son cas de dépôt. La précision de ce cadre a conduit les greffes à harmoniser leurs pratiques de vérification. Pour préparer une audience, le juge confronte la synthèse aux écrits des parties, page à l’appui.",
 				"metrics": [
 					{
 						"label": "Tribunaux équipés",
@@ -1025,22 +1025,27 @@
 					{
 						"actor": "Logiciel du greffe",
 						"title": "Transmettre la formalité",
-						"text": "Le logiciel métier envoie les données déclarées et les pièces déposées. L’API identifie la nature de chaque document du dossier."
+						"text": "Le logiciel métier envoie les données déclarées et les pièces déposées. L’API identifie la nature de chaque document et le cas de dépôt."
+					},
+					{
+						"actor": "Plateforme",
+						"title": "Écarter les cas hors cadre",
+						"text": "Un cas de dépôt non reconnu, ou incompatible avec la confidentialité demandée, part en traitement manuel, sans analyse automatique."
+					},
+					{
+						"actor": "Plateforme",
+						"title": "Appliquer les contrôles prévus",
+						"text": "Les vérifications applicables viennent du catalogue. L’IA lit les scans, extrait les montants et compare l’exercice, le bilan et la déclaration de confidentialité."
 					},
 					{
 						"actor": "Greffier",
-						"title": "Contrôler les comptes annuels",
-						"text": "Il examine les écarts relevés entre le bilan, l’exercice déclaré et la déclaration de confidentialité, et reprend la pièce en cas d’incertitude."
+						"title": "Trancher les écarts",
+						"text": "Dans son logiciel habituel, il voit ce qui concorde, l’écart relevé et la proposition issue des règles du greffe. En cas de doute, il reprend la pièce."
 					},
 					{
 						"actor": "Greffier",
 						"title": "Vérifier une formalité RCS",
 						"text": "Il compare les informations transmises à l’INPI avec les statuts, les actes et les justificatifs pour cibler les points à contrôler."
-					},
-					{
-						"actor": "Plateforme",
-						"title": "Regrouper les pièces d’identité",
-						"text": "Pour l’immatriculation d’une personne physique, elle distingue justificatifs d’identité, de domicile et de non-condamnation et réunit les contrôles associés."
 					},
 					{
 						"actor": "Juge",
@@ -1049,8 +1054,8 @@
 					}
 				],
 				"indexCard": {
-					"title": "Le greffier contrôle les formalités, le juge retrouve la page qui étaye un argument",
-					"description": "Dans leur logiciel habituel, les greffiers examinent les écarts entre une formalité déclarée et ses justificatifs. Pour préparer une affaire, le juge dispose d’une synthèse renvoyant aux pages sources.",
+					"title": "L’IA lit les pièces, la règle fixe les contrôles, le greffier tranche",
+					"description": "Dans leur logiciel habituel, les greffiers voient les contrôles applicables à chaque dépôt et les écarts à trancher. L’IA lit et compare les pièces ; les contrôles et la décision suivent les règles du greffe.",
 					"proof": "≈ 50 tribunaux équipés",
 					"note": "Plateforme intégrée au logiciel métier des greffes."
 				},

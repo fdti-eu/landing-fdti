@@ -997,12 +997,12 @@
 			{
 				"id": "1",
 				"category": "Giustizia e settore pubblico",
-				"title": "La cancelleria controlla le pratiche e il giudice ritrova la pagina di ogni argomento",
+				"title": "L’IA legge i documenti, la regola fissa i controlli, il cancelliere decide",
 				"date": "2025",
 				"location": "Francia",
-				"challenge": "Per verificare un deposito di bilancio, la cancelleria deve individuare stato patrimoniale, nota integrativa e dichiarazione di riservatezza, controllando che esercizio e dati coincidano tra i documenti. Per una pratica del registro delle imprese, confronta quanto dichiarato con statuti e atti. Il giudice affronta un’altra difficoltà: ritrovare rapidamente le domande di ciascuna parte e gli argomenti distribuiti tra più memorie e allegati.",
-				"approach": "Abbiamo sviluppato un’API di analisi documentale integrata nel software gestionale delle cancellerie e un’applicazione web, ospitate sui server dell’editore. La difficoltà consisteva nel trattare fascicoli scansionati eterogenei lasciando sempre la valutazione finale alle persone. Nei depositi di bilancio il motore classifica i documenti ricevuti e seleziona tra oltre 50 controlli quelli pertinenti alla pratica, distinguendo concordanze, scostamenti e punti da rileggere. Nei fascicoli giudiziari organizza fatti, domande e motivi per parte con rinvio alle pagine fonte.",
-				"impact": "Attiva in una cinquantina di tribunali commerciali, la piattaforma tratta quasi 40.000 pratiche al mese. Nel proprio software abituale la cancelleria ritrova subito i controlli e gli scostamenti da decidere prima della convalida, e questo quadro preciso ha portato le cancellerie ad armonizzare le proprie prassi di verifica. Per preparare l’udienza il giudice confronta la sintesi con gli atti delle parti pagina alla mano.",
+				"challenge": "Ogni mese le cancellerie dei tribunali commerciali ricevono decine di migliaia di pratiche: depositi di bilancio, iscrizioni al registro delle imprese, iscrizioni di persone fisiche, fascicoli giudiziari. Per un deposito di bilancio il cancelliere individua stato patrimoniale, nota integrativa e dichiarazione di riservatezza, poi verifica che esercizio e importi coincidano tra i documenti. I fascicoli scansionati sono eterogenei, e un controllo errato impegna la cancelleria. Ogni pratica deve quindi passare per le stesse verifiche, e ogni scostamento deve poter essere giustificato dal documento interessato.",
+				"approach": "Abbiamo sviluppato un’API di analisi documentale collegata al software gestionale delle cancellerie e un’applicazione web, ospitate sui server dell’editore. Abbiamo scelto una sequenza fissa anziché un agente autonomo. Il motore classifica i documenti ricevuti, individua il tipo di deposito e seleziona, in un catalogo di oltre 50 verifiche, quelle che si applicano alla pratica. I modelli di IA leggono le scansioni, estraggono i dati contabili e confrontano i documenti. L’esito di ogni controllo diventa una proposta di convalida, di richiesta di integrazione o di rifiuto secondo le regole configurate da ciascuna cancelleria, mai secondo il modello. Una pratica fuori dal quadro previsto passa alla lavorazione manuale prima di qualsiasi analisi automatica. Ogni modifica viene rieseguita su pratiche reali il cui risultato di riferimento è stato validato da una persona. Per un fascicolo giudiziario lo strumento organizza fatti, domande e motivi di ciascuna parte, con rinvio alle pagine fonte.",
+				"impact": "Attiva in una cinquantina di tribunali commerciali, la piattaforma tratta quasi 40.000 pratiche al mese. Prima di convalidare un deposito, il cancelliere accede direttamente ai controlli e agli scostamenti da decidere. Ogni pratica passa per le stesse verifiche secondo il suo tipo di deposito. La precisione di questo quadro ha portato le cancellerie ad armonizzare le proprie prassi di verifica. Per preparare l’udienza il giudice confronta la sintesi con gli atti delle parti, pagina alla mano.",
 				"metrics": [
 					{
 						"label": "Tribunali attrezzati",
@@ -1025,22 +1025,27 @@
 					{
 						"actor": "Gestionale di cancelleria",
 						"title": "Trasmettere la pratica",
-						"text": "Il software invia i dati dichiarati e gli allegati depositati. L’API riconosce la natura di ciascun documento del fascicolo."
+						"text": "Il software gestionale invia i dati dichiarati e i documenti depositati. L’API riconosce la natura di ciascun documento e il tipo di deposito."
+					},
+					{
+						"actor": "Piattaforma",
+						"title": "Escludere i casi fuori quadro",
+						"text": "Un tipo di deposito non riconosciuto, o incompatibile con la riservatezza richiesta, passa alla lavorazione manuale, senza analisi automatica."
+					},
+					{
+						"actor": "Piattaforma",
+						"title": "Applicare i controlli previsti",
+						"text": "Le verifiche applicabili provengono dal catalogo. L’IA legge le scansioni, estrae gli importi e confronta esercizio, stato patrimoniale e dichiarazione di riservatezza."
 					},
 					{
 						"actor": "Cancelliere",
-						"title": "Controllare i bilanci",
-						"text": "Esamina gli scostamenti segnalati tra bilancio, esercizio dichiarato e richiesta di riservatezza, riaprendo il documento in caso di dubbio."
+						"title": "Decidere sugli scostamenti",
+						"text": "Nel proprio software abituale vede ciò che coincide, lo scostamento rilevato e la proposta derivata dalle regole della cancelleria. In caso di dubbio riapre il documento."
 					},
 					{
 						"actor": "Cancelliere",
 						"title": "Verificare gli atti societari",
 						"text": "Confronta i dati dichiarati al registro con statuti, atti e giustificativi per concentrarsi sulle discordanze."
-					},
-					{
-						"actor": "Piattaforma",
-						"title": "Raggruppare i giustificativi",
-						"text": "Per l’iscrizione di una persona fisica distingue documenti di identità, domicilio e assenza di condanne e riunisce i relativi controlli."
 					},
 					{
 						"actor": "Giudice",
@@ -1049,8 +1054,8 @@
 					}
 				],
 				"indexCard": {
-					"title": "La cancelleria controlla le pratiche e il giudice ritrova la pagina di ogni argomento",
-					"description": "Nel proprio gestionale abituale i cancellieri esaminano gli scostamenti tra una pratica dichiarata e i suoi allegati. Il giudice prepara l’udienza con una sintesi collegata alle pagine fonte.",
+					"title": "L’IA legge i documenti, la regola fissa i controlli, il cancelliere decide",
+					"description": "Nel proprio software abituale i cancellieri vedono i controlli applicabili a ogni deposito e gli scostamenti da decidere. L’IA legge e confronta i documenti; i controlli e la decisione seguono le regole della cancelleria.",
 					"proof": "≈ 50 tribunali attrezzati",
 					"note": "Piattaforma integrata nel software gestionale delle cancellerie."
 				},

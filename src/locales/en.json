@@ -992,12 +992,12 @@
 			{
 				"id": "1",
 				"category": "Justice & public sector",
-				"title": "Court clerks check filings and judges trace every argument back to its source page",
+				"title": "AI reads the documents, rules set the checks, the court clerk decides",
 				"date": "2025",
 				"location": "France",
-				"challenge": "To review an annual-accounts filing, a commercial court clerk must identify the balance sheet, notes and confidentiality statement, then verify that the fiscal year and figures match across documents. For a trade-register filing, they cross-check declared data against articles of association and deeds. Judges face a different hurdle: finding each party’s claims and supporting arguments across multiple briefs and exhibits.",
-				"approach": "We built a document-analysis API integrated into the court registries’ line-of-business software alongside a web application, hosted on the software vendor’s servers. The core challenge was handling heterogeneous scanned bundles while keeping every legal assessment in human hands. For annual accounts, the engine classifies submitted documents and selects from more than 50 checks those applicable to the filing so clerks see what matches, what conflicts and what needs manual review. For court cases, it structures facts, claims and arguments by party with source page references.",
-				"impact": "Deployed across around fifty commercial courts, the platform processes nearly 40,000 filings per month. Inside their usual software, clerks go straight to the checks and discrepancies to settle before validating a filing, and this structured framework has helped registries harmonize their review practices. Preparing a hearing, judges cross-check the summary against the parties’ submissions with exact page references.",
+				"challenge": "Every month, commercial court registries receive tens of thousands of filings: annual accounts filings, trade register entries, registrations, court cases. For an accounts filing, the court clerk identifies the balance sheet, the notes and the confidentiality statement, then checks that the fiscal year and the amounts match from one document to another. Scanned bundles are heterogeneous, and a faulty check puts the registry on the line. Every file must therefore go through the same verifications, and every discrepancy must be backed by the document concerned.",
+				"approach": "We built a document-analysis API connected to the court registries’ line-of-business software, along with a web application, both hosted on the software vendor’s servers. We chose a fixed sequence rather than an autonomous agent. The engine classifies the documents received, identifies the filing case and selects, from a catalog of more than 50 verifications, those that apply to the file. AI models read the scans, extract the accounting data and compare the documents. The result of each check becomes a proposal to validate, request documents or reject, based on the rules configured by each registry, never on the model. A file outside the defined scope goes to manual processing before any automated analysis. Every change is replayed on real files whose reference result has been validated by people. For a court case, the tool structures each party’s facts, claims and arguments, with references to the source pages.",
+				"impact": "Deployed in around fifty commercial courts, the platform processes nearly 40,000 files per month. Before validating a filing, the court clerk goes straight to the checks and the discrepancies to settle. Every file goes through the same verifications according to its filing case. The precision of this framework has led registries to harmonize their verification practices. To prepare a hearing, the judge compares the summary with the parties’ submissions, with page references.",
 				"metrics": [
 					{
 						"label": "Courts equipped",
@@ -1020,22 +1020,27 @@
 					{
 						"actor": "Registry software",
 						"title": "Send the filing",
-						"text": "The line-of-business tool sends declared data and uploaded files. The API identifies the role of each document in the bundle."
+						"text": "The line-of-business software sends the declared data and the uploaded documents. The API identifies the nature of each document and the filing case."
+					},
+					{
+						"actor": "Platform",
+						"title": "Set aside out-of-scope cases",
+						"text": "An unrecognized filing case, or one incompatible with the requested confidentiality, goes to manual processing, without automated analysis."
+					},
+					{
+						"actor": "Platform",
+						"title": "Apply the planned checks",
+						"text": "The applicable verifications come from the catalog. AI reads the scans, extracts the amounts and compares the fiscal year, the balance sheet and the confidentiality statement."
 					},
 					{
 						"actor": "Court clerk",
-						"title": "Check annual accounts",
-						"text": "They review mismatches flagged between the balance sheet, the declared fiscal year and the confidentiality request, reopening the file whenever uncertain."
+						"title": "Settle discrepancies",
+						"text": "In their usual software, they see what matches, the discrepancy found and the proposal derived from the registry’s rules. When in doubt, they go back to the document."
 					},
 					{
 						"actor": "Court clerk",
 						"title": "Verify trade-register deeds",
 						"text": "They compare declared corporate particulars against articles, deeds and supporting records to focus on discrepancies."
-					},
-					{
-						"actor": "Platform",
-						"title": "Group personal filing records",
-						"text": "For sole-trader registrations, it separates identity, address and non-conviction records and groups the corresponding checks."
 					},
 					{
 						"actor": "Judge",
@@ -1044,8 +1049,8 @@
 					}
 				],
 				"indexCard": {
-					"title": "Court clerks check filings and judges trace every argument back to its source page",
-					"description": "Inside their usual software, court clerks review discrepancies between a declared filing and its supporting documents. Judges prepare hearings from a summary linked to source pages.",
+					"title": "AI reads the documents, rules set the checks, the court clerk decides",
+					"description": "In their usual software, court clerks see the checks that apply to each filing and the discrepancies to settle. AI reads and compares the documents; the checks and the decision follow the registry’s rules.",
 					"proof": "≈ 50 courts equipped",
 					"note": "Integrated into the court registries’ line-of-business software."
 				},

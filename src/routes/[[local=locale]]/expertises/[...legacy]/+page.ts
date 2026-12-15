@@ -32,11 +32,13 @@ export const load: PageLoad = async ({ params }) => {
 	const locale = (params.local as Lang) || 'fr',
 		legacy = params.legacy || '';
 	if (!(await paths(locale)).includes(legacy)) error(404, 'Not found');
+	// Former document analysis topics are merged into the hub page.
+	const target = legacy.startsWith('analyse-documentaire/') ? 'analyse-documentaire' : legacy;
 	redirect(
 		308,
 		buildLocalizedPath(
-			(legacy.startsWith('economie-circulaire') ? '/filieres' : '/solutions') +
-				(legacy ? `/${legacy}` : ''),
+			(target.startsWith('economie-circulaire') ? '/filieres' : '/solutions') +
+				(target ? `/${target}` : ''),
 			locale
 		)
 	);

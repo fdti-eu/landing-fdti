@@ -997,12 +997,12 @@
 			{
 				"id": "1",
 				"category": "Justiz und öffentlicher Sektor",
-				"title": "Urkundsbeamte prüfen Registerakten, Richter finden die Belegseite jedes Arguments",
+				"title": "Die KI liest die Unterlagen, Regeln legen die Prüfungen fest, die Geschäftsstelle entscheidet",
 				"date": "2025",
 				"location": "Frankreich",
-				"challenge": "Bei der Prüfung eingereichter Jahresabschlüsse muss die Geschäftsstelle Bilanz, Anhang und Vertraulichkeitserklärung zuordnen und abgleichen, ob Geschäftsjahr und Angaben über alle Unterlagen hinweg übereinstimmen. Bei Handelsregistermeldungen vergleicht sie die angemeldeten Daten mit Satzungen und Urkunden. Richter stehen vor einer anderen Aufgabe: Anträge und Argumente beider Parteien über mehrere Schriftsätze und Anlagen hinweg rasch wiederzufinden.",
-				"approach": "Wir haben eine Dokumentenanalyse-API mit Anbindung an die Fachanwendung der Gerichte sowie eine Webanwendung entwickelt, betrieben auf den Servern des Softwareherstellers. Die Herausforderung lag darin, uneinheitlich gescannte Einreichungen zuverlässig auszuwerten, ohne der richterlichen oder formalen Prüfung vorzugreifen. Bei Jahresabschlüssen erkennt die Engine die eingereichten Belege und wählt aus mehr als 50 Prüfungen die passenden aus: Übereinstimmungen, Abweichungen und manuell zu klärende Punkte werden getrennt ausgewiesen. In Streitverfahren gliedert sie Sachverhalt, Anträge und Vorbringen je Partei samt Seitenverweis.",
-				"impact": "In rund fünfzig Handelsgerichten eingesetzt, verarbeitet die Plattform fast 40.000 Vorgänge pro Monat. In ihrer gewohnten Software sieht die Geschäftsstelle sofort die Prüfpunkte und Abweichungen vor der Freigabe, und dieser klare Prüfrahmen hat den Geschäftsstellen geholfen, ihre Prüfpraxis untereinander zu vereinheitlichen. Zur Sitzungsvorbereitung gleicht das Gericht die Übersicht seitenweise mit den Originalschriftsätzen ab.",
+				"challenge": "Jeden Monat erhalten die Geschäftsstellen der französischen Handelsgerichte Zehntausende Vorgänge: Jahresabschluss-Einreichungen, Handelsregistereintragungen, Neueintragungen von Unternehmen und Gerichtsverfahren. Bei einem Jahresabschluss ordnet die Geschäftsstelle Bilanz, Anhang und Vertraulichkeitserklärung zu und prüft, ob Geschäftsjahr und Beträge über alle Unterlagen hinweg übereinstimmen. Die gescannten Einreichungen sind uneinheitlich, und eine fehlerhafte Prüfung fällt auf die Geschäftsstelle zurück. Jede Akte muss deshalb dieselben Prüfungen durchlaufen, und jede Abweichung muss sich mit der betroffenen Unterlage belegen lassen.",
+				"approach": "Wir haben eine Dokumentenanalyse-API mit Anbindung an die Fachanwendung der Geschäftsstellen sowie eine Webanwendung entwickelt, betrieben auf den Servern des Softwareherstellers. Wir haben uns für einen festgelegten Ablauf statt eines autonomen Agenten entschieden. Die Engine ordnet die eingegangenen Unterlagen zu, erkennt die Einreichungsart und wählt aus einem Katalog von mehr als 50 Prüfungen diejenigen aus, die für die Akte gelten. KI-Modelle lesen die Scans, extrahieren die Buchhaltungsdaten und vergleichen die Unterlagen. Das Ergebnis jeder Prüfung wird zu einem Vorschlag – Freigabe, Nachforderung oder Ablehnung – nach den Regeln, die jede Geschäftsstelle festlegt, nie nach dem Modell. Eine Akte außerhalb des vorgesehenen Rahmens geht vor jeder automatischen Analyse in die manuelle Bearbeitung. Jede Weiterentwicklung wird an realen Akten erneut durchgespielt, deren Referenzergebnis von Menschen freigegeben wurde. In Gerichtsverfahren gliedert das Werkzeug Sachverhalt, Anträge und Vorbringen jeder Partei, mit Verweis auf die Quellseiten.",
+				"impact": "In rund fünfzig Handelsgerichten eingesetzt, verarbeitet die Plattform fast 40.000 Vorgänge pro Monat. Vor der Freigabe einer Einreichung sieht die Geschäftsstelle sofort die Prüfungen und die zu klärenden Abweichungen. Jede Akte durchläuft je nach Einreichungsart dieselben Prüfungen. Die Genauigkeit dieses Rahmens hat die Geschäftsstellen dazu gebracht, ihre Prüfpraxis zu vereinheitlichen. Zur Sitzungsvorbereitung gleicht das Gericht die Übersicht mit den Schriftsätzen der Parteien ab, mit Seitenangabe.",
 				"metrics": [
 					{
 						"label": "Ausgestattete Gerichte",
@@ -1025,22 +1025,27 @@
 					{
 						"actor": "Fachanwendung",
 						"title": "Vorgang übermitteln",
-						"text": "Die Gerichtssoftware übergibt Meldedaten und eingereichte Dateien. Die API erkennt die Dokumentart jeder Unterlage."
+						"text": "Die Fachanwendung übergibt Meldedaten und eingereichte Unterlagen. Die API erkennt die Art jedes Dokuments und die Einreichungsart."
+					},
+					{
+						"actor": "Plattform",
+						"title": "Fälle außerhalb des Rahmens aussortieren",
+						"text": "Eine nicht erkannte Einreichungsart oder eine, die mit der beantragten Vertraulichkeit unvereinbar ist, geht ohne automatische Analyse in die manuelle Bearbeitung."
+					},
+					{
+						"actor": "Plattform",
+						"title": "Vorgesehene Prüfungen anwenden",
+						"text": "Die anwendbaren Prüfungen stammen aus dem Katalog. Die KI liest die Scans, extrahiert die Beträge und vergleicht Geschäftsjahr, Bilanz und Vertraulichkeitserklärung."
 					},
 					{
 						"actor": "Geschäftsstelle",
-						"title": "Jahresabschlüsse prüfen",
-						"text": "Sie sichtet gemeldete Abweichungen zwischen Bilanz, angegebenem Geschäftsjahr und Vertraulichkeitsantrag und öffnet bei Unsicherheit das Original."
+						"title": "Über Abweichungen entscheiden",
+						"text": "In ihrer gewohnten Software sieht sie Übereinstimmungen, die festgestellte Abweichung und den Vorschlag aus den Regeln der Geschäftsstelle. Bei Zweifeln öffnet sie die Unterlage."
 					},
 					{
 						"actor": "Geschäftsstelle",
 						"title": "Registerurkunden abgleichen",
 						"text": "Sie vergleicht die angemeldeten Registerangaben mit Satzung, Urkunden und Nachweisen, um Abweichungen gezielt zu klären."
-					},
-					{
-						"actor": "Plattform",
-						"title": "Nachweise bündeln",
-						"text": "Bei Einzelunternehmer-Eintragungen trennt sie Ausweis-, Wohnsitz- und Unbescholtenheitsnachweise und fasst die zugehörigen Prüfungen zusammen."
 					},
 					{
 						"actor": "Richter",
@@ -1049,8 +1054,8 @@
 					}
 				],
 				"indexCard": {
-					"title": "Urkundsbeamte prüfen Registerakten, Richter finden die Belegseite jedes Arguments",
-					"description": "In ihrer gewohnten Software prüfen Geschäftsstellen Abweichungen zwischen Anmeldung und Belegen. Richter bereiten Verfahren mit einer Übersicht samt Seitenverweisen vor.",
+					"title": "Die KI liest die Unterlagen, Regeln legen die Prüfungen fest, die Geschäftsstelle entscheidet",
+					"description": "In ihrer gewohnten Software sehen die Geschäftsstellen die für jede Einreichung geltenden Prüfungen und die zu klärenden Abweichungen. Die KI liest und vergleicht die Unterlagen; Prüfungen und Entscheidung folgen den Regeln der Geschäftsstelle.",
 					"proof": "≈ 50 ausgestattete Gerichte",
 					"note": "In die Fachanwendung der Handelsgerichte integriert."
 				},
